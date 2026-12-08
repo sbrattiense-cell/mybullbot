@@ -24,13 +24,17 @@ QUI = Path(__file__).resolve().parent
 OUT = QUI / 'out'
 UA = {'User-Agent': 'Mozilla/5.0 MyBullBot'}
 STABILI = {'USDC', 'USDE', 'FDUSD', 'TUSD', 'DAI', 'USDD', 'PYUSD', 'BUSD', 'USD1', 'RLUSD', 'XAUT', 'PAXG'}
+# azioni, ETF e materie prime quotate come futures: il bot lavora solo sulle crypto (il backtest e' su crypto)
+STABILI |= {'TSLA', 'NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'COIN', 'HOOD', 'MSTR', 'MSTU', 'MSTZ', 'CRCL', 'SOXL', 'SOXS', 'TQQQ', 'SQQQ',
+            'SPY', 'QQQ', 'TSLL', 'NVDL', 'CBRS', 'H', 'PLTR', 'AMD', 'NFLX', 'INTC', 'GME', 'XAU', 'XAG', 'CL', 'NG', 'BZ', 'XPT', 'XPD', 'COPPER', 'GOLD', 'SILVER', 'OIL'}
 LOG = []
 
 # ---- impostazioni modificabili da Telegram (/imposta chiave valore) o mandando al bot il file impostazioni.json
 DEFAULT = dict(monete=60, classifica=9, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
                escludi=[], sentinella_attiva=True, sentinella_distanza_pct=3, catalogo_attivo=True,
                conto_usdt=1000.0, rischio_pct=1.0, rischio_short_pct=1.0, rischio_bomba_pct=0.25, leva_max=5.0,
-               max_aperti=10, tecniche_da=1, tecniche_a=150)
+               max_aperti=10, tecniche_da=1, tecniche_a=150,
+               classifica_telegram=False, zone_telegram=False, messaggi_bomba=False)
 def impostazioni():
     d = dict(DEFAULT)
     try: d.update(json.load(open(QUI / 'impostazioni.json', encoding='utf-8')))
@@ -762,7 +766,7 @@ def main():
     (QUI / 'stato').mkdir(exist_ok=True)
     json.dump(stato, open(QUI / 'stato' / 'trigger.json', 'w'), indent=1)
     print(rep)
-    if invia:
+    if invia and IMP.get('classifica_telegram'):          # serve solo per i livelli interni: su Telegram solo se richiesta
         manda(top, grafici, testata); log('inviato su Telegram')
 
 

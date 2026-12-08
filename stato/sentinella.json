@@ -4,7 +4,8 @@
   "rottura"
  ],
  "SKHYNIX|sotto|937.33720156": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ESP|sotto|0.09563": [
   "alert",
@@ -16,18 +17,23 @@
  ],
  "TSLA|sotto|360.14": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "rottura"
  ],
  "CL|sopra|82.46": [
   "alert"
  ],
  "CL|sotto|81.76": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "XAG|sotto|45.02": [
   "alert"
  ],
  "NVDA|sotto|130.32": [
+  "alert"
+ ],
+ "UNITREE|sotto|108.88": [
   "alert"
  ]
 }
