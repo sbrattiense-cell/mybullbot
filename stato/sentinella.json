@@ -13,12 +13,18 @@
   "rottura"
  ],
  "AZTEC|sopra|0.0089685": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "SKHY|sopra|128.2131842": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ENA|sopra|0.09369": [
+  "alert",
+  "rottura"
+ ],
+ "AZTEC|sotto|0.0087": [
   "alert",
   "rottura"
  ]
