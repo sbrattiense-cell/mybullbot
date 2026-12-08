@@ -9,6 +9,17 @@
   "alert"
  ],
  "ZEC|sopra|739.41": [
+  "alert",
+  "rottura"
+ ],
+ "AZTEC|sopra|0.0089685": [
   "alert"
+ ],
+ "SKHY|sopra|128.2131842": [
+  "alert"
+ ],
+ "ENA|sopra|0.09369": [
+  "alert",
+  "rottura"
  ]
 }
