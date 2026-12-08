@@ -27,5 +27,8 @@
  "AZTEC|sotto|0.0087": [
   "alert",
   "rottura"
+ ],
+ "SPCX|sopra|135.35": [
+  "alert"
  ]
 }
