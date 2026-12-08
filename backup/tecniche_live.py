@@ -130,16 +130,14 @@ def volume_24h(st, s, ora):
     c = st.setdefault('vol', {}).get(s)
     if c and c[0] == h: return c[1], c[2]
     righe = []
-    fonti = (   # da GitHub (USA) Bybit e Bitget spesso rispondono di no: prima OKX
-        (f'https://www.okx.com/api/v5/market/candles?instId={s}-USDT-SWAP&bar=1H&limit=300', lambda j: [(int(r[0]) // 1000, float(r[7])) for r in j['data']]),
-        (f'https://api.bitget.com/api/v2/mix/market/candles?symbol={s}USDT&productType=usdt-futures&granularity=1H&limit=200', lambda j: [(int(r[0]) // 1000, float(r[6])) for r in j['data']]),
-        (f'https://api.bybit.com/v5/market/kline?category=linear&symbol={s}USDT&interval=60&limit=200', lambda j: [(int(r[0]) // 1000, float(r[6])) for r in j['result']['list']]))
-    for url, leggi in fonti:
+    try:
+        j = B.get(f'https://api.bybit.com/v5/market/kline?category=linear&symbol={s}USDT&interval=60&limit=200')
+        righe = [(int(r[0]) // 1000, float(r[6])) for r in j['result']['list']]
+    except Exception:
         try:
-            righe = leggi(B.get(url))
-            if len(righe) >= 193: break
-        except Exception: continue
-    if not righe: return None, None
+            j = B.get(f'https://api.bitget.com/api/v2/mix/market/candles?symbol={s}USDT&productType=usdt-futures&granularity=1H&limit=200')
+            righe = [(int(r[0]) // 1000, float(r[6])) for r in j['data']]
+        except Exception: return None, None
     d = {t: v for t, v in righe if t + 3600 <= ora}
     ts = sorted(d)
     if len(ts) < 192: return None, None
@@ -236,31 +234,8 @@ def grafico_entrata(fonte, candele, a, en, t, msg, ora):
     except Exception as e: print('grafico', a['sym'], e)
 
 
-def veloci(fonte, s, tf, n):
-    """una sola richiesta per le candele recenti (le funzioni del bot scaricano anni di storia: troppo lente per 150 monete ogni 5 minuti)"""
-    IV = B.IV
-    vie = {
-        'OKX': lambda: [(int(r[0]) // 1000, float(r[1]), float(r[2]), float(r[3]), float(r[4]))
-                        for r in B.get(f"https://www.okx.com/api/v5/market/candles?instId={s}-USDT-SWAP&bar={IV['OKX'][tf]}&limit=300")['data']],
-        'Bitget': lambda: [(int(r[0]) // 1000, float(r[1]), float(r[2]), float(r[3]), float(r[4]))
-                           for r in B.get(f"https://api.bitget.com/api/v2/mix/market/candles?symbol={s}USDT&productType=usdt-futures&granularity={IV['Bitget'][tf]}&limit=300")['data']],
-        'Bybit': lambda: [(int(r[0]) // 1000, float(r[1]), float(r[2]), float(r[3]), float(r[4]))
-                          for r in B.get(f"https://api.bybit.com/v5/market/kline?category=linear&symbol={s}USDT&interval={IV['Bybit'][tf]}&limit=300")['result']['list']],
-    }
-    for nome in [fonte] + [x for x in ('OKX', 'Bitget', 'Bybit') if x != fonte]:
-        if nome not in vie: continue
-        try:
-            c = B.pulisci(vie[nome]())
-            if len(c) >= 5: return [list(x) for x in c[-n:]]
-        except Exception: continue
-    return []
-
-
 def giro(fonte, candele, monete, invia_fn):
-    ora = time.time(); msg = []; inizio = time.perf_counter()
-    if fonte != 'x':                                          # dal vivo: candele veloci, e se non rispondono quelle del bot
-        lente = candele
-        candele = lambda f, s, tf, n: veloci(f, s, tf, n) or lente(f, s, tf, n)
+    ora = time.time(); msg = []
     st = carica('carta.json', {})
     for k, vu in (('attesa', []), ('aperti', []), ('chiusi', []), ('visti', {}), ('ctx', {})):
         if not isinstance(st.get(k), type(vu)): st[k] = vu
@@ -283,9 +258,8 @@ def giro(fonte, candele, monete, invia_fn):
         k = f'{s}|{tf}'
         if st['visti'].get(k) == ultima: return False
         st['visti'][k] = ultima; return True
-    # 2) riconoscimento (al massimo ~4 minuti: il giro della sentinella ne ha 8)
+    # 2) riconoscimento
     for s in monete:
-        if time.perf_counter() - inizio > 240: print('arsenale: tempo finito, riprendo al prossimo giro'); break
         ctx = st['ctx'].get(s)
         if not ctx or s in occupate: continue
         try:

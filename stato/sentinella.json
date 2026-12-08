@@ -1,15 +1,26 @@
 {
- "LIT|sotto|1.8577": [
-  "alert",
-  "rottura"
+ "XAG|sotto|45.02": [
+  "alert"
  ],
- "SKHYNIX|sotto|937.33720156": [
+ "AZTEC|sopra|0.0089685": [
   "alert",
-  "rottura"
+  "finta"
  ],
- "ESP|sotto|0.09563": [
+ "AZTEC|sotto|0.0087": [
   "alert",
-  "rottura"
+  "anticipo"
+ ],
+ "XAU|sopra|3804.9": [
+  "alert"
+ ],
+ "QQQ|sopra|652.93031396": [
+  "alert"
+ ],
+ "QQQ|sotto|644.71": [
+  "alert"
+ ],
+ "CL|sopra|82.46": [
+  "alert"
  ],
  "BZ|sotto|89.62": [
   "alert",
@@ -17,23 +28,13 @@
  ],
  "TSLA|sotto|360.14": [
   "alert",
-  "anticipo",
   "rottura"
  ],
- "CL|sopra|82.46": [
-  "alert"
- ],
- "CL|sotto|81.76": [
+ "PIEVERSE|sotto|4.0666": [
   "alert",
-  "rottura"
+  "finta"
  ],
- "XAG|sotto|45.02": [
-  "alert"
- ],
- "NVDA|sotto|130.32": [
-  "alert"
- ],
- "UNITREE|sotto|108.88": [
+ "HYPE|sotto|59.762": [
   "alert"
  ]
 }
