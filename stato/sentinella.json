@@ -5,30 +5,13 @@
  "MU|sotto|660.045": [
   "alert"
  ],
- "SKHYNIX|sotto|934.19174701": [
+ "SPCX|sopra|135.35": [
   "alert"
  ],
- "ZEC|sopra|739.41": [
-  "alert",
-  "rottura"
+ "SKHY|sopra|128.32227511": [
+  "alert"
  ],
- "AZTEC|sopra|0.0089685": [
-  "alert",
-  "finta"
- ],
- "SKHY|sopra|128.2131842": [
-  "alert",
-  "rottura"
- ],
- "ENA|sopra|0.09369": [
-  "alert",
-  "rottura"
- ],
- "AZTEC|sotto|0.0087": [
-  "alert",
-  "rottura"
- ],
- "SPCX|sopra|135.35": [
+ "HYPE|sopra|59.762": [
   "alert"
  ]
 }
