@@ -1,0 +1,18 @@
+{
+ "LIT|sotto|1.8577": [
+  "alert",
+  "rottura"
+ ],
+ "ESP|sotto|0.09563": [
+  "alert"
+ ],
+ "CL|sopra|82.46": [
+  "alert"
+ ],
+ "CL|sotto|81.76": [
+  "alert"
+ ],
+ "XAG|sotto|45.02": [
+  "alert"
+ ]
+}
