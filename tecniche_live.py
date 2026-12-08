@@ -130,14 +130,16 @@ def volume_24h(st, s, ora):
     c = st.setdefault('vol', {}).get(s)
     if c and c[0] == h: return c[1], c[2]
     righe = []
-    try:
-        j = B.get(f'https://api.bybit.com/v5/market/kline?category=linear&symbol={s}USDT&interval=60&limit=200')
-        righe = [(int(r[0]) // 1000, float(r[6])) for r in j['result']['list']]
-    except Exception:
+    fonti = (   # da GitHub (USA) Bybit e Bitget spesso rispondono di no: prima OKX
+        (f'https://www.okx.com/api/v5/market/candles?instId={s}-USDT-SWAP&bar=1H&limit=300', lambda j: [(int(r[0]) // 1000, float(r[7])) for r in j['data']]),
+        (f'https://api.bitget.com/api/v2/mix/market/candles?symbol={s}USDT&productType=usdt-futures&granularity=1H&limit=200', lambda j: [(int(r[0]) // 1000, float(r[6])) for r in j['data']]),
+        (f'https://api.bybit.com/v5/market/kline?category=linear&symbol={s}USDT&interval=60&limit=200', lambda j: [(int(r[0]) // 1000, float(r[6])) for r in j['result']['list']]))
+    for url, leggi in fonti:
         try:
-            j = B.get(f'https://api.bitget.com/api/v2/mix/market/candles?symbol={s}USDT&productType=usdt-futures&granularity=1H&limit=200')
-            righe = [(int(r[0]) // 1000, float(r[6])) for r in j['data']]
-        except Exception: return None, None
+            righe = leggi(B.get(url))
+            if len(righe) >= 193: break
+        except Exception: continue
+    if not righe: return None, None
     d = {t: v for t, v in righe if t + 3600 <= ora}
     ts = sorted(d)
     if len(ts) < 192: return None, None
