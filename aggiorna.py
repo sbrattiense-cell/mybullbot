@@ -28,7 +28,8 @@ TOK = os.environ.get('TELEGRAM_TOKEN', '').strip()
 DEFAULT = dict(monete=60, classifica=9, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
                escludi=[], sentinella_attiva=True, sentinella_distanza_pct=3, catalogo_attivo=True,
                conto_usdt=1000.0, rischio_pct=1.0, rischio_short_pct=1.0, rischio_bomba_pct=0.25, leva_max=5.0,
-               max_aperti=10, tecniche_da=1, tecniche_a=150)
+               max_aperti=10, tecniche_da=1, tecniche_a=150,
+               classifica_telegram=False, zone_telegram=False, messaggi_bomba=False)
 
 
 def impostazioni():

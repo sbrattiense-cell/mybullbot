@@ -255,7 +255,7 @@ def main():
             tutti += msg
     for m in tutti:
         print(m, '\n')
-        if invia: B.tg('sendMessage', {'chat_id': B.chat_id(), 'text': m, 'parse_mode': 'HTML'}); time.sleep(0.4)
+        if invia and B.IMP.get('zone_telegram'): B.tg('sendMessage', {'chat_id': B.chat_id(), 'text': m, 'parse_mode': 'HTML'}); time.sleep(0.4)
     if cambiato:
         # tengo solo le zone dell'ultimo giro
         vive = {f"{z['sym']}|{l}|{round(p['livello'], 8)}" for z in st['trigger'] for l, p in z['piani'].items() if p}
