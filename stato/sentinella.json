@@ -3,17 +3,19 @@
   "alert",
   "rottura"
  ],
+ "SKHYNIX|sotto|937.33720156": [
+  "alert"
+ ],
  "ESP|sotto|0.09563": [
   "alert",
   "rottura"
  ],
  "BZ|sotto|89.62": [
-  "alert",
-  "rottura"
+  "alert"
  ],
  "TSLA|sotto|360.14": [
   "alert",
-  "rottura"
+  "anticipo"
  ],
  "CL|sopra|82.46": [
   "alert"
