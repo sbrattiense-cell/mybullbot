@@ -1,0 +1,44 @@
+name: MyBullBot
+
+on:
+  schedule:
+    - cron: '7 0,4,8,12,16,20 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrive-stato
+  cancel-in-progress: false
+
+jobs:
+  giro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install matplotlib==3.9.2
+      - name: Analisi TF grandi + conferme TF stretti, invio su Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BULLBOT_N: '60'
+        run: python bullbot.py
+      - name: Salva le zone per la sentinella
+        run: |
+          git config user.name bullbot; git config user.email bullbot@users.noreply.github.com
+          git add -A stato chat_id.txt 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "zone trigger aggiornate"
+            git pull --rebase -X theirs && git push
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: risultati
+          path: out/
+          retention-days: 7
