@@ -1,6 +1,7 @@
 {
  "UNITREE|sotto|108.88": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "VVV|sotto|22.692": [
   "alert",
@@ -24,7 +25,8 @@
  "ZHONGJI|sotto|63.02": [
   "alert",
   "anticipo",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "SPCX|sotto|133.30358805": [
   "alert"
