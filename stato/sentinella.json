@@ -1,32 +1,38 @@
 {
- "XPL|sopra|0.02422": [
-  "alert",
-  "finta"
- ],
- "SKHYNIX|sotto|924.3": [
-  "alert"
- ],
- "SKHYNIX|sopra|934.69903268": [
-  "alert"
- ],
- "SAMSUNG|sotto|137.6": [
-  "alert"
- ],
- "ANTHROPIC|sotto|114.81": [
-  "alert",
-  "rottura"
- ],
- "VVV|sopra|23.10692411": [
-  "alert",
-  "finta"
- ],
- "ZEC|sotto|751.06": [
-  "alert"
- ],
- "UNITREE|sopra|108.16050685": [
-  "alert"
- ],
- "ZEC|sopra|764.39": [
-  "alert"
- ]
+ "MU|sotto|660.68#p": {
+  "confermato": true,
+  "tf": "W",
+  "v": -1,
+  "zona": [
+   659.66,
+   662.66
+  ],
+  "bordo_vicino": 662.66,
+  "bordo_lontano": 659.66,
+  "alert": 663.98532,
+  "livello": 660.68,
+  "nome": "3 tocchi settimanale",
+  "conferme": [
+   "6 tocchi 4H, fintato 3x 662,66",
+   "5 tocchi 30M, fintato 1x 659,66"
+  ],
+  "target_finta": 668.44,
+  "nome_target_finta": "6 tocchi daily, fintato 1x",
+  "target_rottura": 629.86,
+  "nome_target_rottura": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
+  "stop_rottura": 663.98532,
+  "stop_finta": 659.33017,
+  "mezza_rottura": false,
+  "mezza_finta": true,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "short in rottura: daily gia' in viagra da 3 candele, entra a mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.5
+  }
+ }
 }
