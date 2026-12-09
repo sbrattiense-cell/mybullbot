@@ -12,9 +12,13 @@
   "alert"
  ],
  "HYPE|sopra|59.762": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "ANTHROPIC|sotto|114.81": [
+  "alert"
+ ],
+ "SPCX|sotto|133.41206216": [
   "alert"
  ]
 }
