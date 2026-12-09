@@ -8,19 +8,30 @@
   "rottura"
  ],
  "SKHYNIX|sotto|959.6": [
-  "alert"
- ],
- "MINIMAX|sotto|23.23": [
-  "alert"
- ],
- "NBIS|sopra|96.24": [
   "alert",
   "rottura"
  ],
+ "MINIMAX|sotto|23.23": [
+  "alert",
+  "rottura"
+ ],
+ "NBIS|sopra|96.24": [
+  "alert",
+  "finta",
+  "rottura"
+ ],
  "MU|sopra|733.26": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "ZHONGJI|sotto|63.02": [
   "alert"
+ ],
+ "ANTHROPIC|sopra|120.5": [
+  "alert"
+ ],
+ "SKHY|sotto|130.64": [
+  "alert",
+  "rottura"
  ]
 }
