@@ -3,23 +3,34 @@
   "alert"
  ],
  "VVV|sotto|22.692": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "OKB|sopra|79.48": [
   "alert",
   "rottura"
  ],
  "MU|sotto|655.35": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "SNDK|sotto|87.62": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ZEC|sotto|764.39": [
   "alert"
  ],
  "ZHONGJI|sotto|63.02": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta"
+ ],
+ "SPCX|sotto|133.30358805": [
+  "alert"
+ ],
+ "SKHY|sopra|128.91": [
+  "alert",
+  "finta"
  ]
 }
