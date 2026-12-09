@@ -6,10 +6,12 @@
   "alert"
  ],
  "XLM|sotto|0.12126": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "KORU|sopra|7.229": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "ANTHROPIC|sopra|114.81": [
   "alert"
@@ -20,5 +22,12 @@
  ],
  "XPL|sopra|0.02422": [
   "alert"
+ ],
+ "SKHYNIX|sotto|924.3": [
+  "alert"
+ ],
+ "VVV|sopra|23.09217001": [
+  "alert",
+  "anticipo"
  ]
 }
