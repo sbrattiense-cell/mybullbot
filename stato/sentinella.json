@@ -1,6 +1,7 @@
 {
  "XPL|sopra|0.02422": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "SKHYNIX|sotto|924.3": [
   "alert"
@@ -12,12 +13,20 @@
   "alert"
  ],
  "ANTHROPIC|sotto|114.81": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "VVV|sopra|23.10692411": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "ZEC|sotto|751.06": [
+  "alert"
+ ],
+ "UNITREE|sopra|108.16050685": [
+  "alert"
+ ],
+ "ZEC|sopra|764.39": [
   "alert"
  ]
 }
