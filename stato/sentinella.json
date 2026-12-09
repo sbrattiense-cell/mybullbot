@@ -34,5 +34,49 @@
    "validita": "BASSA",
    "punti": 0.5
   }
- }
+ },
+ "SKHYNIX|sopra|959.6": [
+  "alert"
+ ],
+ "UNITREE|sopra|108.88": [
+  "alert"
+ ],
+ "MU|sopra|668.44": [
+  "alert",
+  "finta"
+ ],
+ "MU|sotto|660.68": [
+  "alert"
+ ],
+ "LIT|sopra|1.892": [
+  "alert",
+  "rottura"
+ ],
+ "SAMSUNG|sopra|142.61": [
+  "alert",
+  "rottura"
+ ],
+ "XPL|sopra|0.02461": [
+  "alert",
+  "rottura"
+ ],
+ "XPL|sotto|0.02422": [
+  "alert",
+  "finta"
+ ],
+ "PUMP|sopra|0.0025": [
+  "alert"
+ ],
+ "BTW|sopra|1.975": [
+  "alert",
+  "finta"
+ ],
+ "BTW|sotto|1.8858": [
+  "alert",
+  "rottura"
+ ],
+ "KORU|sopra|7.631": [
+  "alert",
+  "rottura"
+ ]
 }
