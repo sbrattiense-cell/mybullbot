@@ -9,6 +9,7 @@
  ],
  "SKHYNIX|sotto|959.6": [
   "alert",
+  "finta",
   "rottura"
  ],
  "MINIMAX|sotto|23.23": [
@@ -32,6 +33,10 @@
  ],
  "SKHY|sotto|130.64": [
   "alert",
+  "finta",
   "rottura"
+ ],
+ "MU|sotto|705.76": [
+  "alert"
  ]
 }
