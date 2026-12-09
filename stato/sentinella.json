@@ -2,23 +2,24 @@
  "UNITREE|sotto|108.88": [
   "alert"
  ],
- "MU|sotto|660.045": [
+ "VVV|sotto|22.692": [
   "alert"
  ],
- "SPCX|sopra|135.35": [
-  "alert"
- ],
- "SKHY|sopra|128.32227511": [
-  "alert"
- ],
- "HYPE|sopra|59.762": [
+ "OKB|sopra|79.48": [
   "alert",
-  "finta"
+  "rottura"
  ],
- "ANTHROPIC|sotto|114.81": [
+ "MU|sotto|655.35": [
   "alert"
  ],
- "SPCX|sotto|133.41206216": [
+ "SNDK|sotto|87.62": [
   "alert"
+ ],
+ "ZEC|sotto|764.39": [
+  "alert"
+ ],
+ "ZHONGJI|sotto|63.02": [
+  "alert",
+  "anticipo"
  ]
 }
