@@ -36,7 +36,8 @@
   }
  },
  "SKHYNIX|sopra|959.6": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "UNITREE|sopra|108.88": [
   "alert"
@@ -50,10 +51,12 @@
  ],
  "LIT|sopra|1.892": [
   "alert",
+  "finta",
   "rottura"
  ],
  "SAMSUNG|sopra|142.61": [
   "alert",
+  "finta",
   "rottura"
  ],
  "XPL|sopra|0.02461": [
@@ -65,7 +68,8 @@
   "finta"
  ],
  "PUMP|sopra|0.0025": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "BTW|sopra|1.975": [
   "alert",
@@ -73,6 +77,7 @@
  ],
  "BTW|sotto|1.8858": [
   "alert",
+  "finta",
   "rottura"
  ],
  "KORU|sopra|7.631": [
