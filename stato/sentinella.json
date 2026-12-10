@@ -3,35 +3,22 @@
   "alert",
   "finta"
  ],
- "DRAM|sotto|40.73": [
-  "alert"
- ],
- "MU|sopra|733.26": [
-  "alert"
- ],
  "SKHY|sopra|133.54": [
   "alert"
  ],
- "XPL|sopra|0.02503": [
-  "alert"
- ],
- "XPL|sotto|0.0246": [
+ "ZHIPU|sopra|51.6": [
   "alert",
-  "finta",
   "rottura"
  ],
- "SAMSUNG|sopra|142.47323053": [
+ "ZHIPU|sotto|51.29": [
   "alert"
  ],
- "MINIMAX|sopra|23.86": [
-  "alert"
- ],
- "ZHIPU|sopra|51.29": [
+ "ENA|sopra|0.0987": [
   "alert",
-  "anticipo",
-  "finta"
+  "rottura"
  ],
- "SKHY|sotto|130.78718068": [
-  "alert"
+ "SNXX|sopra|16.53": [
+  "alert",
+  "rottura"
  ]
 }
