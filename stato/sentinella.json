@@ -22,10 +22,12 @@
   "rottura"
  ],
  "EWY|sopra|149.34": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "SAMSUNG|sopra|142.39504872": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ]
 }

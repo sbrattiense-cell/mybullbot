@@ -130,14 +130,16 @@ def volume_24h(st, s, ora):
     c = st.setdefault('vol', {}).get(s)
     if c and c[0] == h: return c[1], c[2]
     righe = []
-    try:
-        j = B.get(f'https://api.bybit.com/v5/market/kline?category=linear&symbol={s}USDT&interval=60&limit=200')
-        righe = [(int(r[0]) // 1000, float(r[6])) for r in j['result']['list']]
-    except Exception:
+    fonti = (   # da GitHub (USA) Bybit e Bitget spesso rispondono di no: prima OKX
+        (f'https://www.okx.com/api/v5/market/candles?instId={s}-USDT-SWAP&bar=1H&limit=300', lambda j: [(int(r[0]) // 1000, float(r[7])) for r in j['data']]),
+        (f'https://api.bitget.com/api/v2/mix/market/candles?symbol={s}USDT&productType=usdt-futures&granularity=1H&limit=200', lambda j: [(int(r[0]) // 1000, float(r[6])) for r in j['data']]),
+        (f'https://api.bybit.com/v5/market/kline?category=linear&symbol={s}USDT&interval=60&limit=200', lambda j: [(int(r[0]) // 1000, float(r[6])) for r in j['result']['list']]))
+    for url, leggi in fonti:
         try:
-            j = B.get(f'https://api.bitget.com/api/v2/mix/market/candles?symbol={s}USDT&productType=usdt-futures&granularity=1H&limit=200')
-            righe = [(int(r[0]) // 1000, float(r[6])) for r in j['data']]
-        except Exception: return None, None
+            righe = leggi(B.get(url))
+            if len(righe) >= 193: break
+        except Exception: continue
+    if not righe: return None, None
     d = {t: v for t, v in righe if t + 3600 <= ora}
     ts = sorted(d)
     if len(ts) < 192: return None, None
@@ -214,10 +216,13 @@ def apri(st, a, en, t, msg):
     tr = dict(sym=a['sym'], tec=a['tec'], v=a['v'], entrata=en, stop=a['stop'], stop_iniziale=a['stop'], t_entrata=t, t_ultimo=t, pareggio=False,
               size=round(size, 2), rischio_usdt=round(size * rp / 100, 2))
     aperti.append(tr)
-    verso = 'LONG' if a['v'] > 0 else 'SHORT'; tf = TF_EMA[a['tec']].upper()
-    msg.append(f"🧪 <b>{NOMI[a['tec']]} · {verso} {B.h(a['sym'])}</b> (su carta)\n{a['perche']}\n"
-               f"Entrata {B.f(en)} · stop {B.f(a['stop'])} (-{rp:.2f}%) · pareggio a +1R, poi esco alla chiusura {tf} oltre la EMA10\n"
-               f"💰 Size {tr['size']:.0f} USDT · rischio {tr['rischio_usdt']:.2f} USDT · conto {st['saldo']:.2f} USDT")
+    verso = 'LONG' if a['v'] > 0 else 'SHORT'; tf = TF_EMA[a['tec']].upper(); R = abs(en - a['stop']); v = a['v']
+    if a['tec'] == 'BOM5' and not B.IMP.get('messaggi_bomba'): return True       # bomba: trade su carta in silenzio (nel riepilogo e in /conto)
+    msg.append(f"{'🟢' if v > 0 else '🔴'} <b>{verso} {B.h(a['sym'])}</b> · {NOMI[a['tec']]} (su carta)\n"
+               f"Entrata <b>{B.f(en)}</b>\nStop <b>{B.f(a['stop'])}</b> (-{rp:.2f}%)\n"
+               f"TP1 <b>{B.f(en + v * R)}</b> (+1R: stop a pareggio) · TP2 <b>{B.f(en + v * 2 * R)}</b> (+2R)\n"
+               f"Poi esco alla prima chiusura {tf} oltre la EMA10\n"
+               f"💰 Size {tr['size']:.0f} USDT · rischio {tr['rischio_usdt']:.2f} USDT")
     return True
 
 
@@ -227,15 +232,52 @@ def grafico_entrata(fonte, candele, a, en, t, msg, ora):
     try:
         import grafico_live as G
         tf = TF_EMA[a['tec']]; c = chiuse(candele(fonte, a['sym'], tf, 300), tf, ora)
-        liv = [(a.get('liv'), 'TRIGGER ' + a.get('etich', ''), '#f1c40f', False), (en, 'entrata', '#14171c', True), (a['stop'], 'stop', '#d64545', True)]
+        R = abs(en - a['stop']); v = a['v']
+        liv = [(a.get('liv'), 'TRIGGER ' + a.get('etich', ''), '#f1c40f', False), (en, 'entrata', '#14171c', True), (a['stop'], 'STOP', '#d64545', True),
+               (en + v * R, 'TP1 +1R', '#1f9d6b', True), (en + v * 2 * R, 'TP2 +2R', '#1f9d6b', True)]
         zona = [(min(a['liv'], en), max(a['liv'], en), '#f1c40f')] if a.get('liv') else []
         png = G.disegna(c, f"{NOMI[a['tec']]} · {'LONG' if a['v'] > 0 else 'SHORT'} {a['sym']} · {tf.upper()}", liv, (t, en, a['v']), zona)
         msg[-1] = (msg[-1], png)
     except Exception as e: print('grafico', a['sym'], e)
 
 
+def veloci(fonte, s, tf, n):
+    """una sola richiesta per le candele recenti (le funzioni del bot scaricano anni di storia: troppo lente per 150 monete ogni 5 minuti)"""
+    IV = B.IV
+    vie = {
+        'OKX': lambda: [(int(r[0]) // 1000, float(r[1]), float(r[2]), float(r[3]), float(r[4]))
+                        for r in B.get(f"https://www.okx.com/api/v5/market/candles?instId={s}-USDT-SWAP&bar={IV['OKX'][tf]}&limit=300")['data']],
+        'Bitget': lambda: [(int(r[0]) // 1000, float(r[1]), float(r[2]), float(r[3]), float(r[4]))
+                           for r in B.get(f"https://api.bitget.com/api/v2/mix/market/candles?symbol={s}USDT&productType=usdt-futures&granularity={IV['Bitget'][tf]}&limit=300")['data']],
+        'Bybit': lambda: [(int(r[0]) // 1000, float(r[1]), float(r[2]), float(r[3]), float(r[4]))
+                          for r in B.get(f"https://api.bybit.com/v5/market/kline?category=linear&symbol={s}USDT&interval={IV['Bybit'][tf]}&limit=300")['result']['list']],
+    }
+    for nome in [fonte] + [x for x in ('OKX', 'Bitget', 'Bybit') if x != fonte]:
+        if nome not in vie: continue
+        try:
+            c = B.pulisci(vie[nome]())
+            if len(c) >= 5: return [list(x) for x in c[-n:]]
+        except Exception: continue
+    return []
+
+
+def grafico_uscita(fonte, candele, tr, ora):
+    """grafico di chiusura: entrata, stop iniziale, uscita"""
+    try:
+        import grafico_live as G
+        tf = TF_EMA[tr['tec']]; c = chiuse(candele(fonte, tr['sym'], tf, 300), tf, ora)
+        col = '#1f9d6b' if tr['pnl'] > 0 else '#d64545'
+        liv = [(tr['entrata'], 'entrata', '#14171c', True), (tr['stop_iniziale'], 'STOP', '#d64545', True), (tr['uscita'], f"uscita {tr['pnl']:+.1f}%", col, False)]
+        return G.disegna(c, f"{NOMI[tr['tec']]} · USCITA {tr['sym']} · {tf.upper()}", liv, (tr['t_entrata'], tr['entrata'], tr['v']))
+    except Exception as e:
+        print('grafico uscita', tr['sym'], e); return None
+
+
 def giro(fonte, candele, monete, invia_fn):
-    ora = time.time(); msg = []
+    ora = time.time(); msg = []; inizio = time.perf_counter()
+    if fonte != 'x':                                          # dal vivo: candele veloci, e se non rispondono quelle del bot
+        lente = candele
+        candele = lambda f, s, tf, n: veloci(f, s, tf, n) or lente(f, s, tf, n)
     st = carica('carta.json', {})
     for k, vu in (('attesa', []), ('aperti', []), ('chiusi', []), ('visti', {}), ('ctx', {})):
         if not isinstance(st.get(k), type(vu)): st[k] = vu
@@ -258,8 +300,9 @@ def giro(fonte, candele, monete, invia_fn):
         k = f'{s}|{tf}'
         if st['visti'].get(k) == ultima: return False
         st['visti'][k] = ultima; return True
-    # 2) riconoscimento
+    # 2) riconoscimento (al massimo ~4 minuti: il giro della sentinella ne ha 8)
     for s in monete:
+        if time.perf_counter() - inizio > 240: print('arsenale: tempo finito, riprendo al prossimo giro'); break
         ctx = st['ctx'].get(s)
         if not ctx or s in occupate: continue
         try:
@@ -344,8 +387,11 @@ def giro(fonte, candele, monete, invia_fn):
             m = gestisci(tr, c5, ctf)
         except Exception as e: print('gestione', tr['sym'], e); ancora.append(tr); continue
         if m:
-            st['saldo'] = round(st['saldo'] + tr.get('pnl_usdt', 0), 2)
-            msg.append(m + f"\n💰 Conto {st['saldo']:.2f} USDT ({(st['saldo'] / st['partenza'] - 1) * 100:+.2f}% dalla partenza)"); st['chiusi'].append(tr)
+            st['saldo'] = round(st['saldo'] + tr.get('pnl_usdt', 0), 2); st['chiusi'].append(tr)
+            if tr['tec'] == 'BOM5' and not B.IMP.get('messaggi_bomba'): continue
+            testo = m + f"\n💰 Conto {st['saldo']:.2f} USDT ({(st['saldo'] / st['partenza'] - 1) * 100:+.2f}% dalla partenza)"
+            png = grafico_uscita(fonte, candele, tr, ora) if B.IMP.get('grafici_entrata', True) else None
+            msg.append((testo, png) if png else testo)
         else: ancora.append(tr)
     st['aperti'] = ancora; st['chiusi'] = st['chiusi'][-3000:]
     # 5) riepilogo una volta al giorno (alle 8 italiane circa): quanti trade e PNL

@@ -34,7 +34,8 @@ DEFAULT = dict(monete=60, classifica=9, seconda_passata=24, distanza_max_trigger
                escludi=[], sentinella_attiva=True, sentinella_distanza_pct=3, catalogo_attivo=True,
                conto_usdt=1000.0, rischio_pct=1.0, rischio_short_pct=1.0, rischio_bomba_pct=0.25, leva_max=5.0,
                max_aperti=10, tecniche_da=1, tecniche_a=150,
-               classifica_telegram=False, zone_telegram=False, messaggi_bomba=False)
+               classifica_telegram=False, zone_telegram=False, messaggi_bomba=False,
+               modo='alto_basso', daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
 def impostazioni():
     d = dict(DEFAULT)
     try: d.update(json.load(open(QUI / 'impostazioni.json', encoding='utf-8')))
@@ -756,8 +757,9 @@ def main():
     if not top: log('nessuna moneta supera la validita\' minima'); return
     for i, r in enumerate(top, 1): r['rank'] = i
     grafici = []
-    for r in top:
-        p = OUT / f"{r['rank']}_{r['sym']}.png"; grafico(r, p); grafici.append(str(p))
+    if IMP.get('classifica_telegram'):                       # i grafici della classifica servono solo se si manda su Telegram
+        for r in top:
+            p = OUT / f"{r['rank']}_{r['sym']}.png"; grafico(r, p); grafici.append(str(p))
     testata = classifica(top, fonte, len(ris))
     rep = '\n\n'.join([testata] + [scheda(r) for r in top])
     (OUT / 'report.html.txt').write_text(rep, encoding='utf-8')
