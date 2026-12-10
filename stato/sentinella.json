@@ -17,5 +17,16 @@
  "SNDK|sotto|85.24": [
   "alert",
   "rottura"
+ ],
+ "VVV|sotto|23.92729365": [
+  "alert",
+  "rottura"
+ ],
+ "SPCX|sotto|137.39": [
+  "alert",
+  "anticipo"
+ ],
+ "ZHONGJI|sotto|60.45": [
+  "alert"
  ]
 }
