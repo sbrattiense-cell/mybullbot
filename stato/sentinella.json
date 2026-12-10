@@ -9,9 +9,24 @@
   "alert"
  ],
  "ZHONGJI|sotto|63.125": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "SKHY|sotto|130.59718068": [
+  "alert",
+  "finta"
+ ],
+ "SKHYNIX|sopra|963.3": [
   "alert"
+ ],
+ "SAMSUNG|sopra|142.36777599": [
+  "alert"
+ ],
+ "MU|sopra|733.26": [
+  "alert"
+ ],
+ "ZEC|sopra|799.76": [
+  "alert",
+  "rottura"
  ]
 }
