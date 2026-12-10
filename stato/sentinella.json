@@ -11,6 +11,7 @@
  ],
  "DRAM|sopra|41.57": [
   "alert",
+  "finta",
   "rottura"
  ],
  "ZEC|sopra|799.76": [
@@ -21,10 +22,12 @@
  ],
  "SAMSUNG|sopra|142.5368669": [
   "alert",
+  "anticipo",
   "rottura"
  ],
  "ANTHROPIC|sopra|121.45": [
   "alert",
+  "finta",
   "rottura"
  ],
  "MU|sopra|733.26": [
@@ -33,6 +36,15 @@
  ],
  "CRWV|sotto|45.51": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta"
+ ],
+ "EWY|sotto|146.4": [
+  "alert",
+  "finta",
+  "rottura"
+ ],
+ "DRAM|sotto|40.73": [
+  "alert"
  ]
 }
