@@ -16,7 +16,8 @@
   "alert"
  ],
  "MU|sotto|733.26": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "CRWV|sotto|44.89": [
   "alert",
@@ -26,9 +27,20 @@
   "alert"
  ],
  "ZHONGJI|sotto|62.14": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "SPCX|sopra|139.81": [
   "alert"
+ ],
+ "AVGO|sotto|321.4441896": [
+  "alert"
+ ],
+ "ENA|sotto|0.09681": [
+  "alert"
+ ],
+ "SKHYNIX|sotto|924.8": [
+  "alert",
+  "rottura"
  ]
 }
