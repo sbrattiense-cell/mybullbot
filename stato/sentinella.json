@@ -1,12 +1,14 @@
 {
  "ZHONGJI|sopra|65.78": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "DRAM|sotto|40.73": [
   "alert"
  ],
  "UNITREE|sopra|108.38867915": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ZHONGJI|sotto|63.125": [
   "alert",
@@ -17,16 +19,26 @@
   "finta"
  ],
  "SKHYNIX|sopra|963.3": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "SAMSUNG|sopra|142.36777599": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "MU|sopra|733.26": [
   "alert"
  ],
  "ZEC|sopra|799.76": [
   "alert",
+  "finta",
   "rottura"
+ ],
+ "ANTHROPIC|sopra|120.37": [
+  "alert",
+  "finta"
+ ],
+ "SKHY|sopra|133.54": [
+  "alert"
  ]
 }
