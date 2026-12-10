@@ -42,5 +42,8 @@
  "SKHYNIX|sotto|924.8": [
   "alert",
   "rottura"
+ ],
+ "AVGO|sopra|328.27": [
+  "alert"
  ]
 }
