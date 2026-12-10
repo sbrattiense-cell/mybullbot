@@ -20,5 +20,12 @@
  "SNXX|sopra|16.53": [
   "alert",
   "rottura"
+ ],
+ "EWY|sopra|149.34": [
+  "alert"
+ ],
+ "SAMSUNG|sopra|142.39504872": [
+  "alert",
+  "finta"
  ]
 }
