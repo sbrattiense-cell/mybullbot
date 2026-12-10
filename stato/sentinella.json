@@ -17,7 +17,8 @@
  ],
  "XPL|sotto|0.0246": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "SAMSUNG|sopra|142.47323053": [
   "alert"
@@ -27,7 +28,8 @@
  ],
  "ZHIPU|sopra|51.29": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta"
  ],
  "SKHY|sotto|130.78718068": [
   "alert"
