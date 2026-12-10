@@ -46,7 +46,8 @@
  ],
  "DRAM|sopra|42.26": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "DRAM|sotto|41.57": [
   "alert",
@@ -54,7 +55,8 @@
   "finta"
  ],
  "ZEC|sopra|764.39": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ZHONGJI|sopra|65.78": [
   "alert"
