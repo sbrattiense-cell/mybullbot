@@ -1,75 +1,38 @@
 {
- "MU|sopra|705.87": [
-  "alert"
- ],
  "SPCX|sotto|135.53": [
   "alert"
  ],
- "SKHY|sotto|120.89#p": {
-  "confermato": true,
-  "tf": "D",
-  "v": -1,
-  "zona": [
-   120.89,
-   121.25
-  ],
-  "bordo_vicino": 121.25,
-  "bordo_lontano": 120.89,
-  "alert": 121.4925,
-  "livello": 120.89,
-  "nome": "6 tocchi daily, fintato 1x",
-  "conferme": [
-   "2 tocchi 30M (prossimo = 3\u00b0 tocco), ravvicinati 121,25"
-  ],
-  "target_finta": 122.89,
-  "nome_target_finta": "minimo di ieri",
-  "target_rottura": 115.17,
-  "nome_target_rottura": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
-  "stop_rottura": 121.4925,
-  "stop_finta": 120.82955500000001,
-  "mezza_rottura": false,
-  "mezza_finta": false,
-  "setup": {
-   "nome": "nessun setup codificato (T1/T2)",
-   "fav": "rottura",
-   "pro": [],
-   "rischi": [
-    "short in rottura: target gia' preso (EMA10, EMA5), entra a mezza size"
-   ],
-   "validita": "BASSA",
-   "punti": 0.5
-  }
- },
- "SKHY|sotto|120.89": [
-  "alert",
-  "finta"
- ],
- "SKHY|sopra|122.89": [
-  "alert"
- ],
- "OKB|sotto|79.32": [
-  "alert",
-  "finta"
- ],
- "SKHYNIX|sopra|885.29": [
-  "alert"
- ],
- "RIVER|sopra|0.6863": [
+ "SPCX|sopra|137.72": [
   "alert",
   "rottura"
  ],
- "SKHYNIX|sotto|874.7": [
+ "XPL|sopra|0.02295": [
+  "alert",
+  "finta"
+ ],
+ "XPL|sotto|0.02257": [
   "alert"
  ],
- "ANTHROPIC|sotto|114.01": [
+ "PIEVERSE|sopra|4.65665": [
   "alert",
   "finta"
  ],
- "ENA|sopra|0.09369": [
-  "alert",
-  "finta"
+ "PIEVERSE|sotto|4.5351": [
+  "alert"
  ],
- "LIT|sotto|1.9551": [
+ "SKHY|sopra|124.99": [
+  "alert",
+  "rottura"
+ ],
+ "UNITREE|sopra|111.25": [
+  "alert",
+  "rottura"
+ ],
+ "DRAM|sopra|39.4": [
+  "alert",
+  "rottura"
+ ],
+ "NBIS|sopra|89.6": [
   "alert",
   "rottura"
  ]
