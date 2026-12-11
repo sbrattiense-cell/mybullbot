@@ -1,54 +1,36 @@
 {
- "XPL|sotto|0.02257": [
-  "alert",
-  "finta"
- ],
- "DRAM|sotto|39.4": [
-  "alert",
-  "finta"
- ],
- "SPCX|sopra|139.63": [
-  "alert",
-  "finta",
-  "rottura"
- ],
- "XPL|sopra|0.0232": [
-  "alert",
-  "finta"
- ],
- "OKB|sopra|82.41": [
-  "alert",
-  "finta",
-  "rottura"
- ],
- "SNXX|sopra|15.33": [
-  "alert"
- ],
- "SNXX|sotto|15.18": [
-  "alert",
-  "rottura"
- ],
- "ALLO|sotto|0.12264": [
-  "alert",
-  "anticipo",
-  "rottura"
- ],
- "UNITREE|sotto|111.25": [
-  "alert",
-  "rottura"
- ],
- "SKHY|sopra|127.64": [
-  "alert"
- ],
- "DRAM|sopra|40.44300787": [
-  "alert",
-  "finta"
- ],
- "SPCX|sotto|137.72": [
-  "alert",
-  "finta"
- ],
- "ALLO|sopra|0.1257": [
-  "alert"
- ]
+ "UVXY|sotto|21.56#p": {
+  "confermato": true,
+  "tf": "D",
+  "v": -1,
+  "zona": [
+   21.45,
+   21.56
+  ],
+  "bordo_vicino": 21.56,
+  "bordo_lontano": 21.45,
+  "alert": 21.603119999999997,
+  "livello": 21.56,
+  "nome": "5 tocchi daily, fintato 1x",
+  "conferme": [
+   "6 tocchi 1H, fintato 2x 21,56",
+   "2 tocchi 30M (prossimo = 3\u00b0 tocco), fintato 1x 21,45"
+  ],
+  "target_finta": 22.72,
+  "nome_target_finta": "2 tocchi mensile (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+  "target_rottura": 21.17,
+  "nome_target_rottura": "3 tocchi settimanale, ravvicinati",
+  "stop_rottura": 21.603119999999997,
+  "stop_finta": 21.439275000000002,
+  "mezza_rottura": false,
+  "mezza_finta": false,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [],
+   "validita": "BASSA",
+   "punti": 1.0
+  }
+ }
 }
