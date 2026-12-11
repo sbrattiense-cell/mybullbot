@@ -8,10 +8,13 @@
  ],
  "ANTHROPIC|sopra|114.01": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta",
+  "rottura"
  ],
  "ANTHROPIC|sotto|113.15": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "SKHYNIX|sotto|885.29": [
   "alert",
@@ -64,6 +67,17 @@
   }
  },
  "SKHY|sotto|120.89": [
+  "alert",
+  "finta"
+ ],
+ "PUMP|sotto|0.002365": [
+  "alert",
+  "finta"
+ ],
+ "SKHY|sopra|122.89": [
+  "alert"
+ ],
+ "OKB|sotto|79.32": [
   "alert",
   "finta"
  ]
