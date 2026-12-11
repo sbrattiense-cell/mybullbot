@@ -38,7 +38,8 @@
   }
  },
  "WLFI|sotto|0.006626": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "XPL|sopra|0.0246": [
   "alert",
@@ -51,5 +52,8 @@
  "PROS|sopra|0.7549": [
   "alert",
   "finta"
+ ],
+ "DRAM|sopra|40.75": [
+  "alert"
  ]
 }
