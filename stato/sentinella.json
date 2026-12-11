@@ -11,11 +11,13 @@
   "finta"
  ],
  "XPL|sotto|0.02257": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "PIEVERSE|sopra|4.65665": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "PIEVERSE|sotto|4.5351": [
   "alert"
