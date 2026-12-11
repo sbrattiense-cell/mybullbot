@@ -39,5 +39,17 @@
  },
  "WLFI|sotto|0.006626": [
   "alert"
+ ],
+ "XPL|sopra|0.0246": [
+  "alert",
+  "rottura"
+ ],
+ "EDEN|sopra|0.0868": [
+  "alert",
+  "finta"
+ ],
+ "PROS|sopra|0.7549": [
+  "alert",
+  "finta"
  ]
 }
