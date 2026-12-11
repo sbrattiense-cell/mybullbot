@@ -3,13 +3,17 @@
   "alert"
  ],
  "MU|sotto|705.76": [
-  "alert"
+  "alert",
+  "anticipo",
+  "rottura"
  ],
  "NBIS|sotto|89.565": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ANTHROPIC|sotto|114.81": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "AVGO|sotto|320.78964415": [
   "alert"
@@ -24,7 +28,8 @@
  ],
  "SPCX|sotto|137.39": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta"
  ],
  "ZHONGJI|sotto|60.45": [
   "alert"
