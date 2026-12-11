@@ -41,6 +41,11 @@
   "finta"
  ],
  "UVXY|sotto|21.56": [
-  "alert"
+  "alert",
+  "anticipo"
+ ],
+ "ANTHROPIC|sopra|121.245": [
+  "alert",
+  "anticipo"
  ]
 }
