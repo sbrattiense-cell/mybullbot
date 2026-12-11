@@ -62,7 +62,8 @@
   "alert"
  ],
  "ANTHROPIC|sotto|114.01": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "ENA|sopra|0.09369": [
   "alert",
