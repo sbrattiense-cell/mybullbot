@@ -4,17 +4,22 @@
   "finta"
  ],
  "DRAM|sotto|39.4": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "SPCX|sopra|139.63": [
-  "alert"
+  "alert",
+  "finta",
+  "rottura"
  ],
  "XPL|sopra|0.0232": [
   "alert",
   "finta"
  ],
  "OKB|sopra|82.41": [
-  "alert"
+  "alert",
+  "finta",
+  "rottura"
  ],
  "SNXX|sopra|15.33": [
   "alert"
@@ -25,10 +30,25 @@
  ],
  "ALLO|sotto|0.12264": [
   "alert",
+  "anticipo",
   "rottura"
  ],
  "UNITREE|sotto|111.25": [
   "alert",
   "rottura"
+ ],
+ "SKHY|sopra|127.64": [
+  "alert"
+ ],
+ "DRAM|sopra|40.44300787": [
+  "alert",
+  "finta"
+ ],
+ "SPCX|sotto|137.72": [
+  "alert",
+  "finta"
+ ],
+ "ALLO|sopra|0.1257": [
+  "alert"
  ]
 }
