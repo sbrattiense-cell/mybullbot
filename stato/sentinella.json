@@ -32,5 +32,15 @@
    "validita": "BASSA",
    "punti": 1.0
   }
- }
+ },
+ "ZHIPU|sopra|55.89": [
+  "alert"
+ ],
+ "RIVER|sotto|0.959": [
+  "alert",
+  "finta"
+ ],
+ "UVXY|sotto|21.56": [
+  "alert"
+ ]
 }
