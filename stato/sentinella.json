@@ -1,18 +1,5 @@
 {
- "SKHY|sopra|130.26": [
-  "alert"
- ],
- "SKHYNIX|sopra|923.7": [
-  "alert"
- ],
  "EWY|sopra|143.58": [
-  "alert"
- ],
- "ZEC|sotto|739.41": [
-  "alert",
-  "rottura"
- ],
- "LIT|sotto|1.892": [
   "alert"
  ],
  "SPCX|sopra|145.75#p": {
@@ -54,20 +41,46 @@
  "SPCX|sopra|145.75": [
   "alert"
  ],
- "SKHY|sotto|128.51190838": [
+ "ALLO|sopra|0.13828": [
   "alert"
  ],
- "LIT|sopra|1.9507": [
-  "alert"
- ],
- "PIEVERSE|sotto|4.3852": [
+ "GIGGLE|sopra|20.64": [
   "alert",
-  "finta",
   "rottura"
  ],
- "ALLO|sopra|0.13718": [
-  "alert",
-  "finta",
-  "rottura"
- ]
+ "MU|sopra|776.34#p": {
+  "confermato": true,
+  "tf": "D",
+  "v": 1,
+  "zona": [
+   775.46,
+   776.34
+  ],
+  "bordo_vicino": 775.46,
+  "bordo_lontano": 776.34,
+  "alert": 773.90908,
+  "livello": 776.34,
+  "nome": "doppio massimo daily (fintato)",
+  "conferme": [
+   "3 tocchi 4H, fintato 1x 775,46"
+  ],
+  "target_finta": 765.29,
+  "nome_target_finta": "massimo di ieri",
+  "target_rottura": 791.36,
+  "nome_target_rottura": "5 tocchi daily",
+  "stop_rottura": 773.90908,
+  "stop_finta": 776.72817,
+  "mezza_rottura": false,
+  "mezza_finta": false,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "long in rottura: target gia' preso (EMA10, EMA5), entra a mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.5
+  }
+ }
 }

@@ -33,10 +33,19 @@ def IMPV(k, d):
     try: return float(B.IMP.get(k, d))
     except Exception: return d
 SEC = {'5m': 300, '1h': 3600, '4h': 14400, 'D': 86400}
-PRIO = {'BADV': 0, 'BUDS': 1, 'BUD4': 2, 'TTPS': 3, 'TTP1': 4, 'T60S': 5, 'MDI1': 6, 'BOM5': 7}
-NOMI = {'BADV': 'BAD 4H SHORT VOLUME', 'TTPS': 'TERZO TOCCO PLUS 1H SHORT', 'T60S': 'TERZO TOCCO EMA60 1H SHORT', 'BUDS': 'BUD 4H DAILY IN SALITA (in prova)', 'BUD4': 'BUD 4H', 'TTP1': 'TERZO TOCCO PLUS 1H', 'MDI1': 'ROTTURA MASSIMO DI IERI 1H', 'BAD4': 'BAD 4H', 'BOM5': 'BOMBA 5M'}
-MAXH = {'BADV': 96, 'TTPS': 48, 'T60S': 48, 'BUDS': 96, 'BUD4': 96, 'BAD4': 96, 'TTP1': 48, 'MDI1': 48, 'BOM5': 4}          # ore massime di tenuta
-TF_EMA = {'BADV': '4h', 'TTPS': '1h', 'T60S': '1h', 'BUDS': '4h', 'BUD4': '4h', 'BAD4': '4h', 'TTP1': '1h', 'MDI1': '1h', 'BOM5': '5m'}
+# modo "alto_basso": daily -> TF di riferimento -> 5M (vedi alto_basso.py)
+AB = {'ATTPL': ('TERZO TOCCO PLUS 1H', '1h', 1, 'TTP'), 'ATTPS': ('TERZO TOCCO PLUS 1H', '1h', -1, 'TTP'),
+      'AMDIL': ('ROTTURA MASSIMO DI IERI 1H', '1h', 1, 'MDI'), 'AMDIS': ('ROTTURA MINIMO DI IERI 1H', '1h', -1, 'MDI'),
+      'AT60L': ('TERZO TOCCO EMA60 1H', '1h', 1, 'T60'), 'AT60S': ('TERZO TOCCO EMA60 1H', '1h', -1, 'T60'),
+      'ABUDL': ('BUD 4H', '4h', 1, 'BUD'), 'ABADS': ('BAD 4H', '4h', -1, 'BUD')}
+PRIO = {'ABUDL': 0, 'ABADS': 0, 'ATTPL': 1, 'ATTPS': 1, 'AT60L': 2, 'AT60S': 2, 'AMDIL': 3, 'AMDIS': 3,
+        'BADV': 0, 'BUDS': 1, 'BUD4': 2, 'TTPS': 3, 'TTP1': 4, 'T60S': 5, 'MDI1': 6, 'BOM5': 7}
+NOMI = {k: v[0] for k, v in AB.items()}
+NOMI.update({'BADV': 'BAD 4H SHORT VOLUME', 'TTPS': 'TERZO TOCCO PLUS 1H SHORT', 'T60S': 'TERZO TOCCO EMA60 1H SHORT', 'BUDS': 'BUD 4H DAILY IN SALITA (in prova)', 'BUD4': 'BUD 4H', 'TTP1': 'TERZO TOCCO PLUS 1H', 'MDI1': 'ROTTURA MASSIMO DI IERI 1H', 'BAD4': 'BAD 4H', 'BOM5': 'BOMBA 5M'})
+MAXH = {k: (48 if v[1] == '1h' else 96) for k, v in AB.items()}
+MAXH.update({'BADV': 96, 'TTPS': 48, 'T60S': 48, 'BUDS': 96, 'BUD4': 96, 'BAD4': 96, 'TTP1': 48, 'MDI1': 48, 'BOM5': 4})          # ore massime di tenuta
+TF_EMA = {k: v[1] for k, v in AB.items()}
+TF_EMA.update({'BADV': '4h', 'TTPS': '1h', 'T60S': '1h', 'BUDS': '4h', 'BUD4': '4h', 'BAD4': '4h', 'TTP1': '1h', 'MDI1': '1h', 'BOM5': '5m'})
 
 
 def carica(nome, vuoto):
@@ -214,7 +223,7 @@ def apri(st, a, en, t, msg):
     if size < 0.2 * voluta:
         st['saltati'] = st.get('saltati', 0) + 1; return False
     tr = dict(sym=a['sym'], tec=a['tec'], v=a['v'], entrata=en, stop=a['stop'], stop_iniziale=a['stop'], t_entrata=t, t_ultimo=t, pareggio=False,
-              size=round(size, 2), rischio_usdt=round(size * rp / 100, 2))
+              size=round(size, 2), rischio_usdt=round(size * rp / 100, 2), tf=TF_EMA.get(a['tec'], '1h'))
     aperti.append(tr)
     verso = 'LONG' if a['v'] > 0 else 'SHORT'; tf = TF_EMA[a['tec']].upper(); R = abs(en - a['stop']); v = a['v']
     if a['tec'] == 'BOM5' and not B.IMP.get('messaggi_bomba'): return True       # bomba: trade su carta in silenzio (nel riepilogo e in /conto)
@@ -222,6 +231,7 @@ def apri(st, a, en, t, msg):
                f"Entrata <b>{B.f(en)}</b>\nStop <b>{B.f(a['stop'])}</b> (-{rp:.2f}%)\n"
                f"TP1 <b>{B.f(en + v * R)}</b> (+1R: stop a pareggio) · TP2 <b>{B.f(en + v * 2 * R)}</b> (+2R)\n"
                f"Poi esco alla prima chiusura {tf} oltre la EMA10\n"
+               + (f"<i>{a['perche']}</i>\n" if a['tec'] in AB else '') +
                f"💰 Size {tr['size']:.0f} USDT · rischio {tr['rischio_usdt']:.2f} USDT")
     return True
 
@@ -237,8 +247,14 @@ def grafico_entrata(fonte, candele, a, en, t, msg, ora):
                (en + v * R, 'TP1 +1R', '#1f9d6b', True), (en + v * 2 * R, 'TP2 +2R', '#1f9d6b', True)]
         zona = [(min(a['liv'], en), max(a['liv'], en), '#f1c40f')] if a.get('liv') else []
         png = G.disegna(c, f"{NOMI[a['tec']]} · {'LONG' if a['v'] > 0 else 'SHORT'} {a['sym']} · {tf.upper()}", liv, (t, en, a['v']), zona)
-        msg[-1] = (msg[-1], png)
+        msg[-1] = (msg[-1], png, bottoni(a['sym'], tf))
     except Exception as e: print('grafico', a['sym'], e)
+
+
+def bottoni(sym, tf):
+    """bottoni sotto il messaggio: grafico 5M, TF della tecnica, daily (li gestisce aggiorna.py)"""
+    tfs = ['5m', tf, 'D'] if tf not in ('5m', 'D') else ['5m', '1h', 'D']
+    return json.dumps({'inline_keyboard': [[{'text': f'📉 {x.upper()}', 'callback_data': f'g|{sym}|{x}'} for x in tfs]]})
 
 
 def veloci(fonte, s, tf, n):
@@ -259,6 +275,44 @@ def veloci(fonte, s, tf, n):
             if len(c) >= 5: return [list(x) for x in c[-n:]]
         except Exception: continue
     return []
+
+
+def riconosci_alto_basso(st, fonte, candele, monete, ora, occupate, nuovo_tf, inizio):
+    """daily (contesto, una volta al giorno) -> conformazione 1H/4H sull'ultima candela chiusa -> attesa della conformazione 5M"""
+    import alto_basso as A5
+    attive = [x.strip().upper() for x in str(B.IMP.get('tecniche_ab', ','.join(AB))).split(',') if x.strip()]
+    richiesti = [x.strip() for x in str(B.IMP.get('daily_richiesti', 'lv,conf,ema,spa')).split(',') if x.strip()]
+    oggi = int(ora // 86400)
+    if st.get('ab_giorno') != oggi:
+        nuovo = {}
+        for s in monete:
+            try:
+                x = A5.contesto(chiuse(candele(fonte, s, 'D', 300), 'D', ora))
+                if x: nuovo[s] = x
+            except Exception as e: print('daily', s, e)
+        st['ab'] = nuovo; st['ab_giorno'] = oggi
+    for s in monete:
+        if time.perf_counter() - inizio > 240: print('alto-basso: tempo finito, riprendo al prossimo giro'); break
+        ctx = st.get('ab', {}).get(s)
+        if not ctx or s in occupate: continue
+        for tf, sec, ore in (('4h', 14400, 8), ('1h', 3600, 4)):
+            ultima = (int(ora) // sec) * sec - sec
+            if not nuovo_tf(s, tf, ultima): continue
+            try: c = chiuse(candele(fonte, s, tf, 300), tf, ora)
+            except Exception as e: print('tf', s, e); continue
+            if not c or c[-1][0] != ultima: continue
+            for v in (1, -1):
+                for tec, L in A5.segnali_tf(c, tf, v, ctx):
+                    k = next((k for k, x in AB.items() if x[1] == tf and x[2] == v and x[3] == tec), None)
+                    if not k or k not in attive: continue
+                    ok, testo = A5.controlla_daily(ctx, v, c[-1][4], richiesti)
+                    if not ok: continue
+                    da = ultima + sec
+                    st['attesa'].append(dict(sym=s, tec=k, v=v, trig=None, stop=None, liv=L, etich=A5.NOMI_TEC[tec], da=da, scade=da + ore * 3600,
+                                             perche=f"Daily: {testo}\n{tf.upper()}: {A5.NOMI_TEC[tec]} a {B.f(L)}"))
+                    occupate.add(s); break
+                if s in occupate: break
+            if s in occupate: break
 
 
 def grafico_uscita(fonte, candele, tr, ora):
@@ -301,6 +355,9 @@ def giro(fonte, candele, monete, invia_fn):
         if st['visti'].get(k) == ultima: return False
         st['visti'][k] = ultima; return True
     # 2) riconoscimento (al massimo ~4 minuti: il giro della sentinella ne ha 8)
+    if B.IMP.get('modo', 'alto_basso') == 'alto_basso':
+        riconosci_alto_basso(st, fonte, candele, monete, ora, occupate, nuovo_tf, inizio)
+        monete = []                                       # le tecniche vecchie non girano in questo modo
     for s in monete:
         if time.perf_counter() - inizio > 240: print('arsenale: tempo finito, riprendo al prossimo giro'); break
         ctx = st['ctx'].get(s)
@@ -360,10 +417,20 @@ def giro(fonte, candele, monete, invia_fn):
         except Exception as e: print('arsenale', s, e)
     # 3) entrate (sulle 5M dopo il segnale)
     resta = []
-    for a in sorted(st['attesa'], key=lambda a: PRIO[a['tec']]):
+    for a in sorted(st['attesa'], key=lambda a: PRIO.get(a['tec'], 9)):
         try: c5 = chiuse(candele(fonte, a['sym'], '5m', 300), '5m', ora)
         except Exception: resta.append(a); continue
         v = a['v']; fatto = False
+        if a['tec'] in AB:                                    # alto-basso: serve una conformazione a 5 minuti
+            import alto_basso as A5
+            if ora >= a['scade'] or a['sym'] in {t['sym'] for t in st['aperti'] if t['tec'] != 'BOM5'}: continue
+            x = A5.trigger_5m(c5, a['da'], v, a['liv']) if c5 else None
+            if x:
+                a['stop'] = x['stop']; a['perche'] += f"\n5M: {x['tipo']}"
+                if apri(st, a, x['entrata'], x['t'], msg): grafico_entrata(fonte, candele, a, x['entrata'], x['t'], msg, ora)
+                continue
+            if c5: a['da'] = c5[-1][0] + 300                 # le 5M gia' guardate non si riguardano
+            resta.append(a); continue
         for t, o, h, l, c in c5:
             if t < a['dal']: continue
             if t >= a['scade']: fatto = True; break
@@ -391,7 +458,7 @@ def giro(fonte, candele, monete, invia_fn):
             if tr['tec'] == 'BOM5' and not B.IMP.get('messaggi_bomba'): continue
             testo = m + f"\n💰 Conto {st['saldo']:.2f} USDT ({(st['saldo'] / st['partenza'] - 1) * 100:+.2f}% dalla partenza)"
             png = grafico_uscita(fonte, candele, tr, ora) if B.IMP.get('grafici_entrata', True) else None
-            msg.append((testo, png) if png else testo)
+            msg.append((testo, png, bottoni(tr['sym'], TF_EMA.get(tr['tec'], '1h'))) if png else testo)
         else: ancora.append(tr)
     st['aperti'] = ancora; st['chiusi'] = st['chiusi'][-3000:]
     # 5) riepilogo una volta al giorno (alle 8 italiane circa): quanti trade e PNL
@@ -401,7 +468,7 @@ def giro(fonte, candele, monete, invia_fn):
         if ieri:
             per = {}
             for t in ieri: per.setdefault(t['tec'], []).append(t['pnl'])
-            righe = '\n'.join(f"• {NOMI[k]}: {len(x)} trade, {sum(x):+.2f}% totale" for k, x in sorted(per.items(), key=lambda z: PRIO[z[0]]))
+            righe = '\n'.join(f"• {NOMI.get(k, k)}{'' if k not in AB else (' long' if AB[k][2] > 0 else ' short')}: {len(x)} trade, {sum(x):+.2f}% totale" for k, x in sorted(per.items(), key=lambda z: PRIO.get(z[0], 9)))
             righe += f"\n💰 Conto {st['saldo']:.2f} USDT · ultime 24h {sum(t.get('pnl_usdt', 0) for t in ieri):+.2f} USDT · dalla partenza {(st['saldo'] / st['partenza'] - 1) * 100:+.2f}%"
             msg.append(f"📊 <b>Arsenale su carta · ultime 24 ore</b>\n{righe}\nTotale {sum(t['pnl'] for t in ieri):+.2f}% su {len(ieri)} trade · saltati per limite trade aperti: {st.get('saltati', 0)}")
             st['saltati'] = 0

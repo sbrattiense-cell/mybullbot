@@ -32,19 +32,22 @@ MAX_APERTI = 10          # vale l'impostazione max_aperti
 def IMPV(k, d):
     try: return float(B.IMP.get(k, d))
     except Exception: return d
-SEC = {'5m': 300, '1h': 3600, '4h': 14400, 'D': 86400}
+SEC = {'5m': 300, '30m': 1800, '1h': 3600, '4h': 14400, 'D': 86400}
 # modo "alto_basso": daily -> TF di riferimento -> 5M (vedi alto_basso.py)
 AB = {'ATTPL': ('TERZO TOCCO PLUS 1H', '1h', 1, 'TTP'), 'ATTPS': ('TERZO TOCCO PLUS 1H', '1h', -1, 'TTP'),
       'AMDIL': ('ROTTURA MASSIMO DI IERI 1H', '1h', 1, 'MDI'), 'AMDIS': ('ROTTURA MINIMO DI IERI 1H', '1h', -1, 'MDI'),
       'AT60L': ('TERZO TOCCO EMA60 1H', '1h', 1, 'T60'), 'AT60S': ('TERZO TOCCO EMA60 1H', '1h', -1, 'T60'),
       'ABUDL': ('BUD 4H', '4h', 1, 'BUD'), 'ABADS': ('BAD 4H', '4h', -1, 'BUD')}
-PRIO = {'ABUDL': 0, 'ABADS': 0, 'ATTPL': 1, 'ATTPS': 1, 'AT60L': 2, 'AT60S': 2, 'AMDIL': 3, 'AMDIS': 3,
+PRIO = {'ZONA': 0, 'ABUDL': 0, 'ABADS': 0, 'ATTPL': 1, 'ATTPS': 1, 'AT60L': 2, 'AT60S': 2, 'AMDIL': 3, 'AMDIS': 3,
         'BADV': 0, 'BUDS': 1, 'BUD4': 2, 'TTPS': 3, 'TTP1': 4, 'T60S': 5, 'MDI1': 6, 'BOM5': 7}
 NOMI = {k: v[0] for k, v in AB.items()}
+NOMI['ZONA'] = 'ZONA TRIGGER DAILY'
 NOMI.update({'BADV': 'BAD 4H SHORT VOLUME', 'TTPS': 'TERZO TOCCO PLUS 1H SHORT', 'T60S': 'TERZO TOCCO EMA60 1H SHORT', 'BUDS': 'BUD 4H DAILY IN SALITA (in prova)', 'BUD4': 'BUD 4H', 'TTP1': 'TERZO TOCCO PLUS 1H', 'MDI1': 'ROTTURA MASSIMO DI IERI 1H', 'BAD4': 'BAD 4H', 'BOM5': 'BOMBA 5M'})
 MAXH = {k: (48 if v[1] == '1h' else 96) for k, v in AB.items()}
+MAXH['ZONA'] = 72
 MAXH.update({'BADV': 96, 'TTPS': 48, 'T60S': 48, 'BUDS': 96, 'BUD4': 96, 'BAD4': 96, 'TTP1': 48, 'MDI1': 48, 'BOM5': 4})          # ore massime di tenuta
 TF_EMA = {k: v[1] for k, v in AB.items()}
+TF_EMA['ZONA'] = '30m'
 TF_EMA.update({'BADV': '4h', 'TTPS': '1h', 'T60S': '1h', 'BUDS': '4h', 'BUD4': '4h', 'BAD4': '4h', 'TTP1': '1h', 'MDI1': '1h', 'BOM5': '5m'})
 
 
@@ -186,13 +189,18 @@ def bomba(c5, v):
 def gestisci(tr, c5, ctf):
     v, en = tr['v'], tr['entrata']; R = abs(en - tr['stop_iniziale'])
     Ct = [x[4] for x in ctf]; e = ema_tv(Ct, 10); e_di = {x[0]: e[i] for i, x in enumerate(ctf)}; dur = SEC[TF_EMA[tr['tec']]]
+    zona = tr['tec'] == 'ZONA'                   # gestione di Bull: pareggio a +1%, da +2,5% comanda la EMA10 30M, uscita al target
     for t, o, h, l, c in c5:
         if t < tr['t_ultimo']: continue
         fine = t + 300
         if ((l if v > 0 else h) - tr['stop']) * v <= 0:
             return chiudi(tr, tr['stop'] if (o - tr['stop']) * v > 0 else o, fine, 'pareggio' if tr['pareggio'] else 'stop')
-        if not tr['pareggio'] and ((h if v > 0 else l) - en) * v >= R: tr['pareggio'] = True; tr['stop'] = en * (1 + v * FEE / 100)
-        if tr['pareggio'] and fine % dur == 0:
+        fav = ((h if v > 0 else l) - en) * v
+        if zona and tr.get('target') and ((h if v > 0 else l) - tr['target']) * v >= 0:
+            return chiudi(tr, tr['target'], fine, f"🎯 target preso ({tr.get('nome_target', '')})")
+        if not tr['pareggio'] and fav >= (en * 0.01 if zona else R): tr['pareggio'] = True; tr['stop'] = en * (1 + v * FEE / 100)
+        if zona and fav >= en * 0.025: tr['armato'] = True
+        if (tr.get('armato') if zona else tr['pareggio']) and fine % dur == 0:
             x = e_di.get(fine - dur)
             if x is not None and (c - x) * v < 0: return chiudi(tr, c, fine, f"chiusura {TF_EMA[tr['tec']].upper()} oltre la EMA10 (stanchezza)")
         if fine - tr['t_entrata'] >= MAXH[tr['tec']] * 3600: return chiudi(tr, c, fine, 'tempo massimo')
@@ -251,10 +259,11 @@ def grafico_entrata(fonte, candele, a, en, t, msg, ora):
     except Exception as e: print('grafico', a['sym'], e)
 
 
-def bottoni(sym, tf):
-    """bottoni sotto il messaggio: grafico 5M, TF della tecnica, daily (li gestisce aggiorna.py)"""
-    tfs = ['5m', tf, 'D'] if tf not in ('5m', 'D') else ['5m', '1h', 'D']
-    return json.dumps({'inline_keyboard': [[{'text': f'📉 {x.upper()}', 'callback_data': f'g|{sym}|{x}'} for x in tfs]]})
+def bottoni(sym, tf=None):
+    """link che funzionano sempre: grafici TradingView (5M, 1H, daily) e la pagina del future su Bitget"""
+    tv = lambda iv: f'https://www.tradingview.com/chart/?symbol=BITGET:{sym}USDT.P&interval={iv}'
+    return json.dumps({'inline_keyboard': [[{'text': '📈 TV 5M', 'url': tv('5')}, {'text': '📈 TV 1H', 'url': tv('60')}, {'text': '📈 TV D', 'url': tv('D')}],
+                                           [{'text': '💱 Bitget', 'url': f'https://www.bitget.com/futures/usdt/{sym}USDT'}]]})
 
 
 def veloci(fonte, s, tf, n):
@@ -339,7 +348,7 @@ def giro(fonte, candele, monete, invia_fn):
     if not isinstance(st.get('saldo'), (int, float)):
         st['saldo'] = st['partenza'] = IMPV('conto_usdt', 1000.0); st['dal'] = int(ora)
     # 1) contesto daily, una volta al giorno
-    if st['ctx'].get('_giorno') != oggi:
+    if st['ctx'].get('_giorno') != oggi and B.IMP.get('modo', 'zone') != 'zone':
         nuovo = {'_giorno': oggi}
         for s in monete:
             try:
@@ -355,9 +364,10 @@ def giro(fonte, candele, monete, invia_fn):
         if st['visti'].get(k) == ultima: return False
         st['visti'][k] = ultima; return True
     # 2) riconoscimento (al massimo ~4 minuti: il giro della sentinella ne ha 8)
-    if B.IMP.get('modo', 'alto_basso') == 'alto_basso':
+    modo = B.IMP.get('modo', 'zone')
+    if modo == 'alto_basso':
         riconosci_alto_basso(st, fonte, candele, monete, ora, occupate, nuovo_tf, inizio)
-        monete = []                                       # le tecniche vecchie non girano in questo modo
+    if modo in ('alto_basso', 'zone'): monete = []          # 'zone': entrano solo i trade delle zone trigger daily (sentinella)
     for s in monete:
         if time.perf_counter() - inizio > 240: print('arsenale: tempo finito, riprendo al prossimo giro'); break
         ctx = st['ctx'].get(s)
