@@ -43,6 +43,7 @@
  ],
  "ALLO|sopra|0.13828": [
   "alert",
+  "anticipo",
   "rottura"
  ],
  "GIGGLE|sopra|20.64": [
@@ -96,6 +97,7 @@
  ],
  "RIVER|sotto|1.085": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ]
 }

@@ -21,16 +21,16 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 ST = QUI / 'stato'; BK = QUI / 'backup'
-FILE_OK = {'bullbot.py', 'sentinella.py', 'analisi_bull.py', 'aggiorna.py', 'tecniche_live.py', 'grafico_live.py', 'avvia.py', 'alto_basso.py', 'impostazioni.json'}
+FILE_OK = {'bullbot.py', 'sentinella.py', 'analisi_bull.py', 'aggiorna.py', 'tecniche_live.py', 'grafico_live.py', 'avvia.py', 'alto_basso.py', 'zone_carta.py', 'impostazioni.json'}
 TOK = os.environ.get('TELEGRAM_TOKEN', '').strip()
 
 # copia dei valori di partenza: aggiorna.py non importa il bot, cosi' /ripristina funziona anche se un file nuovo e' rotto
-DEFAULT = dict(monete=60, classifica=9, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
+DEFAULT = dict(monete=60, classifica=15, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
                escludi=[], sentinella_attiva=True, sentinella_distanza_pct=3, catalogo_attivo=True,
                conto_usdt=1000.0, rischio_pct=1.0, rischio_short_pct=1.0, rischio_bomba_pct=0.25, leva_max=5.0,
                max_aperti=10, tecniche_da=1, tecniche_a=150,
                classifica_telegram=False, zone_telegram=False, messaggi_bomba=False,
-               modo='alto_basso', daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
+               modo='zone', rr_minimo=2.0, solo_trigger_daily=True, daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
 
 
 def impostazioni():
@@ -120,7 +120,7 @@ def grafico(arg):
     for x in L[:2]: zone.append((x['livello'] * 0.997, x['livello'] * 1.003, '#f1c40f'))
     png = G.disegna(c, f'{sym} · {tf.upper()} · {fonte}', liv, entrata, zone, mostra=100)
     cap = f"📈 <b>{sym}</b> {tf.upper()}\n" + ('\n'.join(righe) if righe else 'Nessun trigger dei TF grandi per questa moneta nell\'ultimo giro (solo le prime monete della classifica li hanno).')
-    return cap[:1024], png
+    return cap[:1024], png, bottoni_tf(sym)
 
 
 def manda_foto(cid, cap, png, kb=None):
@@ -172,10 +172,11 @@ COMANDI = [('conto', 'saldo del conto simulato e ultimi trade'), ('aperti', 'tra
            ('menu', 'mostra i tasti'), ('aiuto', 'tutti i comandi')]
 
 
-def bottoni_tf(sym, tf):
-    """bottoni sotto un trade: grafico 5M, TF della tecnica, daily"""
-    tfs = ['5m', tf, 'D'] if tf not in ('5m', 'D') else ['5m', '1h', 'D']
-    return json.dumps({'inline_keyboard': [[{'text': f'📉 {x.upper()}', 'callback_data': f'g|{sym}|{x}'} for x in tfs]]})
+def bottoni_tf(sym, tf=None):
+    """link che funzionano sempre: TradingView 5M / 1H / daily e il future su Bitget"""
+    tv = lambda iv: f'https://www.tradingview.com/chart/?symbol=BITGET:{sym}USDT.P&interval={iv}'
+    return json.dumps({'inline_keyboard': [[{'text': '📈 TV 5M', 'url': tv('5')}, {'text': '📈 TV 1H', 'url': tv('60')}, {'text': '📈 TV D', 'url': tv('D')}],
+                                           [{'text': '💱 Bitget', 'url': f'https://www.bitget.com/futures/usdt/{sym}USDT'}]]})
 
 
 def aperti():
@@ -186,7 +187,7 @@ def aperti():
     for t in ap:
         tf = {'BUD': '4h', 'BAD': '4h'}.get(t['tec'][:3], '1h') if t['tec'] not in ('BOM5',) else '5m'
         tf = t.get('tf', tf)
-        nome = {'ATTP': 'terzo tocco plus 1H', 'AMDI': 'massimo/minimo di ieri 1H', 'AT60': 'terzo tocco EMA60 1H', 'ABUD': 'BUD 4H', 'ABAD': 'BAD 4H'}.get(t['tec'][:4], t['tec'])
+        nome = {'ZONA': 'zona trigger daily', 'ATTP': 'terzo tocco plus 1H', 'AMDI': 'massimo/minimo di ieri 1H', 'AT60': 'terzo tocco EMA60 1H', 'ABUD': 'BUD 4H', 'ABAD': 'BAD 4H'}.get(t['tec'][:4], t['tec'])
         out.append(dict(text=f"{'🟢 LONG' if t['v'] > 0 else '🔴 SHORT'} <b>{t['sym']}</b> · {nome}\nEntrata {t['entrata']:.6g} · stop {t['stop']:.6g}"
                              + (' (a pareggio)' if t.get('pareggio') else '') + f" · size {t.get('size', 0):.0f} USDT", kb=bottoni_tf(t['sym'], tf)))
     return out
@@ -202,6 +203,8 @@ AIUTO = ('<b>Comandi MyBullBot</b>\n'
          '<code>/imposta rischio_pct 1</code> (long) · <code>/imposta rischio_short_pct 1</code> · <code>/imposta max_aperti 10</code> · con 0 una tecnica si spegne\n'
          '<code>/imposta daily_richiesti lv,conf,ema,spa</code> – controlli del daily (livello, conformazione, EMA, spazio)\n'
          '<code>/imposta modo vecchio</code> – torna alle tecniche di prima (short con volume) · <code>/imposta modo alto_basso</code>\n'
+         '/azzera – fa ripartire il conto simulato da 1000 USDT\n'
+         '<code>/imposta rr_minimo 2</code> – spazio minimo sul daily (spazio/rischio) per entrare\n'
          '/ripristina bullbot.py – torna alla versione prima\n'
          'Oppure mandami un file (bullbot.py, sentinella.py, analisi_bull.py, impostazioni.json) e lo installo.\n'
          '<i>Usa i tasti qui sotto. Per un grafico scrivi solo il nome della moneta (es. ADA, oppure ADA 4h).</i>')
@@ -252,6 +255,13 @@ def main():
             imp = impostazioni()
             if cmd in ('/aiuto', '/start', '/help', '/menu'): risposte.append(dict(text=AIUTO, kb=MENU))
             elif cmd == '/aperti': risposte += aperti()
+            elif cmd == '/azzera':
+                if arg[:1] != ['si']: risposte.append('Riparte il conto simulato da zero (1000 USDT, nessun trade). Per confermare scrivi <code>/azzera si</code>'); continue
+                cs = ST / 'carta.json'
+                try: st = json.loads(cs.read_text())
+                except Exception: st = {}
+                st.update(saldo=float(imp.get('conto_usdt', 1000)), partenza=float(imp.get('conto_usdt', 1000)), dal=int(time.time()), aperti=[], attesa=[], chiusi=[], saltati=0)
+                cs.write_text(json.dumps(st)); risposte.append('🔄 Conto simulato ripartito da zero.')
             elif cmd == '/impostazioni':
                 risposte.append('<b>Impostazioni di ricerca</b>\n' + '\n'.join(f'• {k}: <code>{json.dumps(v, ensure_ascii=False)}</code>' for k, v in imp.items()))
             elif cmd == '/imposta':

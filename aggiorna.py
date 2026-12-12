@@ -144,6 +144,39 @@ def stato_bot():
             f"Trade aperti: {ap}" + (f" · conto {sal:.2f} USDT" if sal is not None else ''))
 
 
+def carica_json(nome, vuoto):
+    try: return json.loads((ST / nome).read_text())
+    except Exception: return vuoto
+
+
+def salva_feedback(tid, **k):
+    fb = carica_json('feedback.json', {}); x = fb.setdefault(tid, {'quando': int(time.time())})
+    if 'commento' in k and x.get('commento'): k['commento'] = x['commento'] + ' | ' + k['commento']
+    x.update(k); ST.mkdir(exist_ok=True); (ST / 'feedback.json').write_text(json.dumps(fb, ensure_ascii=False))
+
+
+def esporta_feedback(fb):
+    """il tuo giudizio + tutto quello che il bot aveva visto (livello, conferme, spazio, entrata, stop, target, risultato)"""
+    st = carica_json('carta.json', {}); tr = {t.get('id'): t for t in st.get('aperti', []) + st.get('chiusi', []) if t.get('id')}
+    out = []
+    for tid, x in fb.items():
+        t = tr.get(tid, {})
+        out.append(dict(trade=tid, voto=x.get('voto'), commento=x.get('commento'), **{k: t.get(k) for k in (
+            'sym', 'v', 'titolo', 'nome_livello', 'livello', 'zona', 'conferme', 'motivo_5m', 'entrata', 'stop_iniziale', 'target', 'nome_target',
+            'spazio', 'rr', 't_entrata', 'uscita', 't_uscita', 'pnl', 'motivo')}))
+    return out
+
+
+def manda_file(cid, nome, dati, cap):
+    import uuid
+    b = uuid.uuid4().hex; body = b''
+    for k, v in (('chat_id', cid), ('caption', cap)):
+        body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+    body += f'--{b}\r\nContent-Disposition: form-data; name="document"; filename="{nome}"\r\nContent-Type: application/json\r\n\r\n'.encode() + dati + f'\r\n--{b}--\r\n'.encode()
+    urllib.request.urlopen(urllib.request.Request(f'https://api.telegram.org/bot{TOK}/sendDocument', data=body,
+                                                  headers={'Content-Type': f'multipart/form-data; boundary={b}'}), timeout=60).read()
+
+
 def conto():
     try: st = json.loads((ST / 'carta.json').read_text())
     except Exception: return 'Il conto simulato parte al primo giro della sentinella.'
@@ -167,7 +200,7 @@ MENU = json.dumps({'keyboard': [[{'text': '📊 Conto'}, {'text': '📂 Aperti'}
                    'resize_keyboard': True, 'is_persistent': True})
 TASTI = {'📊 Conto': '/conto', '📂 Aperti': '/aperti', '🤖 Stato': '/stato', '📉 Grafico': '/grafico', '🔄 Analisi': '/giro',
          '⚙️ Impostazioni': '/impostazioni', '❓ Aiuto': '/aiuto'}
-COMANDI = [('conto', 'saldo del conto simulato e ultimi trade'), ('aperti', 'trade aperti, con i grafici'), ('stato', 'il bot è acceso?'),
+COMANDI = [('feedback', 'il file con i tuoi giudizi sui trade, da mandare a Claude'), ('conto', 'saldo del conto simulato e ultimi trade'), ('aperti', 'trade aperti, con i grafici'), ('stato', 'il bot è acceso?'),
            ('grafico', 'grafico di una moneta: /grafico ADA 4h'), ('giro', 'analisi dei livelli subito'), ('impostazioni', 'impostazioni'),
            ('menu', 'mostra i tasti'), ('aiuto', 'tutti i comandi')]
 
@@ -204,6 +237,7 @@ AIUTO = ('<b>Comandi MyBullBot</b>\n'
          '<code>/imposta daily_richiesti lv,conf,ema,spa</code> – controlli del daily (livello, conformazione, EMA, spazio)\n'
          '<code>/imposta modo vecchio</code> – torna alle tecniche di prima (short con volume) · <code>/imposta modo alto_basso</code>\n'
          '/azzera – fa ripartire il conto simulato da 1000 USDT\n'
+         '<b>Il tuo giudizio</b>: 👍/👎 sotto ogni trade, oppure rispondi al messaggio del trade con come la vedi. /feedback ti manda il file da girare a Claude\n'
          '<code>/imposta rr_minimo 2</code> – spazio minimo sul daily (spazio/rischio) per entrare\n'
          '/ripristina bullbot.py – torna alla versione prima\n'
          'Oppure mandami un file (bullbot.py, sentinella.py, analisi_bull.py, impostazioni.json) e lo installo.\n'
@@ -216,8 +250,8 @@ def main():
     if not cid: print('chat non ancora nota: la impara il primo giro del bot'); return
     ST.mkdir(exist_ok=True); fo = ST / 'aggiorna.json'
     off = json.loads(fo.read_text()).get('offset', 0) if fo.exists() else 0
-    if not (ST / 'comandi_ok').exists():                    # una volta sola: i comandi nel tasto "/" di Telegram
-        try: tg('setMyCommands', {'commands': json.dumps([{'command': a, 'description': b} for a, b in COMANDI])}); (ST / 'comandi_ok').write_text('1')
+    if not (ST / 'comandi_ok2').exists():                    # una volta sola: i comandi nel tasto "/" di Telegram
+        try: tg('setMyCommands', {'commands': json.dumps([{'command': a, 'description': b} for a, b in COMANDI])}); (ST / 'comandi_ok2').write_text('1')
         except Exception as e: print('setMyCommands', e)
     up = tg('getUpdates', {'offset': off, 'timeout': 0}).get('result', [])
     if not up: return
@@ -225,6 +259,15 @@ def main():
     for u in up:
         off = max(off, u['update_id'] + 1)
         cq = u.get('callback_query')
+        if cq and cq.get('data', '').startswith('f|'):       # 👍 / 👎 sotto un trade
+            if str(cq.get('message', {}).get('chat', {}).get('id')) != str(cid): continue
+            _, tid, voto = cq['data'].split('|')
+            salva_feedback(tid, voto=voto)
+            try: tg('answerCallbackQuery', {'callback_query_id': cq['id'], 'text': 'Registrato 👍' if voto == 'ok' else 'Registrato 👎'})
+            except Exception: pass
+            risposte.append(f"📝 {tid.split('-')[0]}: {'👍 giusto' if voto == 'ok' else '👎 sbagliato'} registrato. "
+                            "Se vuoi spiegarmi perché, <b>rispondi al messaggio del trade</b> (tieni premuto → Rispondi) e scrivi come la vedi.")
+            continue
         if cq:                                              # bottone sotto un trade: grafico di quel TF
             try: tg('answerCallbackQuery', {'callback_query_id': cq['id'], 'text': 'Preparo il grafico…'})
             except Exception: pass
@@ -244,6 +287,11 @@ def main():
                 if nome == 'avvia.py': ST.mkdir(exist_ok=True); (ST / 'riavvia').write_text('1')
                 risposte.append(f'✅ <b>{nome}</b> installato (la versione vecchia è in backup). Vale dal prossimo giro.'); continue
             t = (m.get('text') or '').strip()
+            rif = (m.get('reply_to_message') or {}).get('message_id')
+            if rif and t and not t.startswith('/'):           # risposta al messaggio di un trade = il tuo commento
+                tid = carica_json('messaggi.json', {}).get(str(rif))
+                if tid:
+                    salva_feedback(tid, commento=t); risposte.append(f"📝 Commento salvato per {tid.split('-')[0]}. Lo uso per correggere il modo di entrare."); continue
             t = TASTI.get(t, t)
             if t == '/grafico': risposte.append('Scrivi il nome della moneta, per esempio <code>ADA</code> oppure <code>ADA 4h</code> (anche 5m, 1h, D).'); continue
             parti = t.split()
@@ -255,6 +303,12 @@ def main():
             imp = impostazioni()
             if cmd in ('/aiuto', '/start', '/help', '/menu'): risposte.append(dict(text=AIUTO, kb=MENU))
             elif cmd == '/aperti': risposte += aperti()
+            elif cmd == '/feedback':
+                fb = carica_json('feedback.json', {})
+                if not fb: risposte.append('Nessun feedback ancora: usa 👍/👎 sotto i trade o rispondi ai loro messaggi.'); continue
+                try: manda_file(cid, 'feedback_mybullbot.json', json.dumps(esporta_feedback(fb), indent=1, ensure_ascii=False).encode(),
+                                f'📝 {len(fb)} trade con il tuo giudizio. Inoltra questo file a Claude in chat: lo uso per correggere le regole di entrata.')
+                except Exception as e: risposte.append(f'❌ file non mandato: {str(e)[:150]}')
             elif cmd == '/azzera':
                 if arg[:1] != ['si']: risposte.append('Riparte il conto simulato da zero (1000 USDT, nessun trade). Per confermare scrivi <code>/azzera si</code>'); continue
                 cs = ST / 'carta.json'
