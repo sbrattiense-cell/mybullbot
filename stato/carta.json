@@ -9,7 +9,7 @@
    "stop": 0.5215,
    "stop_iniziale": 0.5215,
    "t_entrata": 1796872800,
-   "t_ultimo": 1797096000,
+   "t_ultimo": 1797099600,
    "pareggio": false,
    "size": 246.97,
    "rischio_usdt": 9.63
@@ -22,31 +22,52 @@
    "stop": 2.68224048638,
    "stop_iniziale": 2.7003494999999997,
    "t_entrata": 1796933700,
-   "t_ultimo": 1797096000,
+   "t_ultimo": 1797099600,
    "pareggio": true,
    "size": 1587.22,
    "rischio_usdt": 8.96,
    "tf": "4h"
   },
   {
-   "sym": "GIGGLE",
+   "sym": "ALLO",
    "tec": "ZONA",
    "v": 1,
-   "entrata": 20.78,
-   "stop": 20.588739999999998,
-   "stop_iniziale": 20.588739999999998,
-   "t_entrata": 1797096238,
-   "t_ultimo": 1797096238,
+   "entrata": 0.14034,
+   "stop": 0.13774396,
+   "stop_iniziale": 0.13774396,
+   "t_entrata": 1797099669,
+   "t_ultimo": 1797099669,
    "pareggio": false,
-   "size": 910.67,
-   "rischio_usdt": 8.38,
+   "size": 468.82,
+   "rischio_usdt": 8.67,
    "tf": "30m",
-   "target": 21.465,
-   "nome_target": "doppio massimo daily",
-   "livello": 20.64,
+   "target": 0.15346464201422153,
+   "nome_target": "EMA60 daily",
+   "livello": 0.13828,
    "zona": [
-    20.63,
-    20.64
+    0.13802,
+    0.138595
+   ]
+  },
+  {
+   "sym": "RIVER",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 1.0874,
+   "stop": 1.0782606000000001,
+   "stop_iniziale": 1.0782606000000001,
+   "t_entrata": 1797099710,
+   "t_ultimo": 1797099710,
+   "pareggio": false,
+   "size": 1031.82,
+   "rischio_usdt": 8.67,
+   "tf": "30m",
+   "target": 1.123,
+   "nome_target": "12 tocchi daily, fintato 3x",
+   "livello": 1.085,
+   "zona": [
+    1.0788,
+    1.085
    ]
   }
  ],
@@ -1294,6 +1315,33 @@
    "motivo": "stop",
    "pnl": -1.14,
    "pnl_usdt": -9.35
+  },
+  {
+   "sym": "GIGGLE",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 20.78,
+   "stop": 20.802858000000004,
+   "stop_iniziale": 20.588739999999998,
+   "t_entrata": 1797096238,
+   "t_ultimo": 1797097200,
+   "pareggio": true,
+   "size": 910.67,
+   "rischio_usdt": 8.38,
+   "tf": "30m",
+   "target": 21.465,
+   "nome_target": "doppio massimo daily",
+   "livello": 20.64,
+   "zona": [
+    20.63,
+    20.64
+   ],
+   "armato": true,
+   "uscita": 21.465,
+   "t_uscita": 1797097500,
+   "motivo": "\ud83c\udfaf target preso (doppio massimo daily)",
+   "pnl": 3.19,
+   "pnl_usdt": 29.05
   }
  ],
  "visti": {
@@ -3406,7 +3454,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 838.18,
+ "saldo": 867.23,
  "partenza": 1000.0,
  "dal": 1796745310,
  "vol": {

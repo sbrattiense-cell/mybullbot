@@ -42,7 +42,8 @@
   "alert"
  ],
  "ALLO|sopra|0.13828": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "GIGGLE|sopra|20.64": [
   "alert",
@@ -82,5 +83,17 @@
    "validita": "BASSA",
    "punti": 0.5
   }
- }
+ },
+ "AKE|sopra|0.0005685": [
+  "alert",
+  "rottura"
+ ],
+ "RIVER|sopra|1.123": [
+  "alert",
+  "anticipo"
+ ],
+ "RIVER|sotto|1.085": [
+  "alert",
+  "finta"
+ ]
 }
