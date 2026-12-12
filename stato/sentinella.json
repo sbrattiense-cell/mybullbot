@@ -5,29 +5,62 @@
  "SKHYNIX|sopra|923.7": [
   "alert"
  ],
- "MINIMAX|sopra|32.03": [
-  "alert",
-  "finta"
- ],
- "SKHY|sotto|128.47372656": [
-  "alert"
- ],
  "EWY|sopra|143.58": [
   "alert"
  ],
- "OKB|sopra|87.02": [
-  "alert",
-  "anticipo"
- ],
- "MU|sopra|765.29": [
-  "alert",
-  "finta",
-  "rottura"
- ],
- "MU|sotto|758.42": [
+ "DRAM|sopra|40.68": [
   "alert"
  ],
- "DRAM|sopra|40.68": [
+ "SKHY|sotto|128.49918111": [
+  "alert"
+ ],
+ "ZEC|sotto|739.41": [
+  "alert"
+ ],
+ "PUMP|sotto|0.002305": [
+  "alert",
+  "finta"
+ ],
+ "LIT|sotto|1.892": [
+  "alert"
+ ],
+ "SPCX|sopra|145.75#p": {
+  "confermato": true,
+  "tf": "D",
+  "v": 1,
+  "zona": [
+   145.06,
+   145.75
+  ],
+  "bordo_vicino": 145.06,
+  "bordo_lontano": 145.75,
+  "alert": 144.76988,
+  "livello": 145.75,
+  "nome": "14 tocchi daily, fintato 3x",
+  "conferme": [
+   "doppio massimo 4H 145,06"
+  ],
+  "target_finta": 142.27,
+  "nome_target_finta": "16 tocchi daily, fintato 2x",
+  "target_rottura": 152.0,
+  "nome_target_rottura": "6 tocchi settimanale, fintato 1x",
+  "stop_rottura": 144.76988,
+  "stop_finta": 145.82287499999998,
+  "mezza_rottura": false,
+  "mezza_finta": true,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "long in rottura: daily gia' in viagra da 5 candele, entra a mezza size",
+    "long in rottura: target gia' preso (EMA5, EMA60), entra a mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.0
+  }
+ },
+ "SPCX|sopra|145.75": [
   "alert"
  ]
 }

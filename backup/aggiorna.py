@@ -21,7 +21,7 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 ST = QUI / 'stato'; BK = QUI / 'backup'
-FILE_OK = {'bullbot.py', 'sentinella.py', 'analisi_bull.py', 'aggiorna.py', 'tecniche_live.py', 'grafico_live.py', 'impostazioni.json'}
+FILE_OK = {'bullbot.py', 'sentinella.py', 'analisi_bull.py', 'aggiorna.py', 'tecniche_live.py', 'grafico_live.py', 'avvia.py', 'alto_basso.py', 'impostazioni.json'}
 TOK = os.environ.get('TELEGRAM_TOKEN', '').strip()
 
 # copia dei valori di partenza: aggiorna.py non importa il bot, cosi' /ripristina funziona anche se un file nuovo e' rotto
@@ -29,7 +29,8 @@ DEFAULT = dict(monete=60, classifica=9, seconda_passata=24, distanza_max_trigger
                escludi=[], sentinella_attiva=True, sentinella_distanza_pct=3, catalogo_attivo=True,
                conto_usdt=1000.0, rischio_pct=1.0, rischio_short_pct=1.0, rischio_bomba_pct=0.25, leva_max=5.0,
                max_aperti=10, tecniche_da=1, tecniche_a=150,
-               classifica_telegram=False, zone_telegram=False, messaggi_bomba=False)
+               classifica_telegram=False, zone_telegram=False, messaggi_bomba=False,
+               modo='alto_basso', daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
 
 
 def impostazioni():
@@ -86,7 +87,8 @@ def salva_imp(d):
 
 def lancia_giro():
     repo = os.environ.get('GITHUB_REPOSITORY'); gh = os.environ.get('GITHUB_TOKEN')
-    if not (repo and gh): return False
+    if not (repo and gh):                                  # sul telefono (avvia.py): un segnale che il ciclo legge subito
+        ST.mkdir(exist_ok=True); (ST / 'giro_subito').write_text('1'); return True
     req = urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/workflows/bullbot.yml/dispatches',
                                  data=json.dumps({'ref': os.environ.get('GITHUB_REF_NAME', 'main')}).encode(),
                                  headers={'Authorization': f'Bearer {gh}', 'Accept': 'application/vnd.github+json'})
@@ -121,14 +123,25 @@ def grafico(arg):
     return cap[:1024], png
 
 
-def manda_foto(cid, cap, png):
+def manda_foto(cid, cap, png, kb=None):
     import uuid
     b = uuid.uuid4().hex; body = b''
-    for k, v in (('chat_id', cid), ('caption', cap), ('parse_mode', 'HTML')):
+    for k, v in (('chat_id', cid), ('caption', cap), ('parse_mode', 'HTML')) + ((('reply_markup', kb),) if kb else ()):
         body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
     body += f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="grafico.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + png + f'\r\n--{b}--\r\n'.encode()
     req = urllib.request.Request(f'https://api.telegram.org/bot{TOK}/sendPhoto', data=body, headers={'Content-Type': f'multipart/form-data; boundary={b}'})
     urllib.request.urlopen(req, timeout=60).read()
+
+
+def stato_bot():
+    """il bot e' vivo? ultimo giro della sentinella e dell'analisi, trade aperti"""
+    def eta(f):
+        try: return f'{int((time.time() - (ST / f).stat().st_mtime) / 60)} min fa'
+        except Exception: return 'mai'
+    try: st = json.loads((ST / 'carta.json').read_text()); ap = len(st.get('aperti', [])); sal = st.get('saldo')
+    except Exception: ap, sal = 0, None
+    return (f"🤖 <b>MyBullBot acceso</b>\nUltimo controllo tecniche: {eta('carta.json')}\nUltima analisi dei livelli: {eta('livelli.json')}\n"
+            f"Trade aperti: {ap}" + (f" · conto {sal:.2f} USDT" if sal is not None else ''))
 
 
 def conto():
@@ -148,17 +161,50 @@ def conto():
     return '\n'.join(r)
 
 
+# ---- MENU: tastiera fissa in basso + comandi nel tasto "/" di Telegram
+MENU = json.dumps({'keyboard': [[{'text': '📊 Conto'}, {'text': '📂 Aperti'}, {'text': '🤖 Stato'}],
+                                [{'text': '📉 Grafico'}, {'text': '🔄 Analisi'}, {'text': '⚙️ Impostazioni'}], [{'text': '❓ Aiuto'}]],
+                   'resize_keyboard': True, 'is_persistent': True})
+TASTI = {'📊 Conto': '/conto', '📂 Aperti': '/aperti', '🤖 Stato': '/stato', '📉 Grafico': '/grafico', '🔄 Analisi': '/giro',
+         '⚙️ Impostazioni': '/impostazioni', '❓ Aiuto': '/aiuto'}
+COMANDI = [('conto', 'saldo del conto simulato e ultimi trade'), ('aperti', 'trade aperti, con i grafici'), ('stato', 'il bot è acceso?'),
+           ('grafico', 'grafico di una moneta: /grafico ADA 4h'), ('giro', 'analisi dei livelli subito'), ('impostazioni', 'impostazioni'),
+           ('menu', 'mostra i tasti'), ('aiuto', 'tutti i comandi')]
+
+
+def bottoni_tf(sym, tf):
+    """bottoni sotto un trade: grafico 5M, TF della tecnica, daily"""
+    tfs = ['5m', tf, 'D'] if tf not in ('5m', 'D') else ['5m', '1h', 'D']
+    return json.dumps({'inline_keyboard': [[{'text': f'📉 {x.upper()}', 'callback_data': f'g|{sym}|{x}'} for x in tfs]]})
+
+
+def aperti():
+    try: ap = json.loads((ST / 'carta.json').read_text()).get('aperti', [])
+    except Exception: ap = []
+    if not ap: return ['Nessun trade aperto in questo momento.']
+    out = []
+    for t in ap:
+        tf = {'BUD': '4h', 'BAD': '4h'}.get(t['tec'][:3], '1h') if t['tec'] not in ('BOM5',) else '5m'
+        tf = t.get('tf', tf)
+        nome = {'ATTP': 'terzo tocco plus 1H', 'AMDI': 'massimo/minimo di ieri 1H', 'AT60': 'terzo tocco EMA60 1H', 'ABUD': 'BUD 4H', 'ABAD': 'BAD 4H'}.get(t['tec'][:4], t['tec'])
+        out.append(dict(text=f"{'🟢 LONG' if t['v'] > 0 else '🔴 SHORT'} <b>{t['sym']}</b> · {nome}\nEntrata {t['entrata']:.6g} · stop {t['stop']:.6g}"
+                             + (' (a pareggio)' if t.get('pareggio') else '') + f" · size {t.get('size', 0):.0f} USDT", kb=bottoni_tf(t['sym'], tf)))
+    return out
+
+
 AIUTO = ('<b>Comandi MyBullBot</b>\n'
          '/impostazioni – mostra le impostazioni di ricerca\n'
          '/imposta chiave valore – es. <code>/imposta monete 80</code>, <code>/imposta validita_minima MEDIA</code>\n'
          '/escludi PEPE · /includi PEPE\n'
-         '/giro – analisi subito\n'
+         '/giro – analisi subito · /stato – il bot è acceso? ultimo giro\n'
          '/conto – saldo del conto simulato (1000 USDT di partenza), trade aperti e ultimi chiusi\n'
          '/grafico ADA – grafico 1H con i trigger evidenziati · <code>/grafico ADA 4h</code> (anche 5m, 30m, D)\n'
          '<code>/imposta rischio_pct 1</code> (long) · <code>/imposta rischio_short_pct 1</code> · <code>/imposta max_aperti 10</code> · con 0 una tecnica si spegne\n'
+         '<code>/imposta daily_richiesti lv,conf,ema,spa</code> – controlli del daily (livello, conformazione, EMA, spazio)\n'
+         '<code>/imposta modo vecchio</code> – torna alle tecniche di prima (short con volume) · <code>/imposta modo alto_basso</code>\n'
          '/ripristina bullbot.py – torna alla versione prima\n'
          'Oppure mandami un file (bullbot.py, sentinella.py, analisi_bull.py, impostazioni.json) e lo installo.\n'
-         '<i>Rispondo entro 5–15 minuti: controllo i messaggi a ogni giro della sentinella.</i>')
+         '<i>Usa i tasti qui sotto. Per un grafico scrivi solo il nome della moneta (es. ADA, oppure ADA 4h).</i>')
 
 
 def main():
@@ -167,11 +213,23 @@ def main():
     if not cid: print('chat non ancora nota: la impara il primo giro del bot'); return
     ST.mkdir(exist_ok=True); fo = ST / 'aggiorna.json'
     off = json.loads(fo.read_text()).get('offset', 0) if fo.exists() else 0
+    if not (ST / 'comandi_ok').exists():                    # una volta sola: i comandi nel tasto "/" di Telegram
+        try: tg('setMyCommands', {'commands': json.dumps([{'command': a, 'description': b} for a, b in COMANDI])}); (ST / 'comandi_ok').write_text('1')
+        except Exception as e: print('setMyCommands', e)
     up = tg('getUpdates', {'offset': off, 'timeout': 0}).get('result', [])
     if not up: return
     risposte = []
     for u in up:
         off = max(off, u['update_id'] + 1)
+        cq = u.get('callback_query')
+        if cq:                                              # bottone sotto un trade: grafico di quel TF
+            try: tg('answerCallbackQuery', {'callback_query_id': cq['id'], 'text': 'Preparo il grafico…'})
+            except Exception: pass
+            if str(cq.get('message', {}).get('chat', {}).get('id')) != str(cid): continue
+            try:
+                _, sym, tf = cq.get('data', '').split('|'); risposte.append(grafico([sym, tf]))
+            except Exception as e: risposte.append(f'❌ grafico non fatto: {str(e)[:150]}')
+            continue
         m = u.get('message') or {}
         if str(m.get('chat', {}).get('id')) != str(cid): continue          # solo tu
         try:
@@ -180,12 +238,20 @@ def main():
                 nome = doc.get('file_name', '')
                 if nome not in FILE_OK: risposte.append(f'⚠️ {nome}: non è un file del bot, lo ignoro'); continue
                 testo = valido(nome, scarica(doc['file_id'])); installa(nome, testo)
+                if nome == 'avvia.py': ST.mkdir(exist_ok=True); (ST / 'riavvia').write_text('1')
                 risposte.append(f'✅ <b>{nome}</b> installato (la versione vecchia è in backup). Vale dal prossimo giro.'); continue
             t = (m.get('text') or '').strip()
+            t = TASTI.get(t, t)
+            if t == '/grafico': risposte.append('Scrivi il nome della moneta, per esempio <code>ADA</code> oppure <code>ADA 4h</code> (anche 5m, 1h, D).'); continue
+            parti = t.split()
+            if not t.startswith('/') and 1 <= len(parti) <= 2 and parti[0].isalnum() and len(parti[0]) <= 15 and \
+                    (len(parti) == 1 or parti[1].lower() in ('5m', '30m', '1h', '4h', 'd', '1d')):
+                t = '/grafico ' + t                          # "ADA" o "ADA 4h" = grafico
             if not t.startswith('/'): continue
             cmd, *arg = t.split(maxsplit=2); cmd = cmd.split('@')[0].lower()
             imp = impostazioni()
-            if cmd in ('/aiuto', '/start', '/help'): risposte.append(AIUTO)
+            if cmd in ('/aiuto', '/start', '/help', '/menu'): risposte.append(dict(text=AIUTO, kb=MENU))
+            elif cmd == '/aperti': risposte += aperti()
             elif cmd == '/impostazioni':
                 risposte.append('<b>Impostazioni di ricerca</b>\n' + '\n'.join(f'• {k}: <code>{json.dumps(v, ensure_ascii=False)}</code>' for k, v in imp.items()))
             elif cmd == '/imposta':
@@ -200,6 +266,7 @@ def main():
             elif cmd == '/grafico':
                 if not arg: risposte.append('Uso: /grafico ADA  oppure  /grafico ADA 4h'); continue
                 risposte.append(grafico(' '.join(arg).split()))
+            elif cmd == '/stato': risposte.append(stato_bot())
             elif cmd == '/giro':
                 risposte.append('🚀 giro lanciato: tra 3–5 minuti arriva la classifica' if lancia_giro() else '⚠️ non riesco a lanciarlo: usa Actions → MyBullBot → Run workflow')
             elif cmd == '/ripristina' and arg:
@@ -215,6 +282,8 @@ def main():
         if isinstance(r, tuple):
             try: manda_foto(cid, *r); time.sleep(0.3); continue
             except Exception as e: r = f'❌ grafico non mandato: {str(e)[:150]}'
+        if isinstance(r, dict):
+            tg('sendMessage', {'chat_id': cid, 'text': r['text'], 'parse_mode': 'HTML', 'reply_markup': r['kb']}); time.sleep(0.3); continue
         tg('sendMessage', {'chat_id': cid, 'text': r, 'parse_mode': 'HTML'}); time.sleep(0.3)
 
 
