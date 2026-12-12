@@ -9,7 +9,7 @@
    "stop": 0.5215,
    "stop_iniziale": 0.5215,
    "t_entrata": 1796872800,
-   "t_ultimo": 1797112200,
+   "t_ultimo": 1797116100,
    "pareggio": false,
    "size": 246.97,
    "rischio_usdt": 9.63
@@ -22,11 +22,41 @@
    "stop": 2.68224048638,
    "stop_iniziale": 2.7003494999999997,
    "t_entrata": 1796933700,
-   "t_ultimo": 1797112200,
+   "t_ultimo": 1797116100,
    "pareggio": true,
    "size": 1587.22,
    "rischio_usdt": 8.96,
    "tf": "4h"
+  },
+  {
+   "sym": "ALLO",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.13968,
+   "stop": 0.13894156000000002,
+   "stop_iniziale": 0.13894156000000002,
+   "t_entrata": 1797116186,
+   "t_ultimo": 1797116186,
+   "pareggio": false,
+   "size": 1702.1,
+   "rischio_usdt": 9.0,
+   "tf": "30m",
+   "target": 0.15043,
+   "nome_target": "4 tocchi settimanale, fintato 2x",
+   "livello": 0.13943,
+   "zona": [
+    0.13922,
+    0.13943
+   ],
+   "id": "ALLO-1797116186",
+   "nome_livello": "2 tocchi mensile (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "conferme": [
+    "4 tocchi 30M, fintato 2x 0,1392"
+   ],
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,1395 oltre 0,1394 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 14.56
   }
  ],
  "chiusi": [

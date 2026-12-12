@@ -228,6 +228,14 @@ def catalogo(invia):
     except Exception as e: print('catalogo: errore', e)
 
 
+def ricorda_messaggio(r, tid):
+    """numero del messaggio Telegram -> trade: cosi' una risposta a quel messaggio diventa il commento di quel trade"""
+    try:
+        mm = carica('messaggi.json', {}); mm[str(r['result']['message_id'])] = tid
+        mm = dict(list(mm.items())[-500:]); ST.mkdir(exist_ok=True); (ST / 'messaggi.json').write_text(json.dumps(mm))
+    except Exception as e: print('messaggio non ricordato', e)
+
+
 def main():
     if not B.IMP['sentinella_attiva']: print('sentinella spenta da impostazioni'); return
     catalogo('--no-send' not in sys.argv and bool(os.environ.get('TELEGRAM_TOKEN', '').strip()))
@@ -264,13 +272,16 @@ def main():
                 fatti[chiave] = sorted(gia); cambiato = True
             tutti += msg
     for m in tutti:
-        testo, png, kb = m if isinstance(m, tuple) else (m, None, None)
+        testo, png, kb, tid = (tuple(m) + (None,) * 4)[:4] if isinstance(m, tuple) else (m, None, None, None)
         print(testo, '\n')
         if not invia: continue
         if png:                                             # un trade aperto: sempre, con il grafico daily + 5M e i link
             campi = {'chat_id': B.chat_id(), 'caption': testo[:1024], 'parse_mode': 'HTML'}
             if kb: campi['reply_markup'] = kb
-            try: B.tg('sendPhoto', campi, {'photo': ('grafico.png', png)}); time.sleep(0.4); continue
+            try:
+                r = B.tg('sendPhoto', campi, {'photo': ('grafico.png', png)}); time.sleep(0.4)
+                if tid: ricorda_messaggio(r, tid)
+                continue
             except Exception as e: print('foto non mandata', e)
         if (png or kb) or B.IMP.get('zone_telegram'):       # gli alert e i ragionamenti restano interni
             B.tg('sendMessage', {'chat_id': B.chat_id(), 'text': testo, 'parse_mode': 'HTML', **({'reply_markup': kb} if kb else {})}); time.sleep(0.4)

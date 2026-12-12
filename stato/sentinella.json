@@ -80,7 +80,8 @@
   "alert"
  ],
  "GIGGLE|sopra|20.32": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "KORU|sopra|6.798": [
   "alert"
@@ -89,12 +90,24 @@
   "alert"
  ],
  "ALLO|sopra|0.13943": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ALLO|sotto|0.13718": [
   "alert"
  ],
  "WLFI|sotto|0.006293": [
   "alert"
+ ],
+ "BARD|sopra|0.0797": [
+  "alert"
+ ],
+ "CAP|sopra|0.12868": [
+  "alert"
+ ],
+ "PIEVERSE|sopra|4.352": [
+  "alert",
+  "finta",
+  "rottura"
  ]
 }
