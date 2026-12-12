@@ -19,9 +19,13 @@
   "alert"
  ],
  "MU|sopra|765.29": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "MU|sotto|758.42": [
+  "alert"
+ ],
+ "DRAM|sopra|40.68": [
   "alert"
  ]
 }
