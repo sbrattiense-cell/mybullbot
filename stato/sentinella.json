@@ -109,5 +109,16 @@
   "alert",
   "finta",
   "rottura"
+ ],
+ "ENA|sotto|0.09634": [
+  "alert",
+  "finta"
+ ],
+ "BARD|sotto|0.07734": [
+  "alert",
+  "anticipo"
+ ],
+ "MU|sotto|765.29": [
+  "alert"
  ]
 }
