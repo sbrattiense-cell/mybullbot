@@ -9,7 +9,7 @@
    "stop": 0.5215,
    "stop_iniziale": 0.5215,
    "t_entrata": 1796872800,
-   "t_ultimo": 1797099600,
+   "t_ultimo": 1797104400,
    "pareggio": false,
    "size": 246.97,
    "rischio_usdt": 9.63
@@ -22,53 +22,11 @@
    "stop": 2.68224048638,
    "stop_iniziale": 2.7003494999999997,
    "t_entrata": 1796933700,
-   "t_ultimo": 1797099600,
+   "t_ultimo": 1797104400,
    "pareggio": true,
    "size": 1587.22,
    "rischio_usdt": 8.96,
    "tf": "4h"
-  },
-  {
-   "sym": "ALLO",
-   "tec": "ZONA",
-   "v": 1,
-   "entrata": 0.14034,
-   "stop": 0.13774396,
-   "stop_iniziale": 0.13774396,
-   "t_entrata": 1797099669,
-   "t_ultimo": 1797099669,
-   "pareggio": false,
-   "size": 468.82,
-   "rischio_usdt": 8.67,
-   "tf": "30m",
-   "target": 0.15346464201422153,
-   "nome_target": "EMA60 daily",
-   "livello": 0.13828,
-   "zona": [
-    0.13802,
-    0.138595
-   ]
-  },
-  {
-   "sym": "RIVER",
-   "tec": "ZONA",
-   "v": 1,
-   "entrata": 1.0874,
-   "stop": 1.0782606000000001,
-   "stop_iniziale": 1.0782606000000001,
-   "t_entrata": 1797099710,
-   "t_ultimo": 1797099710,
-   "pareggio": false,
-   "size": 1031.82,
-   "rischio_usdt": 8.67,
-   "tf": "30m",
-   "target": 1.123,
-   "nome_target": "12 tocchi daily, fintato 3x",
-   "livello": 1.085,
-   "zona": [
-    1.0788,
-    1.085
-   ]
   }
  ],
  "chiusi": [
@@ -1342,6 +1300,58 @@
    "motivo": "\ud83c\udfaf target preso (doppio massimo daily)",
    "pnl": 3.19,
    "pnl_usdt": 29.05
+  },
+  {
+   "sym": "ALLO",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.14034,
+   "stop": 0.140494374,
+   "stop_iniziale": 0.13774396,
+   "t_entrata": 1797099669,
+   "t_ultimo": 1797102300,
+   "pareggio": true,
+   "size": 468.82,
+   "rischio_usdt": 8.67,
+   "tf": "30m",
+   "target": 0.15346464201422153,
+   "nome_target": "EMA60 daily",
+   "livello": 0.13828,
+   "zona": [
+    0.13802,
+    0.138595
+   ],
+   "uscita": 0.140494374,
+   "t_uscita": 1797102600,
+   "motivo": "pareggio",
+   "pnl": 0.0,
+   "pnl_usdt": 0.0
+  },
+  {
+   "sym": "RIVER",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 1.0874,
+   "stop": 1.0782606000000001,
+   "stop_iniziale": 1.0782606000000001,
+   "t_entrata": 1797099710,
+   "t_ultimo": 1797099710,
+   "pareggio": false,
+   "size": 1031.82,
+   "rischio_usdt": 8.67,
+   "tf": "30m",
+   "target": 1.123,
+   "nome_target": "12 tocchi daily, fintato 3x",
+   "livello": 1.085,
+   "zona": [
+    1.0788,
+    1.085
+   ],
+   "uscita": 1.123,
+   "t_uscita": 1797100200,
+   "motivo": "\ud83c\udfaf target preso (12 tocchi daily, fintato 3x)",
+   "pnl": 3.16,
+   "pnl_usdt": 32.61
   }
  ],
  "visti": {
@@ -3454,7 +3464,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 867.23,
+ "saldo": 899.84,
  "partenza": 1000.0,
  "dal": 1796745310,
  "vol": {
