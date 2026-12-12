@@ -48,7 +48,9 @@ def entra(p, sym, verso, titolo, entra_px, stop, target, nome_t, spiega, fonte, 
     ora = int(time.time()); tmp = []
     a = dict(sym=sym, tec='ZONA', v=v, stop=stop, perche='')
     if not TL.apri(st, a, entra_px, ora, tmp): TL.salva('carta.json', st); return (f'{sym}: non aperto (limite trade o rischio)', None, None)
-    tr = st['aperti'][-1]; tr.update(target=target, nome_target=nome_t, tf='30m', livello=p['livello'], zona=p['zona'])
+    tr = st['aperti'][-1]
+    tr.update(target=target, nome_target=nome_t, tf='30m', livello=p['livello'], zona=p['zona'], id=f'{sym}-{ora}',
+              nome_livello=p.get('nome', ''), conferme=p.get('conferme', []), titolo=titolo, motivo_5m=spiega, spazio=sp, rr=round(rr, 2))
     TL.salva('carta.json', st)
     rk = abs(entra_px - stop) / entra_px * 100
     righe = [f"{'🟢' if v > 0 else '🔴'} <b>{verso} {B.h(sym)}</b> · {B.h(titolo)} (su carta)",
@@ -71,4 +73,7 @@ def entra(p, sym, verso, titolo, entra_px, stop, target, nome_t, spiega, fonte, 
         l5 = [(entra_px, 'entrata', '#14171c', True), (stop, 'STOP', '#d64545', True)] + ([(target, 'TARGET', '#1f9d6b', True)] if target else [])
         png = G.disegna_doppio(cD, c5, f'{sym} · DAILY · livello trigger', f'{sym} · 5M · {verso} · {titolo}', lD, l5, (ora, entra_px, v), [z])
     except Exception as e: print('grafico zona', sym, e)
-    return ('\n'.join(righe), png, TL.bottoni(sym))
+    kb = json.loads(TL.bottoni(sym))
+    kb['inline_keyboard'].append([{'text': '👍 Giusto', 'callback_data': f"f|{tr['id']}|ok"}, {'text': '👎 Sbagliato', 'callback_data': f"f|{tr['id']}|no"}])
+    righe.append('<i>Dimmi come la vedi: 👍/👎 qui sotto, oppure rispondi a questo messaggio con il tuo ragionamento.</i>')
+    return ('\n'.join(righe), png, json.dumps(kb), tr['id'])

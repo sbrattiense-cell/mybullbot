@@ -9,7 +9,7 @@
    "stop": 0.5215,
    "stop_iniziale": 0.5215,
    "t_entrata": 1796872800,
-   "t_ultimo": 1797108300,
+   "t_ultimo": 1797112200,
    "pareggio": false,
    "size": 246.97,
    "rischio_usdt": 9.63
@@ -22,7 +22,7 @@
    "stop": 2.68224048638,
    "stop_iniziale": 2.7003494999999997,
    "t_entrata": 1796933700,
-   "t_ultimo": 1797108300,
+   "t_ultimo": 1797112200,
    "pareggio": true,
    "size": 1587.22,
    "rischio_usdt": 8.96,
