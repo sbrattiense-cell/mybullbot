@@ -53,7 +53,7 @@ def disegna(c, titolo, livelli=(), entrata=None, zone=(), mostra=80):
     ax.grid(alpha=0.15)
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
     ax.tick_params(axis='y', labelsize=8)
-    ax.legend(loc='upper left', fontsize=8, frameon=False)
+    ax.legend(loc='best', fontsize=8, framealpha=0.85)
     ax.set_title(titolo, loc='left', fontsize=12, fontweight='bold')
     fig.subplots_adjust(left=0.08, right=0.74, top=0.92, bottom=0.1)
     b = io.BytesIO(); fig.savefig(b, format='png', facecolor=BG); plt.close(fig)
