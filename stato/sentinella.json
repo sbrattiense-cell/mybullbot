@@ -1,96 +1,32 @@
 {
- "SKHY|sotto|127.64#p": {
-  "confermato": true,
-  "tf": "M",
-  "v": -1,
-  "zona": [
-   127.34,
-   128.37210894606554
-  ],
-  "bordo_vicino": 128.37210894606554,
-  "bordo_lontano": 127.34,
-  "alert": 128.62885316395767,
-  "livello": 127.64,
-  "nome": "2 tocchi mensile (prossimo = 3\u00b0 tocco), fintato 2x, ravvicinati",
-  "conferme": [
-   "EMA60 4H 128,37",
-   "15 tocchi 1H, fintato 2x 127,34"
-  ],
-  "target_finta": 133.54,
-  "nome_target_finta": "4 tocchi settimanale, fintato 1x",
-  "target_rottura": 124.99,
-  "nome_target_rottura": "4 tocchi settimanale, fintato 1x",
-  "stop_rottura": 128.62885316395767,
-  "stop_finta": 127.27633000000002,
-  "mezza_rottura": false,
-  "mezza_finta": false,
-  "setup": {
-   "nome": "nessun setup codificato (T1/T2)",
-   "fav": "rottura",
-   "pro": [
-    "in zona anche la EMA10 daily"
-   ],
-   "rischi": [
-    "short in rottura: target gia' preso (EMA10, EMA5), entra a mezza size"
-   ],
-   "validita": "BASSA",
-   "punti": 0.5
-  }
- },
- "WLFI|sotto|0.006626": [
-  "alert",
-  "finta"
- ],
- "XPL|sopra|0.0246": [
-  "alert",
-  "rottura"
- ],
- "EDEN|sopra|0.0868": [
-  "alert",
-  "finta"
- ],
- "PROS|sopra|0.7549": [
-  "alert",
-  "finta"
- ],
- "DRAM|sopra|40.75": [
+ "SKHY|sopra|130.26": [
   "alert"
  ],
- "PROS|sotto|0.7155#p": {
-  "confermato": true,
-  "tf": "W",
-  "v": -1,
-  "zona": [
-   0.7138906814011693,
-   0.7188
-  ],
-  "bordo_vicino": 0.7188,
-  "bordo_lontano": 0.7138906814011693,
-  "alert": 0.7202376,
-  "livello": 0.7155,
-  "nome": "4 tocchi settimanale, fintato 1x",
-  "conferme": [
-   "4 tocchi 4H 0,7188",
-   "EMA60 30M 0,7139"
-  ],
-  "target_finta": 0.7549,
-  "nome_target_finta": "2 tocchi mensile (prossimo = 3\u00b0 tocco), fintato 2x, ravvicinati",
-  "target_rottura": 0.6998,
-  "nome_target_rottura": "2 tocchi mensile (prossimo = 3\u00b0 tocco), ravvicinati",
-  "stop_rottura": 0.7202376,
-  "stop_finta": 0.7135337360604688,
-  "mezza_rottura": true,
-  "mezza_finta": false,
-  "setup": {
-   "nome": "nessun setup codificato (T1/T2)",
-   "fav": "rottura",
-   "pro": [],
-   "rischi": [
-    "short in rottura: target gia' preso (EMA10, EMA5), entra a mezza size",
-    "viagra W e D contro il verso favorito: mezza size"
-   ],
-   "validita": "BASSA",
-   "punti": 0.0
-  }
- }
+ "SKHY|sotto|128.55190838": [
+  "alert"
+ ],
+ "PONS|sopra|0.12548": [
+  "alert"
+ ],
+ "SKHYNIX|sopra|923.7": [
+  "alert"
+ ],
+ "ALLO|sotto|0.12637": [
+  "alert",
+  "finta"
+ ],
+ "RIVER|sopra|0.959": [
+  "alert",
+  "finta"
+ ],
+ "RIVER|sotto|0.936": [
+  "alert",
+  "finta"
+ ],
+ "KORU|sopra|6.798": [
+  "alert"
+ ],
+ "OKB|sopra|84.695": [
+  "alert"
+ ]
 }
