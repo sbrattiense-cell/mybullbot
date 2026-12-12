@@ -6,7 +6,8 @@
   "alert"
  ],
  "PONS|sopra|0.12548": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "SKHYNIX|sopra|923.7": [
   "alert"
@@ -27,6 +28,11 @@
   "alert"
  ],
  "OKB|sopra|84.695": [
-  "alert"
+  "alert",
+  "rottura"
+ ],
+ "MINIMAX|sopra|32.03": [
+  "alert",
+  "finta"
  ]
 }
