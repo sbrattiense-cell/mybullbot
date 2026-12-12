@@ -74,7 +74,11 @@ def debolezza(c5, c1, verso):
     return out
 
 
+_ZONA = {}
+
+
 def analizza_zona(sym, lato, p, fonte, t0, fatti):
+    _ZONA.clear(); _ZONA.update(p=p, fonte=fonte)
     v = p['v']; vic = p['bordo_vicino']; lon = p['bordo_lontano']; al = p['alert']
     chiave = f"{sym}|{lato}|{round(p['livello'], 8)}"
     gia = set(fatti.get(chiave, []))
@@ -176,6 +180,10 @@ def piano_msg(titolo, verso, sym, entra, stop, target, nome_t, mezza, spiega, S=
         nota = '' if not fav else (' · e\' lo scenario favorito' if fav == tipo else f' · ATTENZIONE: lo scenario favorito era la {fav}')
         righe.append(B.h(f"Setup: {S.get('nome', '')} · validita' {stelle}{nota}"))
     for d_ in deb or []: righe.append(B.h(f"⚠️ debole: {d_}"))
+    if rk <= 5 and _ZONA.get('p'):                         # trade su carta, con controllo dello spazio sul daily
+        import zone_carta as ZC
+        try: return ZC.entra(_ZONA['p'], sym, verso, titolo, entra, stop, target, nome_t, spiega, _ZONA['fonte'], candele)
+        except Exception as e: print('carta zona', sym, e)
     size = 'MEZZA size' if mezza else 'size piena'
     if rk > 5: size = 'SALTA: stop oltre il 5%'
     elif rk > 2: size += ' ridotta: stop oltre il 2%'
@@ -256,8 +264,16 @@ def main():
                 fatti[chiave] = sorted(gia); cambiato = True
             tutti += msg
     for m in tutti:
-        print(m, '\n')
-        if invia and B.IMP.get('zone_telegram'): B.tg('sendMessage', {'chat_id': B.chat_id(), 'text': m, 'parse_mode': 'HTML'}); time.sleep(0.4)
+        testo, png, kb = m if isinstance(m, tuple) else (m, None, None)
+        print(testo, '\n')
+        if not invia: continue
+        if png:                                             # un trade aperto: sempre, con il grafico daily + 5M e i link
+            campi = {'chat_id': B.chat_id(), 'caption': testo[:1024], 'parse_mode': 'HTML'}
+            if kb: campi['reply_markup'] = kb
+            try: B.tg('sendPhoto', campi, {'photo': ('grafico.png', png)}); time.sleep(0.4); continue
+            except Exception as e: print('foto non mandata', e)
+        if (png or kb) or B.IMP.get('zone_telegram'):       # gli alert e i ragionamenti restano interni
+            B.tg('sendMessage', {'chat_id': B.chat_id(), 'text': testo, 'parse_mode': 'HTML', **({'reply_markup': kb} if kb else {})}); time.sleep(0.4)
     if cambiato:
         # tengo solo le zone dell'ultimo giro
         vive = {f"{z['sym']}|{l}|{round(p['livello'], 8)}" for z in st['trigger'] for l, p in z['piani'].items() if p}

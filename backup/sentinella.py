@@ -207,11 +207,13 @@ def catalogo(invia):
     if not u or not B.IMP.get('catalogo_attivo', True): return
     import tecniche_live as TL
     def manda(m):
-        testo, png = (m if isinstance(m, tuple) else (m, None))
+        testo, png, kb = (tuple(m) + (None,) * 3)[:3] if isinstance(m, tuple) else (m, None, None)
         print(testo, '\n')
         if not invia: return
         if png:
-            try: B.tg('sendPhoto', {'chat_id': B.chat_id(), 'caption': testo[:1024], 'parse_mode': 'HTML'}, {'photo': ('grafico.png', png)}); time.sleep(0.4); return
+            campi = {'chat_id': B.chat_id(), 'caption': testo[:1024], 'parse_mode': 'HTML'}
+            if kb: campi['reply_markup'] = kb
+            try: B.tg('sendPhoto', campi, {'photo': ('grafico.png', png)}); time.sleep(0.4); return
             except Exception as e: print('foto non mandata', e)
         B.tg('sendMessage', {'chat_id': B.chat_id(), 'text': testo, 'parse_mode': 'HTML'}); time.sleep(0.4)
     try: TL.giro(u['fonte'], candele, u.get('monete_tecniche') or u['monete'], manda)

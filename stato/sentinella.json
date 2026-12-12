@@ -8,18 +8,8 @@
  "EWY|sopra|143.58": [
   "alert"
  ],
- "DRAM|sopra|40.68": [
-  "alert"
- ],
- "SKHY|sotto|128.49918111": [
-  "alert"
- ],
  "ZEC|sotto|739.41": [
   "alert"
- ],
- "PUMP|sotto|0.002305": [
-  "alert",
-  "finta"
  ],
  "LIT|sotto|1.892": [
   "alert"
@@ -61,6 +51,9 @@
   }
  },
  "SPCX|sopra|145.75": [
+  "alert"
+ ],
+ "SKHY|sotto|128.51190838": [
   "alert"
  ]
 }
