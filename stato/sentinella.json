@@ -2,37 +2,26 @@
  "SKHY|sopra|130.26": [
   "alert"
  ],
- "SKHY|sotto|128.55190838": [
-  "alert"
- ],
- "PONS|sopra|0.12548": [
-  "alert",
-  "rottura"
- ],
  "SKHYNIX|sopra|923.7": [
   "alert"
- ],
- "ALLO|sotto|0.12637": [
-  "alert",
-  "finta"
- ],
- "RIVER|sopra|0.959": [
-  "alert",
-  "finta"
- ],
- "RIVER|sotto|0.936": [
-  "alert",
-  "finta"
- ],
- "KORU|sopra|6.798": [
-  "alert"
- ],
- "OKB|sopra|84.695": [
-  "alert",
-  "rottura"
  ],
  "MINIMAX|sopra|32.03": [
   "alert",
   "finta"
+ ],
+ "SKHY|sotto|128.47372656": [
+  "alert"
+ ],
+ "EWY|sopra|143.58": [
+  "alert"
+ ],
+ "OKB|sopra|87.02": [
+  "alert"
+ ],
+ "MU|sopra|765.29": [
+  "alert"
+ ],
+ "MU|sotto|758.42": [
+  "alert"
  ]
 }
