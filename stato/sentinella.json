@@ -9,7 +9,8 @@
   "alert"
  ],
  "ZEC|sotto|739.41": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "LIT|sotto|1.892": [
   "alert"
@@ -55,5 +56,12 @@
  ],
  "SKHY|sotto|128.51190838": [
   "alert"
+ ],
+ "LIT|sopra|1.9507": [
+  "alert"
+ ],
+ "PIEVERSE|sotto|4.3852": [
+  "alert",
+  "finta"
  ]
 }
