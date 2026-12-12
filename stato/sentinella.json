@@ -16,10 +16,12 @@
   "alert"
  ],
  "OKB|sopra|87.02": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "MU|sopra|765.29": [
   "alert",
+  "finta",
   "rottura"
  ],
  "MU|sotto|758.42": [
