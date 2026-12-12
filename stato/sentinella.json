@@ -55,5 +55,42 @@
  ],
  "DRAM|sopra|40.75": [
   "alert"
- ]
+ ],
+ "PROS|sotto|0.7155#p": {
+  "confermato": true,
+  "tf": "W",
+  "v": -1,
+  "zona": [
+   0.7138906814011693,
+   0.7188
+  ],
+  "bordo_vicino": 0.7188,
+  "bordo_lontano": 0.7138906814011693,
+  "alert": 0.7202376,
+  "livello": 0.7155,
+  "nome": "4 tocchi settimanale, fintato 1x",
+  "conferme": [
+   "4 tocchi 4H 0,7188",
+   "EMA60 30M 0,7139"
+  ],
+  "target_finta": 0.7549,
+  "nome_target_finta": "2 tocchi mensile (prossimo = 3\u00b0 tocco), fintato 2x, ravvicinati",
+  "target_rottura": 0.6998,
+  "nome_target_rottura": "2 tocchi mensile (prossimo = 3\u00b0 tocco), ravvicinati",
+  "stop_rottura": 0.7202376,
+  "stop_finta": 0.7135337360604688,
+  "mezza_rottura": true,
+  "mezza_finta": false,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "short in rottura: target gia' preso (EMA10, EMA5), entra a mezza size",
+    "viagra W e D contro il verso favorito: mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.0
+  }
+ }
 }
