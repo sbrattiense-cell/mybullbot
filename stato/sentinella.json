@@ -62,6 +62,12 @@
  ],
  "PIEVERSE|sotto|4.3852": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
+ ],
+ "ALLO|sopra|0.13718": [
+  "alert",
+  "finta",
+  "rottura"
  ]
 }
