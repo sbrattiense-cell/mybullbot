@@ -25,10 +25,12 @@
   "alert"
  ],
  "BARD|sotto|0.07734": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "SKHYNIX|sotto|922.3": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "EDEN|sotto|0.09246": [
   "alert",
@@ -36,15 +38,25 @@
  ],
  "SNXX|sotto|14.991": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta"
  ],
  "RIVER|sopra|1.085": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "ONDO|sotto|0.2124": [
   "alert"
  ],
  "VVV|sotto|23.11464139": [
+  "alert",
+  "rottura"
+ ],
+ "BARD|sopra|0.0797": [
   "alert"
+ ],
+ "EDEN|sopra|0.10694": [
+  "alert",
+  "finta"
  ]
 }
