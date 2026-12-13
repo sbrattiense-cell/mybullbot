@@ -43,85 +43,47 @@
   "pulizia": 6.8,
   "pulizia_txt": "7/10 \u00b7 livello attraversato 2 volte in chiusura in 60 giorni \u00b7 5 incroci EMA10 daily in 30 giorni"
  },
- "XPL|sopra|0.02619#p": {
+ "GIGGLE|sotto|18.43": [
+  "alert"
+ ],
+ "BARD|sopra|0.07734#p": {
   "confermato": true,
   "tf": "D",
   "v": 1,
   "zona": [
-   0.02611,
-   0.02619
+   0.07724,
+   0.07746
   ],
-  "bordo_vicino": 0.02611,
-  "bordo_lontano": 0.02619,
-  "alert": 0.026057780000000003,
-  "livello": 0.02619,
-  "nome": "3 tocchi daily, fintato 1x, ravvicinati",
+  "bordo_vicino": 0.07724,
+  "bordo_lontano": 0.07746,
+  "alert": 0.07708552,
+  "livello": 0.07734,
+  "nome": "3 tocchi daily, fintato 2x",
   "conferme": [
-   "3 tocchi 1H, fintato 1x 0,02611",
-   "2 tocchi 30M (prossimo = 3\u00b0 tocco), fintato 1x 0,02616"
+   "6 tocchi 1H, fintato 2x 0,07746",
+   "11 tocchi 30M, fintato 4x 0,07724"
   ],
-  "target_finta": 0.02295,
-  "nome_target_finta": "3 tocchi daily, fintato 1x, ravvicinati",
-  "target_rottura": 0.02653,
-  "nome_target_rottura": "massimo di ieri",
-  "stop_rottura": 0.026057780000000003,
-  "stop_finta": 0.026203095,
+  "target_finta": 0.07225,
+  "nome_target_finta": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+  "target_rottura": 0.0788514355226858,
+  "nome_target_rottura": "EMA5 settimanale",
+  "stop_rottura": 0.07708552,
+  "stop_finta": 0.07749873,
   "mezza_rottura": true,
-  "mezza_finta": false,
+  "mezza_finta": true,
   "setup": {
    "nome": "nessun setup codificato (T1/T2)",
    "fav": "rottura",
    "pro": [],
    "rischi": [
-    "long in rottura: target gia' preso (EMA5), entra a mezza size",
+    "long in rottura: daily gia' in viagra da 3 candele, entra a mezza size",
+    "long in rottura: target gia' preso (EMA60), entra a mezza size",
     "viagra W contro il verso favorito: mezza size"
    ],
    "validita": "BASSA",
-   "punti": 0.0
+   "punti": -0.5
   },
-  "pulizia": 9.8,
-  "pulizia_txt": "10/10 \u00b7 livello attraversato 1 volta in chiusura in 60 giorni \u00b7 4 incroci EMA10 daily in 30 giorni"
- },
- "XPL|sopra|0.02619": [
-  "alert",
-  "finta",
-  "rottura"
- ],
- "ONDO|sopra|0.2181#p": {
-  "confermato": true,
-  "tf": "4h",
-  "v": 1,
-  "zona": [
-   0.2181,
-   0.2187
-  ],
-  "bordo_vicino": 0.2181,
-  "bordo_lontano": 0.2187,
-  "alert": 0.2176638,
-  "livello": 0.2181,
-  "nome": "4 tocchi 4H, fintato 3x",
-  "conferme": [
-   "7 tocchi 30M, fintato 2x 0,2187"
-  ],
-  "target_finta": 0.21075,
-  "nome_target_finta": "doppio minimo daily",
-  "target_rottura": 0.2232,
-  "nome_target_rottura": "7 tocchi 4H, fintato 2x",
-  "stop_rottura": 0.2176638,
-  "stop_finta": 0.21880934999999999,
-  "mezza_rottura": true,
-  "mezza_finta": false,
-  "setup": {
-   "nome": "nessun setup codificato (T1/T2)",
-   "fav": "rottura",
-   "pro": [],
-   "rischi": [
-    "viagra D contro il verso favorito: mezza size"
-   ],
-   "validita": "BASSA",
-   "punti": 0.5
-  },
-  "pulizia": 9.4,
-  "pulizia_txt": "9/10 \u00b7 livello attraversato 1 volta in chiusura in 60 giorni \u00b7 0 incroci EMA10 daily in 30 giorni"
+  "pulizia": 7.5,
+  "pulizia_txt": "8/10 \u00b7 livello attraversato 2 volte in chiusura in 60 giorni \u00b7 2 incroci EMA10 daily in 30 giorni"
  }
 }
