@@ -89,9 +89,13 @@
  },
  "XPL|sopra|0.02721": [
   "alert",
+  "finta",
   "rottura"
  ],
  "BARD|sopra|0.07734": [
+  "alert"
+ ],
+ "XPL|sotto|0.02619": [
   "alert"
  ]
 }
