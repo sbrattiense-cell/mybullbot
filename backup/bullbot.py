@@ -30,12 +30,12 @@ STABILI |= {'TSLA', 'NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'COIN', 'HO
 LOG = []
 
 # ---- impostazioni modificabili da Telegram (/imposta chiave valore) o mandando al bot il file impostazioni.json
-DEFAULT = dict(monete=60, classifica=9, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
+DEFAULT = dict(monete=60, classifica=15, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
                escludi=[], sentinella_attiva=True, sentinella_distanza_pct=3, catalogo_attivo=True,
                conto_usdt=1000.0, rischio_pct=1.0, rischio_short_pct=1.0, rischio_bomba_pct=0.25, leva_max=5.0,
                max_aperti=10, tecniche_da=1, tecniche_a=150,
                classifica_telegram=False, zone_telegram=False, messaggi_bomba=False,
-               modo='alto_basso', daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
+               modo='zone', rr_minimo=2.0, solo_trigger_daily=True, daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
 def impostazioni():
     d = dict(DEFAULT)
     try: d.update(json.load(open(QUI / 'impostazioni.json', encoding='utf-8')))
@@ -280,6 +280,8 @@ def dettaglio(r, cand):
         cand_ = [l for l in r['tutti'] if (l['prezzo'] - x) * v > x * 0.002 and abs(l['prezzo'] / x - 1) <= IMP['distanza_max_trigger_pct'] / 100]
         cand_.sort(key=lambda l: abs(l['prezzo'] - x))
         forti = [l for l in cand_ if l['forza'] * PESO.get(l['tf'], 1) >= 3 or l['confluenze']]
+        if IMP.get('solo_trigger_daily', True):            # il trigger nasce sul daily (o settimanale/mensile), non sul 4H
+            forti = [l for l in forti if l['tf'] in ('M', 'W', 'D') or ha_daily(l)]
         if not forti: r['trig'][lato] = dict(t=None, vicino=cand_[0] if cand_ else None, secondo=None); continue
         L = forti[0]; cf = conferme(L['prezzo'], I, escludi=L['tf'])
         ps = [L['prezzo']] + [c['prezzo'] for c in cf]

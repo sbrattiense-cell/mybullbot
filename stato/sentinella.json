@@ -140,5 +140,9 @@
    "validita": "BASSA",
    "punti": 0.0
   }
- }
+ },
+ "SHELL|sotto|0.03551": [
+  "alert",
+  "anticipo"
+ ]
 }

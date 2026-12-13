@@ -21,16 +21,16 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 ST = QUI / 'stato'; BK = QUI / 'backup'
-FILE_OK = {'bullbot.py', 'sentinella.py', 'analisi_bull.py', 'aggiorna.py', 'tecniche_live.py', 'grafico_live.py', 'avvia.py', 'alto_basso.py', 'zone_carta.py', 'impostazioni.json'}
+FILE_OK = {'bullbot.py', 'sentinella.py', 'analisi_bull.py', 'aggiorna.py', 'tecniche_live.py', 'grafico_live.py', 'avvia.py', 'alto_basso.py', 'zone_carta.py', 'bull_stile.py', 'modello_stile.json', 'impostazioni.json'}
 TOK = os.environ.get('TELEGRAM_TOKEN', '').strip()
 
 # copia dei valori di partenza: aggiorna.py non importa il bot, cosi' /ripristina funziona anche se un file nuovo e' rotto
-DEFAULT = dict(monete=60, classifica=15, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
+DEFAULT = dict(monete=60, classifica=30, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
                escludi=[], sentinella_attiva=True, sentinella_distanza_pct=3, catalogo_attivo=True,
                conto_usdt=1000.0, rischio_pct=1.0, rischio_short_pct=1.0, rischio_bomba_pct=0.25, leva_max=5.0,
                max_aperti=10, tecniche_da=1, tecniche_a=150,
                classifica_telegram=False, zone_telegram=False, messaggi_bomba=False,
-               modo='zone', rr_minimo=2.0, solo_trigger_daily=True, daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
+               modo='zone', rr_minimo=2.0, pulizia_minima=0.0, stile_minimo=0.0, solo_trigger_daily=True, escludi_ieri=True, salta_movimento_24h_pct=25.0, daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
 
 
 def impostazioni():
@@ -65,6 +65,27 @@ def valido(nome, dati):
         d = json.loads(testo)
         if not isinstance(d, dict): raise ValueError('il file deve essere un oggetto {...}')
     return testo
+
+
+def installa_zip(dati):
+    """lo zip del bot (mybullbot_github.zip): installa tutti i .py e .json che contiene, controllati uno per uno.
+    Restano come sono: le tue impostazioni, lo stato (conto, trade), i backup e i file di GitHub."""
+    import zipfile, io
+    fatti, saltati = [], []
+    with zipfile.ZipFile(io.BytesIO(dati)) as z:
+        for info in z.infolist():
+            nome = info.filename.split('/')[-1]
+            if info.is_dir() or not nome or not nome.endswith(('.py', '.json')): continue
+            if any(x in info.filename for x in ('stato/', 'backup/', '.github/', '__pycache__')) or nome in ('impostazioni.json',): continue
+            try:
+                testo = valido(nome, z.read(info)); vecchio = (QUI / nome).read_text(encoding='utf-8') if (QUI / nome).exists() else None
+                if testo == vecchio: continue
+                installa(nome, testo); fatti.append(nome)
+                if nome == 'avvia.py': ST.mkdir(exist_ok=True); (ST / 'riavvia').write_text('1')
+            except Exception as e: saltati.append(f'{nome} ({str(e)[:60]})')
+    r = f"📦 Pacchetto installato: {', '.join(fatti) if fatti else 'niente di nuovo, era già tutto aggiornato'}."
+    if saltati: r += f"\n⚠️ Non installati: {', '.join(saltati)}"
+    return r + '\nLe versioni vecchie sono in backup. Vale dal prossimo giro.'
 
 
 def installa(nome, testo):
@@ -163,7 +184,7 @@ def esporta_feedback(fb):
         t = tr.get(tid, {})
         out.append(dict(trade=tid, voto=x.get('voto'), commento=x.get('commento'), **{k: t.get(k) for k in (
             'sym', 'v', 'titolo', 'nome_livello', 'livello', 'zona', 'conferme', 'motivo_5m', 'entrata', 'stop_iniziale', 'target', 'nome_target',
-            'spazio', 'rr', 't_entrata', 'uscita', 't_uscita', 'pnl', 'motivo')}))
+            'spazio', 'rr', 'pulizia', 'stile', 't_entrata', 'uscita', 't_uscita', 'pnl', 'motivo')}))
     return out
 
 
@@ -240,7 +261,7 @@ AIUTO = ('<b>Comandi MyBullBot</b>\n'
          '<b>Il tuo giudizio</b>: 👍/👎 sotto ogni trade, oppure rispondi al messaggio del trade con come la vedi. /feedback ti manda il file da girare a Claude\n'
          '<code>/imposta rr_minimo 2</code> – spazio minimo sul daily (spazio/rischio) per entrare\n'
          '/ripristina bullbot.py – torna alla versione prima\n'
-         'Oppure mandami un file (bullbot.py, sentinella.py, analisi_bull.py, impostazioni.json) e lo installo.\n'
+         '📦 <b>Aggiornamenti</b>: mandami lo zip <code>mybullbot_github.zip</code> e installo tutto in una volta (le impostazioni e il conto restano).\n'
          '<i>Usa i tasti qui sotto. Per un grafico scrivi solo il nome della moneta (es. ADA, oppure ADA 4h).</i>')
 
 
@@ -280,6 +301,8 @@ def main():
         if str(m.get('chat', {}).get('id')) != str(cid): continue          # solo tu
         try:
             doc = m.get('document')
+            if doc and doc.get('file_name', '').lower().endswith('.zip'):     # pacchetto: installa tutto in una volta
+                risposte.append(installa_zip(scarica(doc['file_id']))); continue
             if doc:
                 nome = doc.get('file_name', '')
                 if nome not in FILE_OK: risposte.append(f'⚠️ {nome}: non è un file del bot, lo ignoro'); continue

@@ -30,12 +30,12 @@ STABILI |= {'TSLA', 'NVDA', 'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'META', 'COIN', 'HO
 LOG = []
 
 # ---- impostazioni modificabili da Telegram (/imposta chiave valore) o mandando al bot il file impostazioni.json
-DEFAULT = dict(monete=60, classifica=15, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
+DEFAULT = dict(monete=60, classifica=30, seconda_passata=24, distanza_max_trigger_pct=15, validita_minima='BASSA',
                escludi=[], sentinella_attiva=True, sentinella_distanza_pct=3, catalogo_attivo=True,
                conto_usdt=1000.0, rischio_pct=1.0, rischio_short_pct=1.0, rischio_bomba_pct=0.25, leva_max=5.0,
                max_aperti=10, tecniche_da=1, tecniche_a=150,
                classifica_telegram=False, zone_telegram=False, messaggi_bomba=False,
-               modo='zone', rr_minimo=2.0, solo_trigger_daily=True, daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
+               modo='zone', rr_minimo=2.0, pulizia_minima=6.0, solo_trigger_daily=True, escludi_ieri=True, salta_movimento_24h_pct=25.0, daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
 def impostazioni():
     d = dict(DEFAULT)
     try: d.update(json.load(open(QUI / 'impostazioni.json', encoding='utf-8')))
@@ -55,9 +55,13 @@ def get(url, timeout=20):
 
 
 # =========================================================================== DATI (piu' borse, la prima che risponde)
+VOL24, CHG24 = {}, {}        # volume 24h in USDT e variazione 24h % di ogni moneta (dai ticker della borsa)
+
+
 def uni_bybit():
     j = get('https://api.bybit.com/v5/market/tickers?category=linear')
     t = [x for x in j['result']['list'] if x['symbol'].endswith('USDT')]
+    for x in t: VOL24[x['symbol'][:-4]] = float(x.get('turnover24h', 0) or 0); CHG24[x['symbol'][:-4]] = float(x.get('price24hPcnt', 0) or 0) * 100
     t.sort(key=lambda x: -float(x.get('turnover24h', 0)))
     return [x['symbol'][:-4] for x in t]
 
@@ -65,6 +69,7 @@ def uni_bybit():
 def uni_bitget():
     j = get('https://api.bitget.com/api/v2/mix/market/tickers?productType=usdt-futures')
     t = [x for x in j['data'] if x['symbol'].endswith('USDT')]
+    for x in t: VOL24[x['symbol'][:-4]] = float(x.get('usdtVolume') or x.get('quoteVolume') or 0); CHG24[x['symbol'][:-4]] = float(x.get('change24h', 0) or 0) * 100
     t.sort(key=lambda x: -float(x.get('usdtVolume') or x.get('quoteVolume') or 0))
     return [x['symbol'][:-4] for x in t]
 
@@ -72,6 +77,9 @@ def uni_bitget():
 def uni_okx():
     j = get('https://www.okx.com/api/v5/market/tickers?instType=SWAP')
     t = [x for x in j['data'] if x['instId'].endswith('-USDT-SWAP')]
+    for x in t:
+        b = x['instId'].split('-')[0]; VOL24[b] = float(x.get('volCcy24h', 0) or 0) * float(x.get('last', 0) or 0)
+        CHG24[b] = (float(x.get('last', 0) or 0) / float(x.get('open24h', 0) or 1) - 1) * 100 if float(x.get('open24h', 0) or 0) else 0
     t.sort(key=lambda x: -float(x.get('volCcy24h', 0)) * float(x.get('last', 0) or 0))
     return [x['instId'].split('-')[0] for x in t]
 
@@ -158,6 +166,26 @@ def pulisci(c):
     return [d[t] for t in sorted(d)]
 
 
+def universo_stabile(uni):
+    """Le monete si scelgono sul volume MEDIANO degli ultimi 7 giorni (una foto ogni giro), non sul volume delle ultime 24 ore:
+    cosi' una moneta non entra nella lista proprio quando ha appena fatto il megacandelone, ma gli alert ci sono gia' PRIMA del movimento.
+    Fuori anche le monete che nelle ultime 24 ore si sono mosse piu' del 25%: il trigger e' gia' saltato."""
+    f = QUI / 'stato' / 'volumi.json'
+    try: storia = json.loads(f.read_text())
+    except Exception: storia = {}
+    ora = int(time.time())
+    for b, v in VOL24.items(): storia.setdefault(b, []).append([ora, round(v)])
+    storia = {b: [x for x in xs if x[0] >= ora - 7 * 86400] for b, xs in storia.items()}
+    storia = {b: xs for b, xs in storia.items() if xs}
+    (QUI / 'stato').mkdir(exist_ok=True); f.write_text(json.dumps(storia))
+    def mediana(b):
+        xs = sorted(x[1] for x in storia.get(b, []))
+        return xs[len(xs) // 2] if xs else 0
+    esplose = [b for b in uni if abs(CHG24.get(b, 0)) > float(IMP.get('salta_movimento_24h_pct', 25))]
+    if esplose: log('saltate perche\' gia\' esplose nelle ultime 24h:', ', '.join(esplose[:20]))
+    return sorted([b for b in uni if b not in esplose], key=lambda b: -mediana(b))
+
+
 def scegli_fonte():
     for nome, uni, cand in FONTI:
         try:
@@ -231,6 +259,11 @@ def analizza(b, cand):
         m = leggi_tf(b, cand, tf)
         if m: M[tf] = m
     if 'D' not in M or len(M['D']['candele']) < 15: return None
+    soglia = float(IMP.get('salta_movimento_24h_pct', 25))
+    for k, c_ in enumerate(M['D']['candele'][-5:][::-1]):     # candelone oltre il 25% ieri/oggi, o oltre il 40% negli ultimi 5 giorni:
+        mov = (c_[4] / c_[1] - 1) * 100 if c_[1] > 0 else 0          # il trigger daily e' gia' stato rotto, la moneta e' "andata"
+        if abs(mov) > (soglia if k < 2 else soglia * 1.6):
+            log(f'{b}: candelone daily del {mov:+.0f}% {k} giorni fa, la salto'); return None
     m4 = leggi_tf(b, cand, '4h')
     MM = dict(M)
     if m4:   # i livelli 4H toccati piu' volte entrano tra i trigger possibili (Bull: "livello 4 ore")
@@ -282,10 +315,16 @@ def dettaglio(r, cand):
         forti = [l for l in cand_ if l['forza'] * PESO.get(l['tf'], 1) >= 3 or l['confluenze']]
         if IMP.get('solo_trigger_daily', True):            # il trigger nasce sul daily (o settimanale/mensile), non sul 4H
             forti = [l for l in forti if l['tf'] in ('M', 'W', 'D') or ha_daily(l)]
+        if IMP.get('escludi_ieri', True):                  # il semplice massimo/minimo di ieri non basta come trigger daily
+            forti = [l for l in forti if not ('ieri' in l['tipo'] and not l['confluenze'])]
+        if forti and IMP.get('pulizia_minima', 6) > 0:     # "grafici puliti": il livello e il daily devono essere ordinati
+            dc = r['mappe']['D']['candele']
+            forti = [l for l in forti if pulizia(dc, l['prezzo'], v)[0] >= float(IMP.get('pulizia_minima', 6))]
         if not forti: r['trig'][lato] = dict(t=None, vicino=cand_[0] if cand_ else None, secondo=None); continue
         L = forti[0]; cf = conferme(L['prezzo'], I, escludi=L['tf'])
         ps = [L['prezzo']] + [c['prezzo'] for c in cf]
         t = dict(liv=L, conf=cf, confermato=bool(cf), zona=(min(ps), max(ps)))
+        t['pulizia'], t['pulizia_txt'] = pulizia(r['mappe']['D']['candele'], L['prezzo'], v)
         near = t['zona'][0] if v > 0 else t['zona'][1]; t['alert'] = near * (1 - v * 0.002)
         sec = next((l for l in forti[1:] if abs(l['prezzo'] / L['prezzo'] - 1) > 0.01), None)
         r['trig'][lato] = dict(t=t, vicino=None, secondo=sec)
@@ -310,6 +349,26 @@ def conferme(P, I, escludi=None):
     return out
 
 
+def pulizia(dc, P, v):
+    """PULIZIA DI CONFORMAZIONE sul daily (0-10), come dice Bull: un grafico pulito rispetta il livello e non fa avanti e indietro.
+      - attraversamenti del livello in chiusura daily negli ultimi 60 giorni: -2,5 ciascuno dopo il primo
+      - incroci della EMA10 daily negli ultimi 30 giorni (prezzo che sbanda): -0,6 ciascuno oltre 4
+      - candele daily indecise (ombre piu' lunghe del corpo) nelle ultime 20: -0,15 ciascuna oltre 8"""
+    c = [x for x in dc if x[0] < time.time() - 86400][-60:]            # solo daily chiuse
+    if len(c) < 20: return 0.0, 'daily troppo corto'
+    parte = [(x[4] - P) > 0 for x in c]
+    oltre = sum(1 for a_, b_ in zip(parte, parte[1:]) if a_ != b_)        # quante volte le chiusure daily hanno attraversato il livello
+    C = [x[4] for x in dc]; e = A.ema_tv(C, 10)
+    lato = [(C[k] - e[k]) > 0 for k in range(len(C) - 30, len(C)) if e[k] is not None]
+    incroci = sum(1 for a, b in zip(lato, lato[1:]) if a != b)
+    indecise = sum(1 for x in c[-20:] if (x[2] - x[3]) > 0 and abs(x[4] - x[1]) < 0.35 * (x[2] - x[3]))
+    p = 10 - 2.5 * max(0, oltre - 1) - 0.6 * max(0, incroci - 4) - 0.15 * max(0, indecise - 8)
+    p = round(max(0.0, min(10.0, p)), 1)
+    txt = (f"{p:.0f}/10 · livello {'mai attraversato' if oltre == 0 else ('attraversato 1 volta' if oltre == 1 else f'attraversato {oltre} volte')} in chiusura in 60 giorni"
+           f" · {incroci} incroci EMA10 daily in 30 giorni")
+    return p, txt
+
+
 def interesse2(r):
     """classifica finale: trigger confermati, quante conferme, quanto e' vicino il prezzo"""
     s = r['interesse'] * 0.4; n = 0
@@ -317,7 +376,7 @@ def interesse2(r):
         t = r['trig'][lato]['t']
         if not t: continue
         n += 1; d = abs(t['alert'] / r['prezzo'] - 1) * 100
-        s += 1.2 * len(t['conf']) + 2.0 * max(0, 4 - d) / 4 + (0.8 if ha_daily(t['liv']) else 0) + 0.8 * setup(r, lato)['punti']
+        s += 1.2 * len(t['conf']) + 2.0 * max(0, 4 - d) / 4 + (0.8 if ha_daily(t['liv']) else 0) + 0.8 * setup(r, lato)['punti'] + 0.3 * t.get('pulizia', 0)
     return round(s, 2) if n else -99
 
 
@@ -533,7 +592,7 @@ def piano(r, lato):
                 target_finta=t2['prezzo'] if t2 else None, nome_target_finta=nome(t2) if t2 else '',
                 target_rottura=t1['prezzo'] if t1 else None, nome_target_rottura=nome(t1) if t1 else 'prezzo vergine',
                 stop_rottura=lim_lo * (1 - v * 0.002), stop_finta=lim_hi * (1 + v * 0.0005), mezza_rottura=bool(contro(r, v)), mezza_finta=bool(contro(r, -v)),
-                setup=setup(r, lato))
+                setup=setup(r, lato), pulizia=t.get('pulizia'), pulizia_txt=t.get('pulizia_txt', ''))
 
 
 def scheda(r):
@@ -716,6 +775,7 @@ def main():
     N = int(os.environ.get('BULLBOT_N') or IMP['monete'])
     OUT.mkdir(exist_ok=True)
     fonte, uni, cand = scegli_fonte()
+    uni = universo_stabile(uni)
     monete = [b for b in uni if b not in STABILI and b.isascii() and b not in set(x.upper() for x in IMP['escludi'])][:N]
     (QUI / 'stato').mkdir(exist_ok=True)
     pulite = [b for b in uni if b not in STABILI and b.isascii() and b not in set(x.upper() for x in IMP['escludi'])]
