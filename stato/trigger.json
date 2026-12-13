@@ -1,45 +1,308 @@
 {
- "ora": 1797141692,
+ "ora": 1797155302,
  "fonte": "OKX",
  "trigger": [
   {
-   "sym": "SNDK",
+   "sym": "ANTHROPIC",
    "rank": 1,
-   "prezzo": 87.41,
+   "prezzo": 120.59,
    "piani": {
     "sopra": {
      "confermato": true,
      "tf": "D",
      "v": 1,
      "zona": [
-      87.8,
-      87.97
+      121.315,
+      121.6
      ],
-     "bordo_vicino": 87.8,
-     "bordo_lontano": 87.97,
-     "alert": 87.6244,
-     "livello": 87.97,
-     "nome": "doppio massimo daily",
+     "bordo_vicino": 121.315,
+     "bordo_lontano": 121.6,
+     "alert": 121.07236999999999,
+     "livello": 121.315,
+     "nome": "doppio massimo daily (fintato)",
      "conferme": [
-      "11 tocchi 4H, fintato 1x 87,93",
-      "8 tocchi 1H, fintato 1x 87,8"
+      "7 tocchi 4H, fintato 4x 121,34",
+      "8 tocchi 1H, fintato 1x 121,36",
+      "4 tocchi 30M, fintato 3x 121,60"
      ],
-     "target_finta": 86.73,
-     "nome_target_finta": "massimo di ieri",
-     "target_rottura": 94.27,
-     "nome_target_rottura": "4 tocchi daily, fintato 1x",
-     "stop_rottura": 87.6244,
-     "stop_finta": 88.01398499999999,
+     "target_finta": 120.12,
+     "nome_target_finta": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+     "target_rottura": 126.14,
+     "nome_target_rottura": "3 tocchi daily",
+     "stop_rottura": 121.07236999999999,
+     "stop_finta": 121.66079999999998,
+     "mezza_rottura": false,
+     "mezza_finta": true,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 3 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "long in rottura: daily gia' in viagra da 3 candele, entra a mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.5
+     }
+    },
+    "sotto": {
+     "confermato": true,
+     "tf": "D",
+     "v": -1,
+     "zona": [
+      119.65,
+      120.39011399453169
+     ],
+     "bordo_vicino": 120.39011399453169,
+     "bordo_lontano": 119.65,
+     "alert": 120.63089422252075,
+     "livello": 120.12,
+     "nome": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+     "conferme": [
+      "7 tocchi 4H, fintato 3x 119,65",
+      "12 tocchi 1H, fintato 2x 119,89",
+      "EMA60 30M 120,39"
+     ],
+     "target_finta": 121.315,
+     "nome_target_finta": "doppio massimo daily (fintato)",
+     "target_rottura": 117.28394010047917,
+     "nome_target_rottura": "EMA10 daily",
+     "stop_rottura": 120.63089422252075,
+     "stop_finta": 119.59017500000002,
      "mezza_rottura": true,
      "mezza_finta": false,
      "setup": {
       "nome": "nessun setup codificato (T1/T2)",
       "fav": "rottura",
       "pro": [
-       "conferma su 2 TF stretti",
+       "conferma su 3 TF stretti",
        "livello gia' fintato"
       ],
       "rischi": [
+       "viagra D contro il verso favorito: mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.5
+     }
+    }
+   }
+  },
+  {
+   "sym": "SNDK",
+   "rank": 2,
+   "prezzo": 87.63,
+   "piani": {
+    "sopra": {
+     "confermato": true,
+     "tf": "D",
+     "v": 1,
+     "zona": [
+      87.975,
+      88.28323270354694
+     ],
+     "bordo_vicino": 87.975,
+     "bordo_lontano": 88.28323270354694,
+     "alert": 87.79905,
+     "livello": 88.065,
+     "nome": "doppio massimo daily",
+     "conferme": [
+      "doppio massimo 4H 87,97",
+      "7 tocchi 1H, fintato 1x 88,06",
+      "EMA223 30M 88,28"
+     ],
+     "target_finta": 86.73,
+     "nome_target_finta": "massimo di ieri",
+     "target_rottura": 94.27,
+     "nome_target_rottura": "4 tocchi daily, fintato 1x",
+     "stop_rottura": 87.79905,
+     "stop_finta": 88.32737431989871,
+     "mezza_rottura": true,
+     "mezza_finta": false,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "terzo tocco ravvicinato sui TF stretti (il piu' potente)",
+       "conferma su 3 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "long in rottura: target gia' preso (EMA5), entra a mezza size",
+       "viagra W e D contro il verso favorito: mezza size"
+      ],
+      "validita": "MEDIA",
+      "punti": 2.0
+     }
+    },
+    "sotto": {
+     "confermato": true,
+     "tf": "D",
+     "v": -1,
+     "zona": [
+      86.32,
+      86.74166355862013
+     ],
+     "bordo_vicino": 86.74166355862013,
+     "bordo_lontano": 86.32,
+     "alert": 86.91514688573737,
+     "livello": 86.73,
+     "nome": "massimo di ieri",
+     "conferme": [
+      "11 tocchi 4H, fintato 2x 86,32",
+      "9 tocchi 1H, fintato 2x 86,69",
+      "EMA60 30M 86,74"
+     ],
+     "target_finta": 88.065,
+     "nome_target_finta": "doppio massimo daily",
+     "target_rottura": 83.98,
+     "nome_target_rottura": "4 tocchi daily, fintato 1x",
+     "stop_rottura": 86.91514688573737,
+     "stop_finta": 86.27683999999999,
+     "mezza_rottura": false,
+     "mezza_finta": true,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 3 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "short in rottura: daily gia' in viagra da 4 candele, entra a mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.5
+     }
+    }
+   }
+  },
+  {
+   "sym": "MU",
+   "rank": 3,
+   "prezzo": 774.89,
+   "piani": {
+    "sopra": {
+     "confermato": true,
+     "tf": "D",
+     "v": 1,
+     "zona": [
+      774.71,
+      777.02
+     ],
+     "bordo_vicino": 774.71,
+     "bordo_lontano": 777.02,
+     "alert": 773.16058,
+     "livello": 777.02,
+     "nome": "doppio massimo daily",
+     "conferme": [
+      "doppio massimo 1H 776,54",
+      "doppio minimo 30M 774,71"
+     ],
+     "target_finta": 771.5,
+     "nome_target_finta": "massimo di ieri",
+     "target_rottura": 792.465,
+     "nome_target_rottura": "doppio massimo settimanale",
+     "stop_rottura": 773.16058,
+     "stop_finta": 777.40851,
+     "mezza_rottura": false,
+     "mezza_finta": true,
+     "setup": {
+      "nome": "T2 - rottura del 3\u00b0 tocco sull'EMA60 daily",
+      "fav": "rottura",
+      "pro": [
+       "T2: salita forte (minimo ultimi 5 gg 15% sotto la EMA60), ieri chiuso sotto, EMA10 daily sotto",
+       "terzo tocco ravvicinato sui TF stretti (il piu' potente)",
+       "conferma su 2 TF stretti"
+      ],
+      "rischi": [
+       "long in rottura: daily gia' in viagra da 3 candele, entra a mezza size",
+       "long in rottura: target gia' preso (EMA60), entra a mezza size"
+      ],
+      "validita": "ALTA",
+      "punti": 3.0
+     }
+    },
+    "sotto": {
+     "confermato": true,
+     "tf": "D",
+     "v": -1,
+     "zona": [
+      769.28,
+      773.26
+     ],
+     "bordo_vicino": 773.26,
+     "bordo_lontano": 769.28,
+     "alert": 774.80652,
+     "livello": 771.5,
+     "nome": "massimo di ieri",
+     "conferme": [
+      "3 tocchi 4H 769,28",
+      "2 tocchi 30M (prossimo = 3\u00b0 tocco) 773,26"
+     ],
+     "target_finta": 777.02,
+     "nome_target_finta": "doppio massimo daily",
+     "target_rottura": 758.42,
+     "nome_target_rottura": "4 tocchi settimanale, fintato 1x",
+     "stop_rottura": 774.80652,
+     "stop_finta": 768.89536,
+     "mezza_rottura": true,
+     "mezza_finta": false,
+     "setup": {
+      "nome": "T1 speculare - EMA60 daily come supporto",
+      "fav": "finta",
+      "pro": [
+       "EMA60 daily sotto come supporto (T1 al contrario: non ancora provato)",
+       "conferma su 2 TF stretti"
+      ],
+      "rischi": [],
+      "validita": "MEDIA",
+      "punti": 2.0
+     }
+    }
+   }
+  },
+  {
+   "sym": "ZEC",
+   "rank": 4,
+   "prezzo": 728.82,
+   "piani": {
+    "sopra": {
+     "confermato": true,
+     "tf": "D",
+     "v": 1,
+     "zona": [
+      738.25,
+      740.79
+     ],
+     "bordo_vicino": 738.25,
+     "bordo_lontano": 740.79,
+     "alert": 736.7735,
+     "livello": 739.41,
+     "nome": "8 tocchi daily, fintato 2x",
+     "conferme": [
+      "17 tocchi 4H 740,28",
+      "7 tocchi 1H, fintato 3x 740,79",
+      "9 tocchi 30M 738,25"
+     ],
+     "target_finta": 713.05,
+     "nome_target_finta": "minimo di ieri",
+     "target_rottura": 751.06,
+     "nome_target_rottura": "3 tocchi settimanale",
+     "stop_rottura": 736.7735,
+     "stop_finta": 741.1603949999999,
+     "mezza_rottura": true,
+     "mezza_finta": false,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 3 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "long in rottura: target gia' preso (EMA5), entra a mezza size",
        "viagra W e D contro il verso favorito: mezza size"
       ],
       "validita": "BASSA",
@@ -51,241 +314,72 @@
      "tf": "D",
      "v": -1,
      "zona": [
-      86.69,
-      86.81
+      710.88,
+      714.52
      ],
-     "bordo_vicino": 86.81,
-     "bordo_lontano": 86.69,
-     "alert": 86.98362,
-     "livello": 86.73,
-     "nome": "massimo di ieri",
+     "bordo_vicino": 714.52,
+     "bordo_lontano": 710.88,
+     "alert": 715.94904,
+     "livello": 713.05,
+     "nome": "minimo di ieri",
      "conferme": [
-      "12 tocchi 4H, fintato 6x 86,81",
-      "9 tocchi 1H, fintato 2x 86,69",
-      "doppio minimo 30M 86,7"
+      "8 tocchi 4H, fintato 3x 710,88",
+      "6 tocchi 1H 714,52",
+      "8 tocchi 30M 711,13"
      ],
-     "target_finta": 87.97,
-     "nome_target_finta": "doppio massimo daily",
-     "target_rottura": 85.73,
-     "nome_target_rottura": "minimo di ieri",
-     "stop_rottura": 86.98362,
-     "stop_finta": 86.646655,
+     "target_finta": 739.41,
+     "nome_target_finta": "8 tocchi daily, fintato 2x",
+     "target_rottura": 689.15,
+     "nome_target_rottura": "3 tocchi mensile, fintato 1x, ravvicinati",
+     "stop_rottura": 715.94904,
+     "stop_finta": 710.5245600000001,
      "mezza_rottura": false,
      "mezza_finta": true,
      "setup": {
       "nome": "nessun setup codificato (T1/T2)",
       "fav": "rottura",
       "pro": [
-       "terzo tocco ravvicinato sui TF stretti (il piu' potente)",
        "conferma su 3 TF stretti",
        "livello gia' fintato"
       ],
       "rischi": [
        "short in rottura: daily gia' in viagra da 4 candele, entra a mezza size"
       ],
-      "validita": "MEDIA",
-      "punti": 2.5
-     }
-    }
-   }
-  },
-  {
-   "sym": "MU",
-   "rank": 2,
-   "prezzo": 773.95,
-   "piani": {
-    "sopra": {
-     "confermato": true,
-     "tf": "D",
-     "v": 1,
-     "zona": [
-      776.82,
-      777.02
-     ],
-     "bordo_vicino": 776.82,
-     "bordo_lontano": 777.02,
-     "alert": 775.2663600000001,
-     "livello": 777.02,
-     "nome": "doppio massimo daily",
-     "conferme": [
-      "BUD (massimo della struttura) 1H 776,82"
-     ],
-     "target_finta": 771.5,
-     "nome_target_finta": "massimo di ieri",
-     "target_rottura": 792.465,
-     "nome_target_rottura": "doppio massimo settimanale",
-     "stop_rottura": 775.2663600000001,
-     "stop_finta": 777.40851,
-     "mezza_rottura": false,
-     "mezza_finta": true,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [],
-      "rischi": [
-       "long in rottura: daily gia' in viagra da 3 candele, entra a mezza size",
-       "long in rottura: target gia' preso (EMA60), entra a mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 0.0
-     }
-    },
-    "sotto": {
-     "confermato": true,
-     "tf": "D",
-     "v": -1,
-     "zona": [
-      769.4449999999999,
-      771.5
-     ],
-     "bordo_vicino": 771.5,
-     "bordo_lontano": 769.4449999999999,
-     "alert": 773.043,
-     "livello": 771.5,
-     "nome": "massimo di ieri",
-     "conferme": [
-      "4 tocchi 4H 771,50",
-      "doppio minimo 1H 769,81",
-      "doppio minimo 30M 769,44"
-     ],
-     "target_finta": 777.02,
-     "nome_target_finta": "doppio massimo daily",
-     "target_rottura": 758.42,
-     "nome_target_rottura": "4 tocchi settimanale, fintato 1x",
-     "stop_rottura": 773.043,
-     "stop_finta": 769.0602775,
-     "mezza_rottura": true,
-     "mezza_finta": false,
-     "setup": {
-      "nome": "T1 speculare - EMA60 daily come supporto",
-      "fav": "finta",
-      "pro": [
-       "EMA60 daily sotto come supporto (T1 al contrario: non ancora provato)",
-       "terzo tocco ravvicinato sui TF stretti (il piu' potente)",
-       "conferma su 3 TF stretti"
-      ],
-      "rischi": [],
-      "validita": "ALTA",
-      "punti": 3.5
-     }
-    }
-   }
-  },
-  {
-   "sym": "ENA",
-   "rank": 3,
-   "prezzo": 0.09983,
-   "piani": {
-    "sopra": {
-     "confermato": true,
-     "tf": "D",
-     "v": 1,
-     "zona": [
-      0.10094,
-      0.10124
-     ],
-     "bordo_vicino": 0.10094,
-     "bordo_lontano": 0.10124,
-     "alert": 0.10073812,
-     "livello": 0.10094,
-     "nome": "3 tocchi daily, fintato 1x",
-     "conferme": [
-      "6 tocchi 1H, fintato 2x 0,101",
-      "2 tocchi 30M (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati 0,1012"
-     ],
-     "target_finta": 0.0987,
-     "nome_target_finta": "8 tocchi settimanale, fintato 3x",
-     "target_rottura": 0.1059,
-     "nome_target_rottura": "massimo di ieri",
-     "stop_rottura": 0.10073812,
-     "stop_finta": 0.10129062,
-     "mezza_rottura": true,
-     "mezza_finta": false,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "terzo tocco ravvicinato sui TF stretti (il piu' potente)",
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [
-       "long in rottura: target gia' preso (EMA10, EMA5), entra a mezza size",
-       "viagra W contro il verso favorito: mezza size"
-      ],
       "validita": "BASSA",
       "punti": 1.5
-     }
-    },
-    "sotto": {
-     "confermato": true,
-     "tf": "W",
-     "v": -1,
-     "zona": [
-      0.09855,
-      0.09892
-     ],
-     "bordo_vicino": 0.09892,
-     "bordo_lontano": 0.09855,
-     "alert": 0.09911784,
-     "livello": 0.0987,
-     "nome": "8 tocchi settimanale, fintato 3x",
-     "conferme": [
-      "13 tocchi 4H, fintato 5x 0,09855",
-      "10 tocchi 1H, fintato 3x 0,09892",
-      "6 tocchi 30M, fintato 1x 0,09874"
-     ],
-     "target_finta": 0.10094,
-     "nome_target_finta": "3 tocchi daily, fintato 1x",
-     "target_rottura": 0.09766298351632795,
-     "nome_target_rottura": "EMA10 daily",
-     "stop_rottura": 0.09911784,
-     "stop_finta": 0.098500725,
-     "mezza_rottura": false,
-     "mezza_finta": true,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "conferma su 3 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [],
-      "validita": "MEDIA",
-      "punti": 2.0
      }
     }
    }
   },
   {
    "sym": "SNXX",
-   "rank": 4,
-   "prezzo": 15.214,
+   "rank": 5,
+   "prezzo": 15.276,
    "piani": {
     "sopra": {
      "confermato": true,
      "tf": "W",
      "v": 1,
      "zona": [
-      15.291,
-      15.394
+      15.25,
+      15.33
      ],
-     "bordo_vicino": 15.291,
-     "bordo_lontano": 15.394,
-     "alert": 15.260418,
+     "bordo_vicino": 15.25,
+     "bordo_lontano": 15.33,
+     "alert": 15.2195,
      "livello": 15.33,
      "nome": "3 tocchi settimanale, ravvicinati",
      "conferme": [
-      "doppio massimo 4H 15,39",
+      "5 tocchi 4H, fintato 3x 15,25",
       "9 tocchi 1H, fintato 5x 15,31",
-      "5 tocchi 30M, fintato 5x 15,29"
+      "doppio massimo 30M (fintato) 15,29"
      ],
      "target_finta": 14.991,
      "nome_target_finta": "massimo di ieri",
      "target_rottura": 16.53,
      "nome_target_rottura": "3 tocchi settimanale, fintato 1x, ravvicinati",
-     "stop_rottura": 15.260418,
-     "stop_finta": 15.401696999999999,
+     "stop_rottura": 15.2195,
+     "stop_finta": 15.337665,
      "mezza_rottura": false,
      "mezza_finta": true,
      "setup": {
@@ -308,11 +402,11 @@
      "tf": "D",
      "v": -1,
      "zona": [
-      14.99,
+      14.988,
       14.991
      ],
      "bordo_vicino": 14.991,
-     "bordo_lontano": 14.99,
+     "bordo_lontano": 14.988,
      "alert": 15.020982,
      "livello": 14.991,
      "nome": "massimo di ieri",
@@ -325,7 +419,348 @@
      "target_rottura": 14.76,
      "nome_target_rottura": "9 tocchi daily, fintato 1x",
      "stop_rottura": 15.020982,
-     "stop_finta": 14.982505000000002,
+     "stop_finta": 14.980506,
+     "mezza_rottura": true,
+     "mezza_finta": false,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 2 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "viagra D contro il verso favorito: mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.0
+     }
+    }
+   }
+  },
+  {
+   "sym": "ENA",
+   "rank": 6,
+   "prezzo": 0.10087,
+   "piani": {
+    "sopra": {
+     "confermato": true,
+     "tf": "D",
+     "v": 1,
+     "zona": [
+      0.10578,
+      0.10609
+     ],
+     "bordo_vicino": 0.10578,
+     "bordo_lontano": 0.10609,
+     "alert": 0.10556844,
+     "livello": 0.1059,
+     "nome": "massimo di ieri",
+     "conferme": [
+      "7 tocchi 4H, fintato 3x 0,1058",
+      "4 tocchi 1H, fintato 2x 0,1061"
+     ],
+     "target_finta": 0.0987,
+     "nome_target_finta": "8 tocchi settimanale, fintato 3x",
+     "target_rottura": 0.10743,
+     "nome_target_rottura": "7 tocchi daily, fintato 2x",
+     "stop_rottura": 0.10556844,
+     "stop_finta": 0.10614304499999999,
+     "mezza_rottura": true,
+     "mezza_finta": false,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 2 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "long in rottura: target gia' preso (EMA10, EMA5), entra a mezza size",
+       "viagra W contro il verso favorito: mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 0.5
+     }
+    },
+    "sotto": {
+     "confermato": true,
+     "tf": "W",
+     "v": -1,
+     "zona": [
+      0.09855,
+      0.09888
+     ],
+     "bordo_vicino": 0.09888,
+     "bordo_lontano": 0.09855,
+     "alert": 0.09907776,
+     "livello": 0.0987,
+     "nome": "8 tocchi settimanale, fintato 3x",
+     "conferme": [
+      "13 tocchi 4H, fintato 5x 0,09855",
+      "9 tocchi 1H, fintato 3x 0,09888",
+      "EMA60 30M 0,09867"
+     ],
+     "target_finta": 0.1059,
+     "nome_target_finta": "massimo di ieri",
+     "target_rottura": 0.09606,
+     "nome_target_rottura": "minimo di ieri",
+     "stop_rottura": 0.09907776,
+     "stop_finta": 0.098500725,
+     "mezza_rottura": false,
+     "mezza_finta": true,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 3 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [],
+      "validita": "MEDIA",
+      "punti": 2.0
+     }
+    }
+   }
+  },
+  {
+   "sym": "RIVER",
+   "rank": 7,
+   "prezzo": 1.0633,
+   "piani": {
+    "sopra": {
+     "confermato": true,
+     "tf": "W",
+     "v": 1,
+     "zona": [
+      1.085,
+      1.0907
+     ],
+     "bordo_vicino": 1.085,
+     "bordo_lontano": 1.0907,
+     "alert": 1.08283,
+     "livello": 1.085,
+     "nome": "3 tocchi settimanale, fintato 2x, ravvicinati",
+     "conferme": [
+      "4 tocchi 4H, fintato 2x 1,086",
+      "5 tocchi 30M, fintato 2x 1,091"
+     ],
+     "target_finta": 1.053,
+     "nome_target_finta": "8 tocchi daily, fintato 2x",
+     "target_rottura": 1.123,
+     "nome_target_rottura": "12 tocchi daily, fintato 4x",
+     "stop_rottura": 1.08283,
+     "stop_finta": 1.09124535,
+     "mezza_rottura": false,
+     "mezza_finta": true,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 2 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "long in rottura: daily gia' in viagra da 6 candele, entra a mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.0
+     }
+    },
+    "sotto": {
+     "confermato": true,
+     "tf": "D",
+     "v": -1,
+     "zona": [
+      1.053,
+      1.05865
+     ],
+     "bordo_vicino": 1.05865,
+     "bordo_lontano": 1.053,
+     "alert": 1.0607673000000002,
+     "livello": 1.053,
+     "nome": "8 tocchi daily, fintato 2x",
+     "conferme": [
+      "doppio minimo 1H (fintato) 1,059",
+      "doppio minimo 30M (fintato) 1,059"
+     ],
+     "target_finta": 1.085,
+     "nome_target_finta": "3 tocchi settimanale, fintato 2x, ravvicinati",
+     "target_rottura": 1.013,
+     "nome_target_rottura": "3 tocchi settimanale, fintato 1x, ravvicinati",
+     "stop_rottura": 1.0607673000000002,
+     "stop_finta": 1.0524735,
+     "mezza_rottura": true,
+     "mezza_finta": false,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "terzo tocco ravvicinato sui TF stretti (il piu' potente)",
+       "conferma su 2 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "short in rottura: target gia' preso (EMA60), entra a mezza size",
+       "viagra D contro il verso favorito: mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.5
+     }
+    }
+   }
+  },
+  {
+   "sym": "ONDO",
+   "rank": 8,
+   "prezzo": 0.2176,
+   "piani": {
+    "sopra": {
+     "confermato": true,
+     "tf": "D",
+     "v": 1,
+     "zona": [
+      0.2198,
+      0.2203
+     ],
+     "bordo_vicino": 0.2198,
+     "bordo_lontano": 0.2203,
+     "alert": 0.21936039999999998,
+     "livello": 0.2198,
+     "nome": "massimo di ieri",
+     "conferme": [
+      "8 tocchi 4H, fintato 1x 0,2203",
+      "7 tocchi 1H, fintato 1x 0,2201",
+      "6 tocchi 30M 0,2198"
+     ],
+     "target_finta": 0.2124,
+     "nome_target_finta": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 2x, ravvicinati",
+     "target_rottura": 0.2268,
+     "nome_target_rottura": "7 tocchi 4H, fintato 3x",
+     "stop_rottura": 0.21936039999999998,
+     "stop_finta": 0.22041014999999997,
+     "mezza_rottura": true,
+     "mezza_finta": false,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 3 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "viagra W e D contro il verso favorito: mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.5
+     }
+    },
+    "sotto": {
+     "confermato": true,
+     "tf": "D",
+     "v": -1,
+     "zona": [
+      0.2124,
+      0.2132
+     ],
+     "bordo_vicino": 0.2132,
+     "bordo_lontano": 0.2124,
+     "alert": 0.2136264,
+     "livello": 0.2124,
+     "nome": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 2x, ravvicinati",
+     "conferme": [
+      "4 tocchi 4H, fintato 2x 0,2132"
+     ],
+     "target_finta": 0.2198,
+     "nome_target_finta": "massimo di ieri",
+     "target_rottura": 0.2071,
+     "nome_target_rottura": "2 tocchi 4H (prossimo = 3\u00b0 tocco), fintato 2x, ravvicinati",
+     "stop_rottura": 0.2136264,
+     "stop_finta": 0.2122938,
+     "mezza_rottura": false,
+     "mezza_finta": true,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "short in rottura: daily gia' in viagra da 15 candele, entra a mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 0.5
+     }
+    }
+   }
+  },
+  {
+   "sym": "OKB",
+   "rank": 9,
+   "prezzo": 86.22,
+   "piani": {
+    "sopra": {
+     "confermato": true,
+     "tf": "D",
+     "v": 1,
+     "zona": [
+      86.43,
+      86.89
+     ],
+     "bordo_vicino": 86.43,
+     "bordo_lontano": 86.89,
+     "alert": 86.25714,
+     "livello": 86.67,
+     "nome": "4 tocchi daily",
+     "conferme": [
+      "5 tocchi 1H, fintato 1x 86,89",
+      "8 tocchi 30M, fintato 3x 86,43"
+     ],
+     "target_finta": 83.13,
+     "nome_target_finta": "5 tocchi settimanale, fintato 2x",
+     "target_rottura": 87.95,
+     "nome_target_rottura": "massimo della settimana scorsa",
+     "stop_rottura": 86.25714,
+     "stop_finta": 86.93344499999999,
+     "mezza_rottura": false,
+     "mezza_finta": true,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 2 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "long in rottura: daily gia' in viagra da 6 candele, entra a mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.0
+     }
+    },
+    "sotto": {
+     "confermato": true,
+     "tf": "W",
+     "v": -1,
+     "zona": [
+      82.87,
+      83.13
+     ],
+     "bordo_vicino": 83.13,
+     "bordo_lontano": 82.87,
+     "alert": 83.29625999999999,
+     "livello": 83.13,
+     "nome": "5 tocchi settimanale, fintato 2x",
+     "conferme": [
+      "14 tocchi 4H, fintato 2x 82,87",
+      "EMA223 30M 83"
+     ],
+     "target_finta": 86.67,
+     "nome_target_finta": "4 tocchi daily",
+     "target_rottura": 77.89,
+     "nome_target_rottura": "4 tocchi daily, fintato 2x",
+     "stop_rottura": 83.29625999999999,
+     "stop_finta": 82.82856500000001,
      "mezza_rottura": true,
      "mezza_finta": false,
      "setup": {
@@ -346,31 +781,30 @@
   },
   {
    "sym": "VVV",
-   "rank": 5,
-   "prezzo": 23.639,
+   "rank": 10,
+   "prezzo": 23.569,
    "piani": {
     "sopra": {
      "confermato": true,
      "tf": "D",
      "v": 1,
      "zona": [
-      24.358,
+      24.32,
       24.423
      ],
-     "bordo_vicino": 24.358,
+     "bordo_vicino": 24.32,
      "bordo_lontano": 24.423,
-     "alert": 24.309284,
+     "alert": 24.27136,
      "livello": 24.423,
      "nome": "15 tocchi daily, fintato 4x",
      "conferme": [
-      "11 tocchi 4H, fintato 1x 24,42",
-      "4 tocchi 1H, fintato 2x 24,36"
+      "3 tocchi 1H, fintato 2x 24,32"
      ],
-     "target_finta": 23.531,
-     "nome_target_finta": "4 tocchi settimanale, fintato 1x, ravvicinati",
+     "target_finta": 23.114641394309132,
+     "nome_target_finta": "EMA60 daily",
      "target_rottura": 25.637,
      "nome_target_rottura": "4 tocchi settimanale, fintato 2x, ravvicinati",
-     "stop_rottura": 24.309284,
+     "stop_rottura": 24.27136,
      "stop_finta": 24.435211499999998,
      "mezza_rottura": false,
      "mezza_finta": false,
@@ -378,41 +812,85 @@
       "nome": "nessun setup codificato (T1/T2)",
       "fav": "rottura",
       "pro": [
-       "conferma su 2 TF stretti",
        "livello gia' fintato"
       ],
       "rischi": [
        "long in rottura: target gia' preso (EMA10, EMA5, EMA60), entra a mezza size"
       ],
       "validita": "BASSA",
-      "punti": 1.0
+      "punti": 0.5
      }
     },
     "sotto": {
      "confermato": true,
-     "tf": "W",
+     "tf": "D",
      "v": -1,
      "zona": [
-      23.531,
-      23.604
+      23.044,
+      23.158
      ],
-     "bordo_vicino": 23.604,
-     "bordo_lontano": 23.531,
-     "alert": 23.651208,
-     "livello": 23.531,
-     "nome": "4 tocchi settimanale, fintato 1x, ravvicinati",
+     "bordo_vicino": 23.158,
+     "bordo_lontano": 23.044,
+     "alert": 23.204316000000002,
+     "livello": 23.114641394309132,
+     "nome": "EMA60 daily",
      "conferme": [
-      "6 tocchi 1H, fintato 2x 23,59",
-      "2 tocchi 30M (prossimo = 3\u00b0 tocco) 23,6"
+      "12 tocchi 4H, fintato 3x 23,16",
+      "9 tocchi 1H, fintato 3x 23,04"
      ],
      "target_finta": 24.423,
      "nome_target_finta": "15 tocchi daily, fintato 4x",
-     "target_rottura": 23.117821722177982,
-     "nome_target_rottura": "EMA60 daily",
-     "stop_rottura": 23.651208,
-     "stop_finta": 23.5192345,
+     "target_rottura": 22.686,
+     "nome_target_rottura": "massimo di ieri",
+     "stop_rottura": 23.204316000000002,
+     "stop_finta": 23.032478,
      "mezza_rottura": false,
      "mezza_finta": false,
+     "setup": {
+      "nome": "T1 speculare - EMA60 daily come supporto",
+      "fav": "finta",
+      "pro": [
+       "EMA60 daily sotto come supporto (T1 al contrario: non ancora provato)",
+       "conferma su 2 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [],
+      "validita": "MEDIA",
+      "punti": 2.0
+     }
+    }
+   }
+  },
+  {
+   "sym": "BARD",
+   "rank": 11,
+   "prezzo": 0.07793,
+   "piani": {
+    "sopra": {
+     "confermato": true,
+     "tf": "W",
+     "v": 1,
+     "zona": [
+      0.07954,
+      0.08005
+     ],
+     "bordo_vicino": 0.07954,
+     "bordo_lontano": 0.08005,
+     "alert": 0.07938092,
+     "livello": 0.0797,
+     "nome": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+     "conferme": [
+      "5 tocchi 1H, fintato 2x 0,08005",
+      "5 tocchi 30M, fintato 3x 0,07954"
+     ],
+     "target_finta": 0.07734,
+     "nome_target_finta": "3 tocchi daily",
+     "target_rottura": 0.0825,
+     "nome_target_rottura": "5 tocchi daily, fintato 1x",
+     "stop_rottura": 0.07938092,
+     "stop_finta": 0.080090025,
+     "mezza_rottura": true,
+     "mezza_finta": true,
      "setup": {
       "nome": "nessun setup codificato (T1/T2)",
       "fav": "rottura",
@@ -420,57 +898,13 @@
        "conferma su 2 TF stretti",
        "livello gia' fintato"
       ],
-      "rischi": [],
-      "validita": "BASSA",
-      "punti": 1.5
-     }
-    }
-   }
-  },
-  {
-   "sym": "ZEC",
-   "rank": 6,
-   "prezzo": 731.12,
-   "piani": {
-    "sopra": {
-     "confermato": true,
-     "tf": "D",
-     "v": 1,
-     "zona": [
-      738.53,
-      740.69
-     ],
-     "bordo_vicino": 738.53,
-     "bordo_lontano": 740.69,
-     "alert": 737.0529399999999,
-     "livello": 739.41,
-     "nome": "8 tocchi daily, fintato 2x",
-     "conferme": [
-      "16 tocchi 4H, fintato 2x 740,65",
-      "9 tocchi 1H, fintato 2x 738,53",
-      "7 tocchi 30M, fintato 2x 740,69"
-     ],
-     "target_finta": 713.05,
-     "nome_target_finta": "minimo di ieri",
-     "target_rottura": 751.06,
-     "nome_target_rottura": "3 tocchi settimanale",
-     "stop_rottura": 737.0529399999999,
-     "stop_finta": 741.060345,
-     "mezza_rottura": true,
-     "mezza_finta": false,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "conferma su 3 TF stretti",
-       "livello gia' fintato"
-      ],
       "rischi": [
-       "long in rottura: target gia' preso (EMA5), entra a mezza size",
-       "viagra W e D contro il verso favorito: mezza size"
+       "long in rottura: daily gia' in viagra da 3 candele, entra a mezza size",
+       "long in rottura: target gia' preso (EMA60), entra a mezza size",
+       "viagra W contro il verso favorito: mezza size"
       ],
       "validita": "BASSA",
-      "punti": 1.0
+      "punti": 0.0
      }
     },
     "sotto": {
@@ -478,389 +912,124 @@
      "tf": "D",
      "v": -1,
      "zona": [
-      711.13,
-      713.05
+      0.07734,
+      0.07778
      ],
-     "bordo_vicino": 713.05,
-     "bordo_lontano": 711.13,
-     "alert": 714.4761,
-     "livello": 713.05,
-     "nome": "minimo di ieri",
+     "bordo_vicino": 0.07778,
+     "bordo_lontano": 0.07734,
+     "alert": 0.07793556,
+     "livello": 0.07734,
+     "nome": "3 tocchi daily",
      "conferme": [
-      "4 tocchi 1H 712,49",
-      "8 tocchi 30M 711,13"
+      "massimo dell'hammer 1H 0,07746",
+      "doppio massimo 30M (fintato) 0,07778"
      ],
-     "target_finta": 739.41,
-     "nome_target_finta": "8 tocchi daily, fintato 2x",
-     "target_rottura": 689.15,
-     "nome_target_rottura": "3 tocchi mensile, fintato 1x, ravvicinati",
-     "stop_rottura": 714.4761,
-     "stop_finta": 710.774435,
-     "mezza_rottura": false,
+     "target_finta": 0.0797,
+     "nome_target_finta": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+     "target_rottura": 0.07225,
+     "nome_target_rottura": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+     "stop_rottura": 0.07793556,
+     "stop_finta": 0.07730133000000002,
+     "mezza_rottura": true,
      "mezza_finta": true,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "terzo tocco ravvicinato sui TF stretti (il piu' potente)",
+       "conferma su 2 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "short in rottura: target gia' preso (EMA5), entra a mezza size",
+       "viagra D contro il verso favorito: mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.5
+     }
+    }
+   }
+  },
+  {
+   "sym": "SKHYNIX",
+   "rank": 12,
+   "prezzo": 927.1,
+   "piani": {
+    "sopra": {
+     "confermato": false,
+     "tf": "D",
+     "v": 1,
+     "zona": [
+      940.6,
+      940.6
+     ],
+     "bordo_vicino": 940.6,
+     "bordo_lontano": 940.6,
+     "alert": 938.7188,
+     "livello": 940.6,
+     "nome": "9 tocchi daily",
+     "conferme": [],
+     "target_finta": 922.3,
+     "nome_target_finta": "massimo di ieri",
+     "target_rottura": 963.3,
+     "nome_target_rottura": "4 tocchi settimanale, fintato 1x",
+     "stop_rottura": 938.7188,
+     "stop_finta": 941.0703,
+     "mezza_rottura": false,
+     "mezza_finta": false,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [],
+      "rischi": [
+       "long in rottura: target gia' preso (EMA10, EMA5), entra a mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 0.5
+     }
+    },
+    "sotto": {
+     "confermato": true,
+     "tf": "D",
+     "v": -1,
+     "zona": [
+      919.8595562033001,
+      922.3
+     ],
+     "bordo_vicino": 922.3,
+     "bordo_lontano": 919.8595562033001,
+     "alert": 924.1446,
+     "livello": 922.3,
+     "nome": "massimo di ieri",
+     "conferme": [
+      "7 tocchi 1H 921,50",
+      "EMA60 30M 919,86"
+     ],
+     "target_finta": 940.6,
+     "nome_target_finta": "9 tocchi daily",
+     "target_rottura": 903.9,
+     "nome_target_rottura": "10 tocchi daily, fintato 1x",
+     "stop_rottura": 924.1446,
+     "stop_finta": 919.3996264251986,
+     "mezza_rottura": false,
+     "mezza_finta": false,
      "setup": {
       "nome": "nessun setup codificato (T1/T2)",
       "fav": "rottura",
       "pro": [
        "conferma su 2 TF stretti"
       ],
-      "rischi": [
-       "short in rottura: daily gia' in viagra da 4 candele, entra a mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 1.0
-     }
-    }
-   }
-  },
-  {
-   "sym": "ALLO",
-   "rank": 7,
-   "prezzo": 0.13803,
-   "piani": {
-    "sopra": {
-     "confermato": true,
-     "tf": "W",
-     "v": 1,
-     "zona": [
-      0.13862,
-      0.13885
-     ],
-     "bordo_vicino": 0.13862,
-     "bordo_lontano": 0.13885,
-     "alert": 0.13834275999999998,
-     "livello": 0.1387,
-     "nome": "6 tocchi settimanale, fintato 1x",
-     "conferme": [
-      "8 tocchi 1H, fintato 3x 0,1389",
-      "doppio massimo 30M 0,1386"
-     ],
-     "target_finta": 0.1257,
-     "nome_target_finta": "6 tocchi settimanale, fintato 1x",
-     "target_rottura": 0.14519,
-     "nome_target_rottura": "massimo di ieri",
-     "stop_rottura": 0.13834275999999998,
-     "stop_finta": 0.13891942499999999,
-     "mezza_rottura": false,
-     "mezza_finta": true,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "terzo tocco ravvicinato sui TF stretti (il piu' potente)",
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [
-       "long in rottura: daily gia' in viagra da 6 candele, entra a mezza size",
-       "long in rottura: target gia' preso (EMA5), entra a mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 1.5
-     }
-    },
-    "sotto": {
-     "confermato": true,
-     "tf": "W",
-     "v": -1,
-     "zona": [
-      0.12539,
-      0.12622
-     ],
-     "bordo_vicino": 0.12622,
-     "bordo_lontano": 0.12539,
-     "alert": 0.12647244,
-     "livello": 0.1257,
-     "nome": "6 tocchi settimanale, fintato 1x",
-     "conferme": [
-      "5 tocchi 1H, fintato 4x 0,1262",
-      "11 tocchi 30M, fintato 2x 0,1254"
-     ],
-     "target_finta": 0.1387,
-     "nome_target_finta": "6 tocchi settimanale, fintato 1x",
-     "target_rottura": 0.11827,
-     "nome_target_rottura": "7 tocchi settimanale",
-     "stop_rottura": 0.12647244,
-     "stop_finta": 0.125327305,
-     "mezza_rottura": true,
-     "mezza_finta": false,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "in zona anche la EMA10 daily",
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [
-       "viagra D contro il verso favorito: mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 1.0
-     }
-    }
-   }
-  },
-  {
-   "sym": "HYPE",
-   "rank": 8,
-   "prezzo": 61.595,
-   "piani": {
-    "sopra": {
-     "confermato": true,
-     "tf": "D",
-     "v": 1,
-     "zona": [
-      61.786,
-      62.1
-     ],
-     "bordo_vicino": 61.786,
-     "bordo_lontano": 62.1,
-     "alert": 61.662428,
-     "livello": 61.923,
-     "nome": "5 tocchi daily",
-     "conferme": [
-      "15 tocchi 4H, fintato 3x 62,1",
-      "4 tocchi 1H 61,79"
-     ],
-     "target_finta": 60.616,
-     "nome_target_finta": "massimo di ieri",
-     "target_rottura": 65.5196126006899,
-     "nome_target_rottura": "EMA5 settimanale",
-     "stop_rottura": 61.662428,
-     "stop_finta": 62.131049999999995,
-     "mezza_rottura": true,
-     "mezza_finta": false,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [
-       "long in rottura: target gia' preso (EMA10, EMA5), entra a mezza size",
-       "viagra W contro il verso favorito: mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 0.5
-     }
-    },
-    "sotto": {
-     "confermato": true,
-     "tf": "D",
-     "v": -1,
-     "zona": [
-      60.525,
-      60.755
-     ],
-     "bordo_vicino": 60.755,
-     "bordo_lontano": 60.525,
-     "alert": 60.87651,
-     "livello": 60.616,
-     "nome": "massimo di ieri",
-     "conferme": [
-      "19 tocchi 4H, fintato 1x 60,76",
-      "7 tocchi 30M 60,52"
-     ],
-     "target_finta": 61.923,
-     "nome_target_finta": "5 tocchi daily",
-     "target_rottura": 59.7,
-     "nome_target_rottura": "5 tocchi settimanale, fintato 4x",
-     "stop_rottura": 60.87651,
-     "stop_finta": 60.4947375,
-     "mezza_rottura": false,
-     "mezza_finta": true,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
       "rischi": [],
       "validita": "BASSA",
       "punti": 1.5
-     }
-    }
-   }
-  },
-  {
-   "sym": "RIVER",
-   "rank": 9,
-   "prezzo": 1.1098,
-   "piani": {
-    "sopra": {
-     "confermato": true,
-     "tf": "D",
-     "v": 1,
-     "zona": [
-      1.119,
-      1.123
-     ],
-     "bordo_vicino": 1.119,
-     "bordo_lontano": 1.123,
-     "alert": 1.116762,
-     "livello": 1.123,
-     "nome": "12 tocchi daily, fintato 4x",
-     "conferme": [
-      "8 tocchi 1H, fintato 4x 1,119",
-      "10 tocchi 30M, fintato 4x 1,122"
-     ],
-     "target_finta": 1.053,
-     "nome_target_finta": "8 tocchi daily, fintato 2x",
-     "target_rottura": 1.2,
-     "nome_target_rottura": "11 tocchi daily, fintato 3x",
-     "stop_rottura": 1.116762,
-     "stop_finta": 1.1235614999999999,
-     "mezza_rottura": false,
-     "mezza_finta": true,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [
-       "long in rottura: daily gia' in viagra da 6 candele, entra a mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 1.0
-     }
-    },
-    "sotto": {
-     "confermato": true,
-     "tf": "D",
-     "v": -1,
-     "zona": [
-      1.0503,
-      1.058
-     ],
-     "bordo_vicino": 1.058,
-     "bordo_lontano": 1.0503,
-     "alert": 1.060116,
-     "livello": 1.053,
-     "nome": "8 tocchi daily, fintato 2x",
-     "conferme": [
-      "5 tocchi 4H, fintato 2x 1,05",
-      "5 tocchi 1H, fintato 2x 1,056",
-      "10 tocchi 30M, fintato 3x 1,058"
-     ],
-     "target_finta": 1.123,
-     "nome_target_finta": "12 tocchi daily, fintato 4x",
-     "target_rottura": 0.95,
-     "nome_target_rottura": "8 tocchi daily, fintato 1x",
-     "stop_rottura": 1.060116,
-     "stop_finta": 1.0497748500000001,
-     "mezza_rottura": true,
-     "mezza_finta": false,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "conferma su 3 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [
-       "short in rottura: target gia' preso (EMA60), entra a mezza size",
-       "viagra D contro il verso favorito: mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 1.0
-     }
-    }
-   }
-  },
-  {
-   "sym": "XPL",
-   "rank": 10,
-   "prezzo": 0.02559,
-   "piani": {
-    "sopra": {
-     "confermato": true,
-     "tf": "D",
-     "v": 1,
-     "zona": [
-      0.02599,
-      0.0261
-     ],
-     "bordo_vicino": 0.02599,
-     "bordo_lontano": 0.0261,
-     "alert": 0.02593802,
-     "livello": 0.026025,
-     "nome": "doppio massimo daily (fintato)",
-     "conferme": [
-      "massimo dell'hammer rovesciato (se lo perde e' finta) 4H 0,02599",
-      "4 tocchi 1H, fintato 1x 0,0261"
-     ],
-     "target_finta": 0.02454,
-     "nome_target_finta": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
-     "target_rottura": 0.02653,
-     "nome_target_rottura": "massimo di ieri",
-     "stop_rottura": 0.02593802,
-     "stop_finta": 0.02611305,
-     "mezza_rottura": true,
-     "mezza_finta": false,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [
-       "long in rottura: target gia' preso (EMA5), entra a mezza size",
-       "viagra W contro il verso favorito: mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 0.5
-     }
-    },
-    "sotto": {
-     "confermato": true,
-     "tf": "D",
-     "v": -1,
-     "zona": [
-      0.02448,
-      0.02462
-     ],
-     "bordo_vicino": 0.02462,
-     "bordo_lontano": 0.02448,
-     "alert": 0.02466924,
-     "livello": 0.02454,
-     "nome": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
-     "conferme": [
-      "doppio minimo 1H (fintato) 0,02462",
-      "6 tocchi 30M, fintato 1x 0,02448"
-     ],
-     "target_finta": 0.026025,
-     "nome_target_finta": "doppio massimo daily (fintato)",
-     "target_rottura": 0.02295,
-     "nome_target_rottura": "3 tocchi daily, fintato 1x, ravvicinati",
-     "stop_rottura": 0.02466924,
-     "stop_finta": 0.024467759999999998,
-     "mezza_rottura": false,
-     "mezza_finta": true,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "terzo tocco ravvicinato sui TF stretti (il piu' potente)",
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [],
-      "validita": "MEDIA",
-      "punti": 2.5
      }
     }
    }
   },
   {
    "sym": "SPCX",
-   "rank": 11,
-   "prezzo": 144.98,
+   "rank": 13,
+   "prezzo": 145.08,
    "piani": {
     "sopra": {
      "confermato": false,
@@ -937,279 +1106,72 @@
   },
   {
    "sym": "EDEN",
-   "rank": 12,
-   "prezzo": 0.09058,
+   "rank": 14,
+   "prezzo": 0.0981,
    "piani": {
     "sopra": {
      "confermato": true,
-     "tf": "W",
+     "tf": "D",
      "v": 1,
      "zona": [
-      0.09223,
-      0.09288
+      0.10694,
+      0.10709
      ],
-     "bordo_vicino": 0.09223,
-     "bordo_lontano": 0.09288,
-     "alert": 0.09204554000000001,
-     "livello": 0.09246,
-     "nome": "4 tocchi settimanale, fintato 1x",
+     "bordo_vicino": 0.10694,
+     "bordo_lontano": 0.10709,
+     "alert": 0.10672612,
+     "livello": 0.10694,
+     "nome": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
      "conferme": [
-      "5 tocchi 4H, fintato 2x 0,09225",
-      "9 tocchi 1H, fintato 5x 0,09223",
-      "10 tocchi 30M, fintato 2x 0,09288"
+      "10 tocchi 30M 0,1071"
      ],
-     "target_finta": 0.09014,
-     "nome_target_finta": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
-     "target_rottura": 0.09826,
-     "nome_target_rottura": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
-     "stop_rottura": 0.09204554000000001,
-     "stop_finta": 0.09292644,
+     "target_finta": 0.09246,
+     "nome_target_finta": "3 tocchi mensile, fintato 1x, ravvicinati",
+     "target_rottura": null,
+     "nome_target_rottura": "prezzo vergine",
+     "stop_rottura": 0.10672612,
+     "stop_finta": 0.10714354499999999,
      "mezza_rottura": false,
      "mezza_finta": false,
      "setup": {
       "nome": "nessun setup codificato (T1/T2)",
       "fav": "rottura",
       "pro": [
-       "conferma su 3 TF stretti",
        "livello gia' fintato"
       ],
       "rischi": [
        "long in rottura: target gia' preso (EMA5), entra a mezza size"
       ],
       "validita": "BASSA",
-      "punti": 1.5
-     }
-    },
-    "sotto": {
-     "confermato": false,
-     "tf": "D",
-     "v": -1,
-     "zona": [
-      0.09014,
-      0.09014
-     ],
-     "bordo_vicino": 0.09014,
-     "bordo_lontano": 0.09014,
-     "alert": 0.09032028,
-     "livello": 0.09014,
-     "nome": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
-     "conferme": [],
-     "target_finta": 0.09246,
-     "nome_target_finta": "4 tocchi settimanale, fintato 1x",
-     "target_rottura": 0.08921850681009119,
-     "nome_target_rottura": "EMA5 daily",
-     "stop_rottura": 0.09032028,
-     "stop_finta": 0.09009493,
-     "mezza_rottura": false,
-     "mezza_finta": false,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [],
-      "rischi": [
-       "short in rottura: target gia' preso (EMA10, EMA5), entra a mezza size"
-      ],
-      "validita": "BASSA",
       "punti": 0.5
      }
-    }
-   }
-  },
-  {
-   "sym": "SKHYNIX",
-   "rank": 13,
-   "prezzo": 925.0,
-   "piani": {
-    "sopra": {
-     "confermato": false,
-     "tf": "D",
-     "v": 1,
-     "zona": [
-      940.6,
-      940.6
-     ],
-     "bordo_vicino": 940.6,
-     "bordo_lontano": 940.6,
-     "alert": 938.7188,
-     "livello": 940.6,
-     "nome": "9 tocchi daily",
-     "conferme": [],
-     "target_finta": 922.3,
-     "nome_target_finta": "massimo di ieri",
-     "target_rottura": 963.3,
-     "nome_target_rottura": "4 tocchi settimanale, fintato 1x",
-     "stop_rottura": 938.7188,
-     "stop_finta": 941.0703,
-     "mezza_rottura": true,
-     "mezza_finta": false,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [],
-      "rischi": [
-       "long in rottura: target gia' preso (EMA5), entra a mezza size",
-       "viagra D contro il verso favorito: mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 0.0
-     }
     },
     "sotto": {
      "confermato": true,
-     "tf": "D",
+     "tf": "M",
      "v": -1,
      "zona": [
-      921.5,
-      922.8
+      0.092035,
+      0.0926
      ],
-     "bordo_vicino": 922.8,
-     "bordo_lontano": 921.5,
-     "alert": 924.6456,
-     "livello": 922.3,
-     "nome": "massimo di ieri",
+     "bordo_vicino": 0.0926,
+     "bordo_lontano": 0.092035,
+     "alert": 0.0927852,
+     "livello": 0.09246,
+     "nome": "3 tocchi mensile, fintato 1x, ravvicinati",
      "conferme": [
-      "6 tocchi 4H, fintato 2x 922,80",
-      "7 tocchi 1H 921,50"
+      "5 tocchi 4H, fintato 1x 0,09225",
+      "11 tocchi 1H 0,0926",
+      "doppio minimo 30M (fintato) 0,09204"
      ],
-     "target_finta": 940.6,
-     "nome_target_finta": "9 tocchi daily",
-     "target_rottura": 913.7,
-     "nome_target_rottura": "minimo di ieri",
-     "stop_rottura": 924.6456,
-     "stop_finta": 921.03925,
+     "target_finta": 0.10694,
+     "nome_target_finta": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+     "target_rottura": 0.09124517347675787,
+     "nome_target_rottura": "EMA5 daily",
+     "stop_rottura": 0.0927852,
+     "stop_finta": 0.09198898250000001,
      "mezza_rottura": false,
-     "mezza_finta": true,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [
-       "short in rottura: daily gia' in viagra da 4 candele, entra a mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 1.0
-     }
-    }
-   }
-  },
-  {
-   "sym": "OKB",
-   "rank": 14,
-   "prezzo": 86.57,
-   "piani": {
-    "sopra": {
-     "confermato": true,
-     "tf": "W",
-     "v": 1,
-     "zona": [
-      88.68,
-      88.695
-     ],
-     "bordo_vicino": 88.68,
-     "bordo_lontano": 88.695,
-     "alert": 88.50264000000001,
-     "livello": 88.695,
-     "nome": "doppio massimo settimanale",
-     "conferme": [
-      "2 tocchi 4H (prossimo = 3\u00b0 tocco), ravvicinati 88,68"
-     ],
-     "target_finta": 83.13,
-     "nome_target_finta": "5 tocchi settimanale, fintato 2x",
-     "target_rottura": 89.9,
-     "nome_target_rottura": "9 tocchi settimanale",
-     "stop_rottura": 88.50264000000001,
-     "stop_finta": 88.7393475,
-     "mezza_rottura": false,
-     "mezza_finta": true,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "terzo tocco ravvicinato sui TF stretti (il piu' potente)"
-      ],
-      "rischi": [
-       "long in rottura: daily gia' in viagra da 6 candele, entra a mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 1.5
-     }
-    },
-    "sotto": {
-     "confermato": true,
-     "tf": "W",
-     "v": -1,
-     "zona": [
-      82.9,
-      83.16
-     ],
-     "bordo_vicino": 83.16,
-     "bordo_lontano": 82.9,
-     "alert": 83.32632,
-     "livello": 83.13,
-     "nome": "5 tocchi settimanale, fintato 2x",
-     "conferme": [
-      "14 tocchi 4H, fintato 3x 82,9",
-      "2 tocchi 30M (prossimo = 3\u00b0 tocco), fintato 1x 83,16"
-     ],
-     "target_finta": 88.695,
-     "nome_target_finta": "doppio massimo settimanale",
-     "target_rottura": 77.89,
-     "nome_target_rottura": "4 tocchi daily, fintato 2x",
-     "stop_rottura": 83.32632,
-     "stop_finta": 82.85855000000001,
-     "mezza_rottura": true,
      "mezza_finta": false,
-     "setup": {
-      "nome": "nessun setup codificato (T1/T2)",
-      "fav": "rottura",
-      "pro": [
-       "in zona anche la EMA10 daily",
-       "conferma su 2 TF stretti",
-       "livello gia' fintato"
-      ],
-      "rischi": [
-       "viagra D contro il verso favorito: mezza size"
-      ],
-      "validita": "BASSA",
-      "punti": 1.0
-     }
-    }
-   }
-  },
-  {
-   "sym": "PIEVERSE",
-   "rank": 15,
-   "prezzo": 4.6462,
-   "piani": {
-    "sopra": {
-     "confermato": true,
-     "tf": "D",
-     "v": 1,
-     "zona": [
-      4.7279,
-      4.7391
-     ],
-     "bordo_vicino": 4.7279,
-     "bordo_lontano": 4.7391,
-     "alert": 4.7184442,
-     "livello": 4.7391,
-     "nome": "4 tocchi daily, fintato 2x",
-     "conferme": [
-      "doppio massimo 4H (fintato) 4,728",
-      "4 tocchi 1H 4,733",
-      "doppio massimo 30M 4,728"
-     ],
-     "target_finta": 4.2071,
-     "nome_target_finta": "5 tocchi daily",
-     "target_rottura": 4.9146,
-     "nome_target_rottura": "massimo di ieri",
-     "stop_rottura": 4.7184442,
-     "stop_finta": 4.74146955,
-     "mezza_rottura": false,
-     "mezza_finta": true,
      "setup": {
       "nome": "nessun setup codificato (T1/T2)",
       "fav": "rottura",
@@ -1219,45 +1181,95 @@
        "livello gia' fintato"
       ],
       "rischi": [
-       "long in rottura: daily gia' in viagra da 9 candele, entra a mezza size",
-       "long in rottura: target gia' preso (EMA5), entra a mezza size"
+       "short in rottura: target gia' preso (EMA10), entra a mezza size"
       ],
       "validita": "MEDIA",
-      "punti": 2.0
+      "punti": 2.5
      }
-    },
-    "sotto": {
-     "confermato": false,
+    }
+   }
+  },
+  {
+   "sym": "XPL",
+   "rank": 15,
+   "prezzo": 0.02534,
+   "piani": {
+    "sopra": {
+     "confermato": true,
      "tf": "D",
-     "v": -1,
+     "v": 1,
      "zona": [
-      4.2071,
-      4.2071
+      0.026025,
+      0.02606
      ],
-     "bordo_vicino": 4.2071,
-     "bordo_lontano": 4.2071,
-     "alert": 4.215514199999999,
-     "livello": 4.2071,
-     "nome": "5 tocchi daily",
-     "conferme": [],
-     "target_finta": 4.7391,
-     "nome_target_finta": "4 tocchi daily, fintato 2x",
-     "target_rottura": 4.1605,
-     "nome_target_rottura": "minimo di ieri",
-     "stop_rottura": 4.215514199999999,
-     "stop_finta": 4.204996449999999,
+     "bordo_vicino": 0.026025,
+     "bordo_lontano": 0.02606,
+     "alert": 0.025972949999999998,
+     "livello": 0.026025,
+     "nome": "doppio massimo daily (fintato)",
+     "conferme": [
+      "4 tocchi 1H, fintato 3x 0,02606"
+     ],
+     "target_finta": 0.02454,
+     "nome_target_finta": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+     "target_rottura": 0.02653,
+     "nome_target_rottura": "massimo di ieri",
+     "stop_rottura": 0.025972949999999998,
+     "stop_finta": 0.026073029999999997,
      "mezza_rottura": true,
      "mezza_finta": false,
      "setup": {
       "nome": "nessun setup codificato (T1/T2)",
       "fav": "rottura",
-      "pro": [],
+      "pro": [
+       "livello gia' fintato"
+      ],
       "rischi": [
-       "short in rottura: target gia' preso (EMA5), entra a mezza size",
+       "long in rottura: target gia' preso (EMA5), entra a mezza size",
        "viagra W e D contro il verso favorito: mezza size"
       ],
       "validita": "BASSA",
       "punti": 0.0
+     }
+    },
+    "sotto": {
+     "confermato": true,
+     "tf": "D",
+     "v": -1,
+     "zona": [
+      0.02448,
+      0.02461
+     ],
+     "bordo_vicino": 0.02461,
+     "bordo_lontano": 0.02448,
+     "alert": 0.02465922,
+     "livello": 0.02454,
+     "nome": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+     "conferme": [
+      "6 tocchi 4H, fintato 2x 0,02461",
+      "11 tocchi 1H, fintato 3x 0,02457",
+      "5 tocchi 30M, fintato 1x 0,02448"
+     ],
+     "target_finta": 0.026025,
+     "nome_target_finta": "doppio massimo daily (fintato)",
+     "target_rottura": 0.02295,
+     "nome_target_rottura": "3 tocchi daily, fintato 1x, ravvicinati",
+     "stop_rottura": 0.02465922,
+     "stop_finta": 0.024467759999999998,
+     "mezza_rottura": false,
+     "mezza_finta": true,
+     "setup": {
+      "nome": "nessun setup codificato (T1/T2)",
+      "fav": "rottura",
+      "pro": [
+       "conferma su 3 TF stretti",
+       "livello gia' fintato"
+      ],
+      "rischi": [
+       "short in rottura: daily gia' in viagra da 12 candele, entra a mezza size"
+      ],
+      "validita": "BASSA",
+      "punti": 1.5
      }
     }
    }
