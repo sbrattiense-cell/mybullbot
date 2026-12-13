@@ -50,12 +50,14 @@ def entra(p, sym, verso, titolo, entra_px, stop, target, nome_t, spiega, fonte, 
     if not TL.apri(st, a, entra_px, ora, tmp): TL.salva('carta.json', st); return (f'{sym}: non aperto (limite trade o rischio)', None, None)
     tr = st['aperti'][-1]
     tr.update(target=target, nome_target=nome_t, tf='30m', livello=p['livello'], zona=p['zona'], id=f'{sym}-{ora}',
-              nome_livello=p.get('nome', ''), conferme=p.get('conferme', []), titolo=titolo, motivo_5m=spiega, spazio=sp, rr=round(rr, 2))
+              nome_livello=p.get('nome', ''), conferme=p.get('conferme', []), pulizia=p.get('pulizia'), stile=p.get('stile'), titolo=titolo, motivo_5m=spiega, spazio=sp, rr=round(rr, 2))
     TL.salva('carta.json', st)
     rk = abs(entra_px - stop) / entra_px * 100
     righe = [f"{'🟢' if v > 0 else '🔴'} <b>{verso} {B.h(sym)}</b> · {B.h(titolo)} (su carta)",
              f"Daily: {B.h(p['nome'])} {B.f(p['livello'])}" + (f" · vale anche su {B.h(', '.join(p['conferme']))}" if p.get('conferme') else ''),
              f"5M: {B.h(spiega)}",
+             *([f"Somiglianza ai livelli di Bull: <b>{p['stile']}%</b>"] if p.get('stile') is not None else []),
+             *([f"Pulizia del grafico: {B.h(p['pulizia_txt'])}"] if p.get('pulizia_txt') else []),
              f"Entrata <b>{B.f(entra_px)}</b> · Stop <b>{B.f(stop)}</b> (-{rk:.2f}%)"]
     if target:
         rw = abs(target - entra_px) / entra_px * 100

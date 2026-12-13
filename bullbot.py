@@ -35,7 +35,7 @@ DEFAULT = dict(monete=60, classifica=30, seconda_passata=24, distanza_max_trigge
                conto_usdt=1000.0, rischio_pct=1.0, rischio_short_pct=1.0, rischio_bomba_pct=0.25, leva_max=5.0,
                max_aperti=10, tecniche_da=1, tecniche_a=150,
                classifica_telegram=False, zone_telegram=False, messaggi_bomba=False,
-               modo='zone', rr_minimo=2.0, pulizia_minima=6.0, solo_trigger_daily=True, escludi_ieri=True, salta_movimento_24h_pct=25.0, daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
+               modo='zone', rr_minimo=2.0, pulizia_minima=0.0, stile_minimo=0.0, solo_trigger_daily=True, escludi_ieri=True, salta_movimento_24h_pct=25.0, daily_richiesti='lv,conf,ema,spa', tecniche_ab='ATTPL,ATTPS,AMDIL,AMDIS,AT60L,AT60S,ABUDL,ABADS')
 def impostazioni():
     d = dict(DEFAULT)
     try: d.update(json.load(open(QUI / 'impostazioni.json', encoding='utf-8')))
@@ -321,10 +321,24 @@ def dettaglio(r, cand):
             dc = r['mappe']['D']['candele']
             forti = [l for l in forti if pulizia(dc, l['prezzo'], v)[0] >= float(IMP.get('pulizia_minima', 6))]
         if not forti: r['trig'][lato] = dict(t=None, vicino=cand_[0] if cand_ else None, secondo=None); continue
-        L = forti[0]; cf = conferme(L['prezzo'], I, escludi=L['tf'])
+        L = forti[0]
+        try:                                               # fra i primi livelli forti, quello che assomiglia di piu' alle scelte di Bull
+            import bull_stile as BS
+            dch = [x for x in r['mappe']['D']['candele'] if x[0] < time.time() - 86400]
+            vot = [(BS.somiglianza(dch, l['prezzo']), l) for l in forti[:4]]
+            vot = [(sv, l) for sv, l in vot if sv is not None]
+            if vot:
+                sv, L = max(vot, key=lambda z: z[0])
+                if sv < float(IMP.get('stile_minimo', 0)): r['trig'][lato] = dict(t=None, vicino=None, secondo=None); continue
+        except Exception as e: log('stile', r['sym'], e)
+        cf = conferme(L['prezzo'], I, escludi=L['tf'])
         ps = [L['prezzo']] + [c['prezzo'] for c in cf]
         t = dict(liv=L, conf=cf, confermato=bool(cf), zona=(min(ps), max(ps)))
         t['pulizia'], t['pulizia_txt'] = pulizia(r['mappe']['D']['candele'], L['prezzo'], v)
+        try:
+            import bull_stile as BS
+            t['stile'] = BS.somiglianza([x for x in r['mappe']['D']['candele'] if x[0] < time.time() - 86400], L['prezzo'])
+        except Exception: t['stile'] = None
         near = t['zona'][0] if v > 0 else t['zona'][1]; t['alert'] = near * (1 - v * 0.002)
         sec = next((l for l in forti[1:] if abs(l['prezzo'] / L['prezzo'] - 1) > 0.01), None)
         r['trig'][lato] = dict(t=t, vicino=None, secondo=sec)
@@ -376,7 +390,7 @@ def interesse2(r):
         t = r['trig'][lato]['t']
         if not t: continue
         n += 1; d = abs(t['alert'] / r['prezzo'] - 1) * 100
-        s += 1.2 * len(t['conf']) + 2.0 * max(0, 4 - d) / 4 + (0.8 if ha_daily(t['liv']) else 0) + 0.8 * setup(r, lato)['punti'] + 0.3 * t.get('pulizia', 0)
+        s += 1.2 * len(t['conf']) + 2.0 * max(0, 4 - d) / 4 + (0.8 if ha_daily(t['liv']) else 0) + 0.8 * setup(r, lato)['punti'] + 0.3 * t.get('pulizia', 0) + 0.04 * (t.get('stile') or 0)
     return round(s, 2) if n else -99
 
 
@@ -592,7 +606,7 @@ def piano(r, lato):
                 target_finta=t2['prezzo'] if t2 else None, nome_target_finta=nome(t2) if t2 else '',
                 target_rottura=t1['prezzo'] if t1 else None, nome_target_rottura=nome(t1) if t1 else 'prezzo vergine',
                 stop_rottura=lim_lo * (1 - v * 0.002), stop_finta=lim_hi * (1 + v * 0.0005), mezza_rottura=bool(contro(r, v)), mezza_finta=bool(contro(r, -v)),
-                setup=setup(r, lato), pulizia=t.get('pulizia'), pulizia_txt=t.get('pulizia_txt', ''))
+                setup=setup(r, lato), pulizia=t.get('pulizia'), pulizia_txt=t.get('pulizia_txt', ''), stile=t.get('stile'))
 
 
 def scheda(r):
