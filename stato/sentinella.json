@@ -55,7 +55,8 @@
   "alert"
  ],
  "PIEVERSE|sotto|4.7391": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "INIT|sopra|0.18498": [
   "non_conf"
@@ -99,6 +100,42 @@
    "rischi": [
     "short in rottura: target gia' preso (EMA10), entra a mezza size",
     "viagra D contro il verso favorito: mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.0
+  }
+ },
+ "PIEVERSE|sopra|4.9146#p": {
+  "confermato": true,
+  "tf": "D",
+  "v": 1,
+  "zona": [
+   4.9146,
+   4.9279
+  ],
+  "bordo_vicino": 4.9146,
+  "bordo_lontano": 4.9279,
+  "alert": 4.9047708,
+  "livello": 4.9146,
+  "nome": "massimo di ieri",
+  "conferme": [
+   "2 tocchi 30M (prossimo = 3\u00b0 tocco) 4,928"
+  ],
+  "target_finta": 4.7391,
+  "nome_target_finta": "4 tocchi daily",
+  "target_rottura": 5.3996,
+  "nome_target_rottura": "massimo storico (ATH)",
+  "stop_rottura": 4.9047708,
+  "stop_finta": 4.93036395,
+  "mezza_rottura": false,
+  "mezza_finta": true,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "long in rottura: daily gia' in viagra da 9 candele, entra a mezza size",
+    "long in rottura: target gia' preso (EMA5), entra a mezza size"
    ],
    "validita": "BASSA",
    "punti": 0.0
