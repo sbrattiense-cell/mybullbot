@@ -44,7 +44,8 @@
   "pulizia_txt": "7/10 \u00b7 livello attraversato 2 volte in chiusura in 60 giorni \u00b7 5 incroci EMA10 daily in 30 giorni"
  },
  "GIGGLE|sotto|18.43": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "BARD|sopra|0.07734#p": {
   "confermato": true,
@@ -87,6 +88,10 @@
   "pulizia_txt": "8/10 \u00b7 livello attraversato 2 volte in chiusura in 60 giorni \u00b7 2 incroci EMA10 daily in 30 giorni"
  },
  "XPL|sopra|0.02721": [
+  "alert",
+  "rottura"
+ ],
+ "BARD|sopra|0.07734": [
   "alert"
  ]
 }
