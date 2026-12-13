@@ -9,7 +9,7 @@
    "stop": 0.5215,
    "stop_iniziale": 0.5215,
    "t_entrata": 1796872800,
-   "t_ultimo": 1797119700,
+   "t_ultimo": 1797125700,
    "pareggio": false,
    "size": 246.97,
    "rischio_usdt": 9.63
@@ -22,11 +22,42 @@
    "stop": 2.68224048638,
    "stop_iniziale": 2.7003494999999997,
    "t_entrata": 1796933700,
-   "t_ultimo": 1797119700,
+   "t_ultimo": 1797125700,
    "pareggio": true,
    "size": 1587.22,
    "rischio_usdt": 8.96,
    "tf": "4h"
+  },
+  {
+   "sym": "WLFI",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.006271,
+   "stop": 0.00633765,
+   "stop_iniziale": 0.00633765,
+   "t_entrata": 1797126054,
+   "t_ultimo": 1797126054,
+   "pareggio": false,
+   "size": 836.4,
+   "rischio_usdt": 8.89,
+   "tf": "30m",
+   "target": null,
+   "nome_target": "prezzo vergine",
+   "livello": 0.006293,
+   "zona": [
+    0.006293,
+    0.006325
+   ],
+   "id": "WLFI-1797126054",
+   "nome_livello": "minimo di ieri",
+   "conferme": [
+    "doppio minimo 4H (fintato) 0,006325",
+    "2 tocchi 1H (prossimo = 3\u00b0 tocco) 0,006313"
+   ],
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,006285 oltre 0,006293 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa",
+   "rr": 9.9
   }
  ],
  "chiusi": [

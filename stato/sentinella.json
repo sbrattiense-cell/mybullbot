@@ -74,7 +74,8 @@
   }
  },
  "LIT|sopra|2.0027": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "LIT|sotto|1.9507": [
   "alert"
@@ -91,13 +92,15 @@
  ],
  "ALLO|sopra|0.13943": [
   "alert",
+  "finta",
   "rottura"
  ],
  "ALLO|sotto|0.13718": [
   "alert"
  ],
  "WLFI|sotto|0.006293": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "BARD|sopra|0.0797": [
   "alert"
@@ -116,9 +119,15 @@
  ],
  "BARD|sotto|0.07734": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta",
+  "rottura"
  ],
  "MU|sotto|765.29": [
   "alert"
+ ],
+ "XPL|sopra|0.02568": [
+  "alert",
+  "finta"
  ]
 }
