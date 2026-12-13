@@ -9,7 +9,7 @@
    "stop": 0.5215,
    "stop_iniziale": 0.5215,
    "t_entrata": 1796872800,
-   "t_ultimo": 1797167700,
+   "t_ultimo": 1797172500,
    "pareggio": false,
    "size": 246.97,
    "rischio_usdt": 9.63
@@ -19,11 +19,11 @@
    "tec": "ZONA",
    "v": 1,
    "entrata": 15.067,
-   "stop": 14.980506,
+   "stop": 15.083573700000002,
    "stop_iniziale": 14.980506,
    "t_entrata": 1797167935,
-   "t_ultimo": 1797167935,
-   "pareggio": false,
+   "t_ultimo": 1797172500,
+   "pareggio": true,
    "size": 1723.0,
    "rischio_usdt": 9.89,
    "tf": "30m",
@@ -44,6 +44,36 @@
    "motivo_5m": "La 30M ha bucato 14,99 e ha richiuso a 15,07. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 14,99 non era finta: si pensa alla rottura.",
    "spazio": "nessuna EMA daily in testa prima del target",
    "rr": 3.04
+  },
+  {
+   "sym": "AKE",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.0005367,
+   "stop": 0.0005421822,
+   "stop_iniziale": 0.0005421822,
+   "t_entrata": 1797172873,
+   "t_ultimo": 1797172873,
+   "pareggio": false,
+   "size": 968.33,
+   "rischio_usdt": 9.89,
+   "tf": "30m",
+   "target": 0.0005087,
+   "nome_target": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
+   "livello": 0.0005411,
+   "zona": [
+    0.0005411,
+    0.0005411
+   ],
+   "id": "AKE-1797172873",
+   "nome_livello": "minimo di ieri",
+   "conferme": [
+    "6 tocchi 30M, fintato 1x 0,0005411"
+   ],
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,0005387 oltre 0,0005411 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 5.11
   }
  ],
  "chiusi": [
