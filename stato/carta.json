@@ -9,7 +9,7 @@
    "stop": 0.5215,
    "stop_iniziale": 0.5215,
    "t_entrata": 1796872800,
-   "t_ultimo": 1797140100,
+   "t_ultimo": 1797146700,
    "pareggio": false,
    "size": 246.97,
    "rischio_usdt": 9.63
@@ -22,41 +22,11 @@
    "stop": 2.68224048638,
    "stop_iniziale": 2.7003494999999997,
    "t_entrata": 1796933700,
-   "t_ultimo": 1797140100,
+   "t_ultimo": 1797146700,
    "pareggio": true,
    "size": 1587.22,
    "rischio_usdt": 8.96,
    "tf": "4h"
-  },
-  {
-   "sym": "SHELL",
-   "tec": "ZONA",
-   "v": 1,
-   "entrata": 0.0319,
-   "stop": 0.03151185,
-   "stop_iniziale": 0.03151185,
-   "t_entrata": 1797140461,
-   "t_ultimo": 1797140461,
-   "pareggio": false,
-   "size": 714.58,
-   "rischio_usdt": 8.69,
-   "tf": "30m",
-   "target": 0.03454,
-   "nome_target": "2 tocchi daily (prossimo = 3\u00b0 tocco)",
-   "livello": 0.03159,
-   "zona": [
-    0.031575,
-    0.03159
-   ],
-   "id": "SHELL-1797140461",
-   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x",
-   "conferme": [
-    "doppio massimo 1H 0,03157"
-   ],
-   "titolo": "INVERSIONE",
-   "motivo_5m": "La finta e' saltata: 5M chiusa a 0,03167 oltre 0,03159 con candela di forza 1M. Chiudi il trade della finta e inverti.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 6.8
   }
  ],
  "chiusi": [
@@ -1524,6 +1494,42 @@
    "motivo": "pareggio",
    "pnl": -0.0,
    "pnl_usdt": -0.0
+  },
+  {
+   "sym": "SHELL",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.0319,
+   "stop": 0.03193509,
+   "stop_iniziale": 0.03151185,
+   "t_entrata": 1797140461,
+   "t_ultimo": 1797142500,
+   "pareggio": true,
+   "size": 714.58,
+   "rischio_usdt": 8.69,
+   "tf": "30m",
+   "target": 0.03454,
+   "nome_target": "2 tocchi daily (prossimo = 3\u00b0 tocco)",
+   "livello": 0.03159,
+   "zona": [
+    0.031575,
+    0.03159
+   ],
+   "id": "SHELL-1797140461",
+   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x",
+   "conferme": [
+    "doppio massimo 1H 0,03157"
+   ],
+   "titolo": "INVERSIONE",
+   "motivo_5m": "La finta e' saltata: 5M chiusa a 0,03167 oltre 0,03159 con candela di forza 1M. Chiudi il trade della finta e inverti.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 6.8,
+   "armato": true,
+   "uscita": 0.03454,
+   "t_uscita": 1797142800,
+   "motivo": "\ud83c\udfaf target preso (2 tocchi daily (prossimo = 3\u00b0 tocco))",
+   "pnl": 8.17,
+   "pnl_usdt": 58.38
   }
  ],
  "visti": {
@@ -3636,7 +3642,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 869.48,
+ "saldo": 927.86,
  "partenza": 1000.0,
  "dal": 1796745310,
  "vol": {
@@ -3652,7 +3658,7 @@
   ]
  },
  "saltati": 0,
- "riepilogo": 20799,
+ "riepilogo": 20800,
  "ab": {
   "BTC": {
    "liv": [
