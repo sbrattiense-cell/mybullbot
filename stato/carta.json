@@ -9,7 +9,7 @@
    "stop": 0.5215,
    "stop_iniziale": 0.5215,
    "t_entrata": 1796872800,
-   "t_ultimo": 1797132300,
+   "t_ultimo": 1797140100,
    "pareggio": false,
    "size": 246.97,
    "rischio_usdt": 9.63
@@ -22,71 +22,41 @@
    "stop": 2.68224048638,
    "stop_iniziale": 2.7003494999999997,
    "t_entrata": 1796933700,
-   "t_ultimo": 1797132300,
+   "t_ultimo": 1797140100,
    "pareggio": true,
    "size": 1587.22,
    "rischio_usdt": 8.96,
    "tf": "4h"
   },
   {
-   "sym": "LIT",
+   "sym": "SHELL",
    "tec": "ZONA",
    "v": 1,
-   "entrata": 2.0789,
-   "stop": 2.057196175187648,
-   "stop_iniziale": 2.057196175187648,
-   "t_entrata": 1797132417,
-   "t_ultimo": 1797132417,
+   "entrata": 0.0319,
+   "stop": 0.03151185,
+   "stop_iniziale": 0.03151185,
+   "t_entrata": 1797140461,
+   "t_ultimo": 1797140461,
    "pareggio": false,
-   "size": 842.1,
-   "rischio_usdt": 8.79,
+   "size": 714.58,
+   "rischio_usdt": 8.69,
    "tf": "30m",
-   "target": 2.2647,
-   "nome_target": "5 tocchi daily",
-   "livello": 2.069,
+   "target": 0.03454,
+   "nome_target": "2 tocchi daily (prossimo = 3\u00b0 tocco)",
+   "livello": 0.03159,
    "zona": [
-    2.061318812813275,
-    2.069
+    0.031575,
+    0.03159
    ],
-   "id": "LIT-1797132417",
-   "nome_livello": "doppio massimo daily",
+   "id": "SHELL-1797140461",
+   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x",
    "conferme": [
-    "EMA223 1H 2,061"
+    "doppio massimo 1H 0,03157"
    ],
-   "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 2,087 oltre 2,069 con candela di forza 1M.",
+   "titolo": "INVERSIONE",
+   "motivo_5m": "La finta e' saltata: 5M chiusa a 0,03167 oltre 0,03159 con candela di forza 1M. Chiudi il trade della finta e inverti.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 8.56
-  },
-  {
-   "sym": "AKE",
-   "tec": "ZONA",
-   "v": -1,
-   "entrata": 0.0005685,
-   "stop": 0.0005799576,
-   "stop_iniziale": 0.0005799576,
-   "t_entrata": 1797132430,
-   "t_ultimo": 1797132430,
-   "pareggio": false,
-   "size": 436.22,
-   "rischio_usdt": 8.79,
-   "tf": "30m",
-   "target": 0.0005411,
-   "nome_target": "minimo di ieri",
-   "livello": 0.000577,
-   "zona": [
-    0.000577,
-    0.0005788
-   ],
-   "id": "AKE-1797132430",
-   "nome_livello": "3 tocchi daily, ravvicinati",
-   "conferme": [
-    "5 tocchi 30M, fintato 2x 0,0005788"
-   ],
-   "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 0,0005758 oltre 0,000577 con candela di forza 1M.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 2.39
+   "rr": 6.8
   }
  ],
  "chiusi": [
@@ -1483,6 +1453,77 @@
    "motivo": "stop",
    "pnl": -1.17,
    "pnl_usdt": -9.79
+  },
+  {
+   "sym": "LIT",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 2.0789,
+   "stop": 2.057196175187648,
+   "stop_iniziale": 2.057196175187648,
+   "t_entrata": 1797132417,
+   "t_ultimo": 1797133200,
+   "pareggio": false,
+   "size": 842.1,
+   "rischio_usdt": 8.79,
+   "tf": "30m",
+   "target": 2.2647,
+   "nome_target": "5 tocchi daily",
+   "livello": 2.069,
+   "zona": [
+    2.061318812813275,
+    2.069
+   ],
+   "id": "LIT-1797132417",
+   "nome_livello": "doppio massimo daily",
+   "conferme": [
+    "EMA223 1H 2,061"
+   ],
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 2,087 oltre 2,069 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 8.56,
+   "uscita": 2.057196175187648,
+   "t_uscita": 1797133500,
+   "motivo": "stop",
+   "pnl": -1.15,
+   "pnl_usdt": -9.68
+  },
+  {
+   "sym": "AKE",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.0005685,
+   "stop": 0.00056787465,
+   "stop_iniziale": 0.0005799576,
+   "t_entrata": 1797132430,
+   "t_ultimo": 1797138000,
+   "pareggio": true,
+   "size": 436.22,
+   "rischio_usdt": 8.79,
+   "tf": "30m",
+   "target": 0.0005411,
+   "nome_target": "minimo di ieri",
+   "livello": 0.000577,
+   "zona": [
+    0.000577,
+    0.0005788
+   ],
+   "id": "AKE-1797132430",
+   "nome_livello": "3 tocchi daily, ravvicinati",
+   "conferme": [
+    "5 tocchi 30M, fintato 2x 0,0005788"
+   ],
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,0005758 oltre 0,000577 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 2.39,
+   "armato": true,
+   "uscita": 0.00056787465,
+   "t_uscita": 1797138300,
+   "motivo": "pareggio",
+   "pnl": -0.0,
+   "pnl_usdt": -0.0
   }
  ],
  "visti": {
@@ -3595,7 +3636,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 879.16,
+ "saldo": 869.48,
  "partenza": 1000.0,
  "dal": 1796745310,
  "vol": {
