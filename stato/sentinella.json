@@ -84,7 +84,8 @@
  },
  "XPL|sopra|0.02619": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "ONDO|sopra|0.2181#p": {
   "confermato": true,
