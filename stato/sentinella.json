@@ -1,33 +1,9 @@
 {
  "RIVER|sotto|1.053": [
-  "alert"
- ],
- "SNDK|sopra|87.97": [
   "alert",
   "finta"
  ],
- "ENA|sopra|0.10094": [
-  "alert",
-  "anticipo"
- ],
  "SNXX|sopra|15.33": [
-  "alert"
- ],
- "VVV|sotto|23.531": [
-  "alert",
-  "finta",
-  "rottura"
- ],
- "HYPE|sopra|61.923": [
-  "alert",
-  "anticipo"
- ],
- "RIVER|sopra|1.123": [
-  "alert",
-  "finta",
-  "rottura"
- ],
- "EDEN|sopra|0.09246": [
   "alert"
  ],
  "MU|sopra|777.02": [
@@ -35,5 +11,27 @@
  ],
  "ZEC|sopra|739.41": [
   "alert"
+ ],
+ "ANTHROPIC|sotto|120.12": [
+  "alert"
+ ],
+ "SNDK|sotto|86.73": [
+  "alert"
+ ],
+ "MU|sotto|771.5": [
+  "alert"
+ ],
+ "OKB|sopra|86.67": [
+  "alert"
+ ],
+ "BARD|sotto|0.07734": [
+  "alert"
+ ],
+ "SKHYNIX|sotto|922.3": [
+  "alert"
+ ],
+ "EDEN|sotto|0.09246": [
+  "alert",
+  "finta"
  ]
 }

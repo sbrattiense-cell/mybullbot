@@ -9,72 +9,10 @@
    "stop": 0.5215,
    "stop_iniziale": 0.5215,
    "t_entrata": 1796872800,
-   "t_ultimo": 1797153600,
+   "t_ultimo": 1797159000,
    "pareggio": false,
    "size": 246.97,
    "rischio_usdt": 9.63
-  },
-  {
-   "sym": "VVV",
-   "tec": "ZONA",
-   "v": 1,
-   "entrata": 23.665,
-   "stop": 23.5192345,
-   "stop_iniziale": 23.5192345,
-   "t_entrata": 1797153779,
-   "t_ultimo": 1797153779,
-   "pareggio": false,
-   "size": 1645.79,
-   "rischio_usdt": 10.14,
-   "tf": "30m",
-   "target": 24.423,
-   "nome_target": "15 tocchi daily, fintato 4x",
-   "livello": 23.531,
-   "zona": [
-    23.531,
-    23.604
-   ],
-   "id": "VVV-1797153779",
-   "nome_livello": "4 tocchi settimanale, fintato 1x, ravvicinati",
-   "conferme": [
-    "6 tocchi 1H, fintato 2x 23,59",
-    "2 tocchi 30M (prossimo = 3\u00b0 tocco) 23,6"
-   ],
-   "titolo": "FINTA confermata (30M chiusa)",
-   "motivo_5m": "La 30M ha bucato 23,53 e ha richiuso a 23,66. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 23,53 non era finta: si pensa alla rottura.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 5.2
-  },
-  {
-   "sym": "RIVER",
-   "tec": "ZONA",
-   "v": 1,
-   "entrata": 1.1328,
-   "stop": 1.116762,
-   "stop_iniziale": 1.116762,
-   "t_entrata": 1797153813,
-   "t_ultimo": 1797153813,
-   "pareggio": false,
-   "size": 716.02,
-   "rischio_usdt": 10.14,
-   "tf": "30m",
-   "target": 1.2,
-   "nome_target": "11 tocchi daily, fintato 3x",
-   "livello": 1.123,
-   "zona": [
-    1.119,
-    1.123
-   ],
-   "id": "RIVER-1797153813",
-   "nome_livello": "12 tocchi daily, fintato 4x",
-   "conferme": [
-    "8 tocchi 1H, fintato 4x 1,119",
-    "10 tocchi 30M, fintato 4x 1,122"
-   ],
-   "titolo": "INVERSIONE",
-   "motivo_5m": "La finta e' saltata: 5M chiusa a 1,124 oltre 1,123 con candela di forza 1M. Chiudi il trade della finta e inverti.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 4.19
   }
  ],
  "chiusi": [
@@ -1597,6 +1535,78 @@
    "motivo": "chiusura 4H oltre la EMA10 (stanchezza)",
    "pnl": 5.41,
    "pnl_usdt": 85.87
+  },
+  {
+   "sym": "VVV",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 23.665,
+   "stop": 23.5192345,
+   "stop_iniziale": 23.5192345,
+   "t_entrata": 1797153779,
+   "t_ultimo": 1797153779,
+   "pareggio": false,
+   "size": 1645.79,
+   "rischio_usdt": 10.14,
+   "tf": "30m",
+   "target": 24.423,
+   "nome_target": "15 tocchi daily, fintato 4x",
+   "livello": 23.531,
+   "zona": [
+    23.531,
+    23.604
+   ],
+   "id": "VVV-1797153779",
+   "nome_livello": "4 tocchi settimanale, fintato 1x, ravvicinati",
+   "conferme": [
+    "6 tocchi 1H, fintato 2x 23,59",
+    "2 tocchi 30M (prossimo = 3\u00b0 tocco) 23,6"
+   ],
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 23,53 e ha richiuso a 23,66. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 23,53 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 5.2,
+   "uscita": 23.494,
+   "t_uscita": 1797154200,
+   "motivo": "stop",
+   "pnl": -0.83,
+   "pnl_usdt": -13.66
+  },
+  {
+   "sym": "RIVER",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 1.1328,
+   "stop": 1.116762,
+   "stop_iniziale": 1.116762,
+   "t_entrata": 1797153813,
+   "t_ultimo": 1797153813,
+   "pareggio": false,
+   "size": 716.02,
+   "rischio_usdt": 10.14,
+   "tf": "30m",
+   "target": 1.2,
+   "nome_target": "11 tocchi daily, fintato 3x",
+   "livello": 1.123,
+   "zona": [
+    1.119,
+    1.123
+   ],
+   "id": "RIVER-1797153813",
+   "nome_livello": "12 tocchi daily, fintato 4x",
+   "conferme": [
+    "8 tocchi 1H, fintato 4x 1,119",
+    "10 tocchi 30M, fintato 4x 1,122"
+   ],
+   "titolo": "INVERSIONE",
+   "motivo_5m": "La finta e' saltata: 5M chiusa a 1,124 oltre 1,123 con candela di forza 1M. Chiudi il trade della finta e inverti.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 4.19,
+   "uscita": 1.116762,
+   "t_uscita": 1797154200,
+   "motivo": "stop",
+   "pnl": -1.53,
+   "pnl_usdt": -10.96
   }
  ],
  "visti": {
@@ -3709,7 +3719,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1013.73,
+ "saldo": 989.11,
  "partenza": 1000.0,
  "dal": 1796745310,
  "vol": {
