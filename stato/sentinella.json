@@ -85,5 +85,42 @@
  "XPL|sopra|0.02619": [
   "alert",
   "finta"
- ]
+ ],
+ "ONDO|sopra|0.2181#p": {
+  "confermato": true,
+  "tf": "4h",
+  "v": 1,
+  "zona": [
+   0.2181,
+   0.2187
+  ],
+  "bordo_vicino": 0.2181,
+  "bordo_lontano": 0.2187,
+  "alert": 0.2176638,
+  "livello": 0.2181,
+  "nome": "4 tocchi 4H, fintato 3x",
+  "conferme": [
+   "7 tocchi 30M, fintato 2x 0,2187"
+  ],
+  "target_finta": 0.21075,
+  "nome_target_finta": "doppio minimo daily",
+  "target_rottura": 0.2232,
+  "nome_target_rottura": "7 tocchi 4H, fintato 2x",
+  "stop_rottura": 0.2176638,
+  "stop_finta": 0.21880934999999999,
+  "mezza_rottura": true,
+  "mezza_finta": false,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "viagra D contro il verso favorito: mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.5
+  },
+  "pulizia": 9.4,
+  "pulizia_txt": "9/10 \u00b7 livello attraversato 1 volta in chiusura in 60 giorni \u00b7 0 incroci EMA10 daily in 30 giorni"
+ }
 }
