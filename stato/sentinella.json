@@ -33,5 +33,18 @@
  "EDEN|sotto|0.09246": [
   "alert",
   "finta"
+ ],
+ "SNXX|sotto|14.991": [
+  "alert",
+  "anticipo"
+ ],
+ "RIVER|sopra|1.085": [
+  "alert"
+ ],
+ "ONDO|sotto|0.2124": [
+  "alert"
+ ],
+ "VVV|sotto|23.11464139": [
+  "alert"
  ]
 }
