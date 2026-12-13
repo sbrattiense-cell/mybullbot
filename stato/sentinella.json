@@ -3,26 +3,37 @@
   "alert"
  ],
  "SNDK|sopra|87.97": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "ENA|sopra|0.10094": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "SNXX|sopra|15.33": [
   "alert"
  ],
  "VVV|sotto|23.531": [
   "alert",
+  "finta",
   "rottura"
  ],
  "HYPE|sopra|61.923": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "RIVER|sopra|1.123": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "EDEN|sopra|0.09246": [
+  "alert"
+ ],
+ "MU|sopra|777.02": [
+  "alert"
+ ],
+ "ZEC|sopra|739.41": [
   "alert"
  ]
 }
