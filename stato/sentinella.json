@@ -51,9 +51,61 @@
   "stile": 71
  },
  "KORU|sopra|6.628": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "SKHYNIX|sopra|908.9": [
+  "alert",
+  "finta"
+ ],
+ "NES|sotto|0.1044": [
+  "alert",
+  "rottura"
+ ],
+ "QUANT|sotto|116.8#p": {
+  "confermato": true,
+  "tf": "4h",
+  "v": -1,
+  "zona": [
+   116.8,
+   117.0
+  ],
+  "bordo_vicino": 117.0,
+  "bordo_lontano": 116.8,
+  "alert": 117.234,
+  "livello": 116.8,
+  "nome": "9 tocchi 4H, fintato 4x",
+  "conferme": [
+   "3 tocchi 30M 117,00"
+  ],
+  "target_finta": 122.95,
+  "nome_target_finta": "doppio massimo daily (fintato)",
+  "target_rottura": 114.4,
+  "nome_target_rottura": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+  "stop_rottura": 117.234,
+  "stop_finta": 116.7416,
+  "mezza_rottura": false,
+  "mezza_finta": true,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "short in rottura: target gia' preso (EMA10, EMA5), entra a mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.5
+  },
+  "pulizia": 2.5,
+  "pulizia_txt": "2/10 \u00b7 livello attraversato 4 volte in chiusura in 60 giorni \u00b7 4 incroci EMA10 daily in 30 giorni",
+  "stile": 82
+ },
+ "QUANT|sotto|116.8": [
+  "alert",
+  "finta",
+  "rottura"
+ ],
+ "PIEVERSE|sotto|4.8832": [
   "alert"
  ]
 }

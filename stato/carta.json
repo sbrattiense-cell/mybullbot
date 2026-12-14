@@ -2,37 +2,69 @@
  "attesa": [],
  "aperti": [
   {
-   "sym": "MON",
+   "sym": "QUANT",
    "tec": "ZONA",
-   "v": 1,
-   "entrata": 0.0075,
-   "stop": 0.007382206,
-   "stop_iniziale": 0.007382206,
-   "t_entrata": 1797229388,
-   "t_ultimo": 1797229388,
+   "v": -1,
+   "entrata": 117.5,
+   "stop": 117.234,
+   "stop_iniziale": 117.234,
+   "t_entrata": 1797239032,
+   "t_ultimo": 1797239032,
    "pareggio": false,
-   "size": 629.0,
+   "size": 4363.84,
    "rischio_usdt": 9.88,
    "tf": "30m",
-   "target": 0.007963,
-   "nome_target": "3 tocchi daily, ravvicinati",
-   "livello": 0.007421,
+   "target": 114.4,
+   "nome_target": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "livello": 116.8,
    "zona": [
-    0.007397,
-    0.007422
+    116.8,
+    117.0
    ],
-   "id": "MON-1797229388",
-   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "id": "QUANT-1797239032",
+   "nome_livello": "9 tocchi 4H, fintato 4x",
    "conferme": [
-    "5 tocchi 4H, fintato 2x 0,007422",
-    "3 tocchi 30M, fintato 1x, ravvicinati 0,007397"
+    "3 tocchi 30M 117,00"
    ],
-   "pulizia": 4.8,
-   "stile": 76,
-   "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 0,007434 oltre 0,007422 con candela di forza 1M.",
+   "pulizia": 2.5,
+   "stile": 82,
+   "titolo": "INVERSIONE",
+   "motivo_5m": "La finta e' saltata: 5M chiusa a 116,70 oltre 116,80 con candela di forza 1M. Chiudi il trade della finta e inverti.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 3.93
+   "rr": 11.65
+  },
+  {
+   "sym": "KORU",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 6.56,
+   "stop": 6.633315,
+   "stop_iniziale": 6.633315,
+   "t_entrata": 1797239063,
+   "t_ultimo": 1797239063,
+   "pareggio": false,
+   "size": 575.66,
+   "rischio_usdt": 6.43,
+   "tf": "30m",
+   "target": 6.216,
+   "nome_target": "7 tocchi daily, fintato 1x",
+   "livello": 6.628,
+   "zona": [
+    6.598,
+    6.63
+   ],
+   "id": "KORU-1797239063",
+   "nome_livello": "8 tocchi daily",
+   "conferme": [
+    "6 tocchi 4H, fintato 1x 6,598",
+    "4 tocchi 30M 6,63"
+   ],
+   "pulizia": 0.0,
+   "stile": 89,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 6,63 e ha richiuso a 6,56. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 6,63 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 4.69
   }
  ],
  "chiusi": [
@@ -73,6 +105,45 @@
    "motivo": "stop",
    "pnl": -0.62,
    "pnl_usdt": -12.1
+  },
+  {
+   "sym": "MON",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.0075,
+   "stop": 0.00750825,
+   "stop_iniziale": 0.007382206,
+   "t_entrata": 1797229388,
+   "t_ultimo": 1797231900,
+   "pareggio": true,
+   "size": 629.0,
+   "rischio_usdt": 9.88,
+   "tf": "30m",
+   "target": 0.007963,
+   "nome_target": "3 tocchi daily, ravvicinati",
+   "livello": 0.007421,
+   "zona": [
+    0.007397,
+    0.007422
+   ],
+   "id": "MON-1797229388",
+   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "conferme": [
+    "5 tocchi 4H, fintato 2x 0,007422",
+    "3 tocchi 30M, fintato 1x, ravvicinati 0,007397"
+   ],
+   "pulizia": 4.8,
+   "stile": 76,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,007434 oltre 0,007422 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 3.93,
+   "armato": true,
+   "uscita": 0.00750825,
+   "t_uscita": 1797232200,
+   "motivo": "pareggio",
+   "pnl": 0.0,
+   "pnl_usdt": 0.0
   }
  ],
  "visti": {
@@ -2200,7 +2271,7 @@
    101825820.5387
   ]
  },
- "saltati": 0,
+ "saltati": 1,
  "riepilogo": 20800,
  "ab": {
   "BTC": {
