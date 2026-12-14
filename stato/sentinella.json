@@ -1,6 +1,7 @@
 {
  "SKHYNIX|sopra|923.66673616": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "SKHYNIX|sotto|908.9": [
   "alert"
@@ -10,7 +11,8 @@
   "finta"
  ],
  "TAO|sopra|149.21": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "TAO|sotto|147.19": [
   "alert"
@@ -28,14 +30,16 @@
   "finta"
  ],
  "PIEVERSE|sopra|4.92135": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "KORU|sotto|6.65": [
   "alert",
   "finta"
  ],
  "PONS|sotto|0.14231": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ENA|sopra|0.10238": [
   "alert",
@@ -45,5 +49,8 @@
  "VVV|sotto|23.12021779": [
   "alert",
   "finta"
+ ],
+ "SNXX|sopra|15.22": [
+  "alert"
  ]
 }

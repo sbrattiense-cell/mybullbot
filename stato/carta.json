@@ -1,6 +1,40 @@
 {
  "attesa": [],
- "aperti": [],
+ "aperti": [
+  {
+   "sym": "PIEVERSE",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 4.9202,
+   "stop": 4.8949904,
+   "stop_iniziale": 4.8949904,
+   "t_entrata": 1797221972,
+   "t_ultimo": 1797221972,
+   "pareggio": false,
+   "size": 1951.72,
+   "rischio_usdt": 10.0,
+   "tf": "30m",
+   "target": 5.1912,
+   "nome_target": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "livello": 4.92135,
+   "zona": [
+    4.9048,
+    4.942
+   ],
+   "id": "PIEVERSE-1797221972",
+   "nome_livello": "doppio massimo daily (fintato)",
+   "conferme": [
+    "3 tocchi 1H, fintato 1x 4,942",
+    "4 tocchi 30M, fintato 2x 4,905"
+   ],
+   "pulizia": 10.0,
+   "stile": 85,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 4,946 oltre 4,942 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 10.75
+  }
+ ],
  "chiusi": [],
  "visti": {
   "BTC|5m": 1796906100,
