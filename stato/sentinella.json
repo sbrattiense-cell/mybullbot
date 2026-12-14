@@ -7,7 +7,8 @@
   "alert"
  ],
  "WLFI|sopra|0.00689": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "EWY|sotto|141.855": [
   "alert"
@@ -24,7 +25,8 @@
   "rottura"
  ],
  "OKB|sopra|83.13": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "SKHYNIX|sopra|916.28351685": [
   "alert",
@@ -33,5 +35,32 @@
  "ANTHROPIC|sopra|120.12": [
   "alert",
   "rottura"
+ ],
+ "SKHY|sopra|130.72": [
+  "alert",
+  "finta"
+ ],
+ "WLFI|sotto|0.006697": [
+  "alert"
+ ],
+ "XPL|sopra|0.02623": [
+  "alert",
+  "finta"
+ ],
+ "EWY|sopra|144.34": [
+  "alert",
+  "finta"
+ ],
+ "PIEVERSE|sotto|4.8832": [
+  "alert",
+  "anticipo"
+ ],
+ "ALGO|sopra|0.09492": [
+  "alert",
+  "anticipo"
+ ],
+ "ALGO|sotto|0.0924": [
+  "alert",
+  "anticipo"
  ]
 }
