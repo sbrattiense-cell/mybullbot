@@ -1,39 +1,43 @@
 {
- "SNXX|sopra|15.22": [
-  "alert"
- ],
  "XPL|sopra|0.02726": [
   "alert"
- ],
- "MON|sopra|0.007421": [
-  "alert",
-  "rottura"
  ],
  "ENA|sopra|0.10394": [
   "alert"
  ],
- "PIEVERSE|sotto|4.8832#p": {
+ "SKHYNIX|sopra|908.9": [
+  "alert",
+  "finta"
+ ],
+ "WLFI|sopra|0.006697": [
+  "alert",
+  "rottura"
+ ],
+ "ALLO|sopra|0.14516": [
+  "alert"
+ ],
+ "UB|sopra|0.07247#p": {
   "confermato": true,
   "tf": "W",
-  "v": -1,
+  "v": 1,
   "zona": [
-   4.8755,
-   4.8832
+   0.07222,
+   0.07247
   ],
-  "bordo_vicino": 4.8832,
-  "bordo_lontano": 4.8755,
-  "alert": 4.892966400000001,
-  "livello": 4.8832,
-  "nome": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), ravvicinati",
+  "bordo_vicino": 0.07222,
+  "bordo_lontano": 0.07247,
+  "alert": 0.07207556000000001,
+  "livello": 0.07247,
+  "nome": "3 tocchi settimanale",
   "conferme": [
-   "9 tocchi 30M, fintato 2x 4,875"
+   "6 tocchi 1H, fintato 2x 0,07222"
   ],
-  "target_finta": 5.1912,
-  "nome_target_finta": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
-  "target_rottura": 4.620507164913828,
+  "target_finta": 0.06575,
+  "nome_target_finta": "3 tocchi settimanale, fintato 1x",
+  "target_rottura": 0.0772317883819513,
   "nome_target_rottura": "EMA5 daily",
-  "stop_rottura": 4.892966400000001,
-  "stop_finta": 4.87306225,
+  "stop_rottura": 0.07207556000000001,
+  "stop_finta": 0.072506235,
   "mezza_rottura": true,
   "mezza_finta": false,
   "setup": {
@@ -41,71 +45,57 @@
    "fav": "rottura",
    "pro": [],
    "rischi": [
+    "long in rottura: target gia' preso (EMA5), entra a mezza size",
     "viagra W e D contro il verso favorito: mezza size"
    ],
    "validita": "BASSA",
-   "punti": 0.5
+   "punti": 0.0
   },
-  "pulizia": 10.0,
-  "pulizia_txt": "10/10 \u00b7 livello mai attraversato in chiusura in 60 giorni \u00b7 2 incroci EMA10 daily in 30 giorni",
-  "stile": 71
+  "pulizia": 6.4,
+  "pulizia_txt": "6/10 \u00b7 livello mai attraversato in chiusura in 60 giorni \u00b7 10 incroci EMA10 daily in 30 giorni",
+  "stile": 74
  },
- "KORU|sopra|6.628": [
-  "alert",
-  "finta"
+ "UB|sopra|0.07247": [
+  "alert"
  ],
- "SKHYNIX|sopra|908.9": [
-  "alert",
-  "finta"
- ],
- "NES|sotto|0.1044": [
-  "alert",
-  "rottura"
- ],
- "QUANT|sotto|116.8#p": {
+ "SPCX|sotto|139.85616337#p": {
   "confermato": true,
-  "tf": "4h",
+  "tf": "D",
   "v": -1,
   "zona": [
-   116.8,
-   117.0
+   139.85616337173317,
+   139.87
   ],
-  "bordo_vicino": 117.0,
-  "bordo_lontano": 116.8,
-  "alert": 117.234,
-  "livello": 116.8,
-  "nome": "9 tocchi 4H, fintato 4x",
+  "bordo_vicino": 139.87,
+  "bordo_lontano": 139.85616337173317,
+  "alert": 140.14974,
+  "livello": 139.85616337173317,
+  "nome": "EMA10 daily",
   "conferme": [
-   "3 tocchi 30M 117,00"
+   "8 tocchi 4H 139,87"
   ],
-  "target_finta": 122.95,
-  "nome_target_finta": "doppio massimo daily (fintato)",
-  "target_rottura": 114.4,
-  "nome_target_rottura": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
-  "stop_rottura": 117.234,
-  "stop_finta": 116.7416,
-  "mezza_rottura": false,
-  "mezza_finta": true,
+  "target_finta": 148.56,
+  "nome_target_finta": "massimo del mese scorso",
+  "target_rottura": 135.35,
+  "nome_target_rottura": "13 tocchi daily",
+  "stop_rottura": 140.14974,
+  "stop_finta": 139.78623529004733,
+  "mezza_rottura": true,
+  "mezza_finta": false,
   "setup": {
-   "nome": "nessun setup codificato (T1/T2)",
-   "fav": "rottura",
-   "pro": [],
+   "nome": "T1 speculare - EMA10 daily come supporto",
+   "fav": "finta",
+   "pro": [
+    "EMA10 daily sotto come supporto (T1 al contrario: non ancora provato)"
+   ],
    "rischi": [
-    "short in rottura: target gia' preso (EMA10, EMA5), entra a mezza size"
+    "short in rottura: target gia' preso (EMA60), entra a mezza size"
    ],
    "validita": "BASSA",
-   "punti": 0.5
+   "punti": 1.0
   },
-  "pulizia": 2.5,
-  "pulizia_txt": "2/10 \u00b7 livello attraversato 4 volte in chiusura in 60 giorni \u00b7 4 incroci EMA10 daily in 30 giorni",
-  "stile": 82
- },
- "QUANT|sotto|116.8": [
-  "alert",
-  "finta",
-  "rottura"
- ],
- "PIEVERSE|sotto|4.8832": [
-  "alert"
- ]
+  "pulizia": 0.0,
+  "pulizia_txt": "0/10 \u00b7 livello attraversato 12 volte in chiusura in 60 giorni \u00b7 6 incroci EMA10 daily in 30 giorni",
+  "stile": 65
+ }
 }
