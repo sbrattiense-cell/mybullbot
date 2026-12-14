@@ -3,64 +3,25 @@
   "alert",
   "finta"
  ],
- "SKHY|sotto|127.64": [
-  "alert"
- ],
- "WLFI|sopra|0.00689": [
-  "alert",
-  "finta"
- ],
- "EWY|sotto|141.855": [
-  "alert"
- ],
- "SNXX|sopra|15.22": [
-  "alert",
-  "rottura"
- ],
- "SNXX|sotto|14.77": [
-  "alert"
- ],
  "KORU|sopra|6.65": [
   "alert",
   "rottura"
- ],
- "OKB|sopra|83.13": [
-  "alert",
-  "rottura"
- ],
- "SKHYNIX|sopra|916.28351685": [
-  "alert",
-  "rottura"
- ],
- "ANTHROPIC|sopra|120.12": [
-  "alert",
-  "rottura"
- ],
- "SKHY|sopra|130.72": [
-  "alert",
-  "finta"
- ],
- "WLFI|sotto|0.006697": [
-  "alert"
- ],
- "XPL|sopra|0.02623": [
-  "alert",
-  "finta"
  ],
  "EWY|sopra|144.34": [
   "alert",
   "finta"
  ],
- "PIEVERSE|sotto|4.8832": [
-  "alert",
-  "anticipo"
+ "BARD|sotto|0.06753": [
+  "alert"
  ],
- "ALGO|sopra|0.09492": [
-  "alert",
-  "anticipo"
+ "ZHONGJI|sotto|63.38": [
+  "alert"
  ],
- "ALGO|sotto|0.0924": [
+ "SNDK|sotto|88.05": [
+  "alert"
+ ],
+ "WLFI|sopra|0.006697": [
   "alert",
-  "anticipo"
+  "rottura"
  ]
 }
