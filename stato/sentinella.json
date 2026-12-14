@@ -7,13 +7,33 @@
  "PIEVERSE|sotto|4.8832": [
   "alert",
   "anticipo",
+  "finta",
   "rottura"
  ],
  "XPL|sopra|0.02513": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "TAO|sopra|146.995": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta"
+ ],
+ "XPL|sotto|0.02454": [
+  "alert",
+  "rottura"
+ ],
+ "DATA|sotto|0.05887328": [
+  "alert"
+ ],
+ "TAO|sotto|145.3": [
+  "alert"
+ ],
+ "ENA|sotto|0.0987": [
+  "alert",
+  "rottura"
+ ],
+ "ZEC|sotto|644.79": [
+  "non_conf"
  ]
 }

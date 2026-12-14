@@ -1,6 +1,73 @@
 {
  "attesa": [],
- "aperti": [],
+ "aperti": [
+  {
+   "sym": "PIEVERSE",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 4.9266,
+   "stop": 4.8807584,
+   "stop_iniziale": 4.8807584,
+   "t_entrata": 1797289173,
+   "t_ultimo": 1797289173,
+   "pareggio": false,
+   "size": 1176.7,
+   "rischio_usdt": 10.95,
+   "tf": "30m",
+   "target": 5.1912,
+   "nome_target": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "livello": 4.8832,
+   "zona": [
+    4.8832,
+    4.8888
+   ],
+   "id": "PIEVERSE-1797289173",
+   "nome_livello": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), ravvicinati",
+   "conferme": [
+    "6 tocchi 1H, fintato 5x 4,889",
+    "9 tocchi 30M, fintato 4x 4,883"
+   ],
+   "pulizia": 10.0,
+   "stile": 71,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 4,883 e ha richiuso a 4,927. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 4,883 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 5.77
+  },
+  {
+   "sym": "XPL",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.02429,
+   "stop": 0.024599100000000002,
+   "stop_iniziale": 0.024599100000000002,
+   "t_entrata": 1797289193,
+   "t_ultimo": 1797289193,
+   "pareggio": false,
+   "size": 860.41,
+   "rischio_usdt": 10.95,
+   "tf": "30m",
+   "target": 0.02295,
+   "nome_target": "3 tocchi daily, fintato 1x, ravvicinati",
+   "livello": 0.02454,
+   "zona": [
+    0.02445,
+    0.024550000000000002
+   ],
+   "id": "XPL-1797289193",
+   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "conferme": [
+    "doppio minimo 4H 0,02455",
+    "6 tocchi 1H 0,02445"
+   ],
+   "pulizia": 2.4,
+   "stile": 87,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,02441 oltre 0,02445 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 4.34
+  }
+ ],
  "chiusi": [
   {
    "sym": "PIEVERSE",
