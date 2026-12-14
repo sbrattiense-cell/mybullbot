@@ -96,6 +96,8 @@
   "alert"
  ],
  "XPL|sotto|0.02619": [
-  "alert"
+  "alert",
+  "finta",
+  "rottura"
  ]
 }
