@@ -1,71 +1,6 @@
 {
  "attesa": [],
- "aperti": [
-  {
-   "sym": "QUANT",
-   "tec": "ZONA",
-   "v": -1,
-   "entrata": 117.5,
-   "stop": 117.37075,
-   "stop_iniziale": 117.234,
-   "t_entrata": 1797239032,
-   "t_ultimo": 1797251700,
-   "pareggio": true,
-   "size": 4363.84,
-   "rischio_usdt": 9.88,
-   "tf": "30m",
-   "target": 114.4,
-   "nome_target": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
-   "livello": 116.8,
-   "zona": [
-    116.8,
-    117.0
-   ],
-   "id": "QUANT-1797239032",
-   "nome_livello": "9 tocchi 4H, fintato 4x",
-   "conferme": [
-    "3 tocchi 30M 117,00"
-   ],
-   "pulizia": 2.5,
-   "stile": 82,
-   "titolo": "INVERSIONE",
-   "motivo_5m": "La finta e' saltata: 5M chiusa a 116,70 oltre 116,80 con candela di forza 1M. Chiudi il trade della finta e inverti.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 11.65
-  },
-  {
-   "sym": "UB",
-   "tec": "ZONA",
-   "v": -1,
-   "entrata": 0.07216,
-   "stop": 0.072506235,
-   "stop_iniziale": 0.072506235,
-   "t_entrata": 1797251980,
-   "t_ultimo": 1797251980,
-   "pareggio": false,
-   "size": 575.66,
-   "rischio_usdt": 2.76,
-   "tf": "30m",
-   "target": 0.06575,
-   "nome_target": "3 tocchi settimanale, fintato 1x",
-   "livello": 0.07247,
-   "zona": [
-    0.07222,
-    0.07247
-   ],
-   "id": "UB-1797251980",
-   "nome_livello": "3 tocchi settimanale",
-   "conferme": [
-    "6 tocchi 1H, fintato 2x 0,07222"
-   ],
-   "pulizia": 6.4,
-   "stile": 74,
-   "titolo": "FINTA confermata (30M chiusa)",
-   "motivo_5m": "La 30M ha bucato 0,07247 e ha richiuso a 0,07216. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,07247 non era finta: si pensa alla rottura.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 18.51
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "sym": "PIEVERSE",
@@ -181,6 +116,80 @@
    "motivo": "pareggio",
    "pnl": -0.0,
    "pnl_usdt": -0.0
+  },
+  {
+   "sym": "QUANT",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 117.5,
+   "stop": 117.37075,
+   "stop_iniziale": 117.234,
+   "t_entrata": 1797239032,
+   "t_ultimo": 1797258300,
+   "pareggio": true,
+   "size": 4363.84,
+   "rischio_usdt": 9.88,
+   "tf": "30m",
+   "target": 114.4,
+   "nome_target": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "livello": 116.8,
+   "zona": [
+    116.8,
+    117.0
+   ],
+   "id": "QUANT-1797239032",
+   "nome_livello": "9 tocchi 4H, fintato 4x",
+   "conferme": [
+    "3 tocchi 30M 117,00"
+   ],
+   "pulizia": 2.5,
+   "stile": 82,
+   "titolo": "INVERSIONE",
+   "motivo_5m": "La finta e' saltata: 5M chiusa a 116,70 oltre 116,80 con candela di forza 1M. Chiudi il trade della finta e inverti.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 11.65,
+   "uscita": 114.4,
+   "t_uscita": 1797258600,
+   "motivo": "\ud83c\udfaf target preso (2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati)",
+   "pnl": 2.53,
+   "pnl_usdt": 110.41
+  },
+  {
+   "sym": "UB",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.07216,
+   "stop": 0.072506235,
+   "stop_iniziale": 0.072506235,
+   "t_entrata": 1797251980,
+   "t_ultimo": 1797252900,
+   "pareggio": false,
+   "size": 575.66,
+   "rischio_usdt": 2.76,
+   "tf": "30m",
+   "target": 0.06575,
+   "nome_target": "3 tocchi settimanale, fintato 1x",
+   "livello": 0.07247,
+   "zona": [
+    0.07222,
+    0.07247
+   ],
+   "id": "UB-1797251980",
+   "nome_livello": "3 tocchi settimanale",
+   "conferme": [
+    "6 tocchi 1H, fintato 2x 0,07222"
+   ],
+   "pulizia": 6.4,
+   "stile": 74,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,07247 e ha richiuso a 0,07216. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,07247 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 18.51,
+   "uscita": 0.072506235,
+   "t_uscita": 1797253200,
+   "motivo": "stop",
+   "pnl": -0.59,
+   "pnl_usdt": -3.4
   }
  ],
  "visti": {
@@ -2293,7 +2302,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 987.9,
+ "saldo": 1094.91,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {
