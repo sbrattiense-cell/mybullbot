@@ -2,36 +2,37 @@
  "attesa": [],
  "aperti": [
   {
-   "sym": "SNXX",
+   "sym": "BARD",
    "tec": "ZONA",
-   "v": 1,
-   "entrata": 15.489,
-   "stop": 15.3713105,
-   "stop_iniziale": 15.3713105,
-   "t_entrata": 1797276214,
-   "t_ultimo": 1797276214,
+   "v": -1,
+   "entrata": 0.0674,
+   "stop": 0.06794562,
+   "stop_iniziale": 0.06794562,
+   "t_entrata": 1797281234,
+   "t_ultimo": 1797281234,
    "pareggio": false,
-   "size": 1441.0,
+   "size": 1352.53,
    "rischio_usdt": 10.95,
    "tf": "30m",
-   "target": 16.53,
-   "nome_target": "7 tocchi daily, fintato 3x",
-   "livello": 15.406,
+   "target": 0.05513,
+   "nome_target": "3 tocchi daily, ravvicinati",
+   "livello": 0.06753,
    "zona": [
-    15.379,
-    15.406
+    0.06753,
+    0.06781
    ],
-   "id": "SNXX-1797276214",
-   "nome_livello": "massimo di ieri",
+   "id": "BARD-1797281234",
+   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
    "conferme": [
-    "6 tocchi 4H, fintato 2x 15,38"
+    "3 tocchi 1H, fintato 1x 0,06781",
+    "3 tocchi 30M, fintato 1x 0,06767"
    ],
-   "pulizia": 6.8,
-   "stile": 71,
-   "titolo": "FINTA confermata (30M chiusa)",
-   "motivo_5m": "La 30M ha bucato 15,38 e ha richiuso a 15,49. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 15,38 non era finta: si pensa alla rottura.",
+   "pulizia": 7.5,
+   "stile": 74,
+   "titolo": "INVERSIONE",
+   "motivo_5m": "La finta e' saltata: 5M chiusa a 0,06748 oltre 0,06753 con candela di forza 1M. Chiudi il trade della finta e inverti.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 8.85
+   "rr": 22.49
   }
  ],
  "chiusi": [
@@ -223,6 +224,43 @@
    "motivo": "stop",
    "pnl": -0.59,
    "pnl_usdt": -3.4
+  },
+  {
+   "sym": "SNXX",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 15.489,
+   "stop": 15.506037900000003,
+   "stop_iniziale": 15.3713105,
+   "t_entrata": 1797276214,
+   "t_ultimo": 1797276900,
+   "pareggio": true,
+   "size": 1441.0,
+   "rischio_usdt": 10.95,
+   "tf": "30m",
+   "target": 16.53,
+   "nome_target": "7 tocchi daily, fintato 3x",
+   "livello": 15.406,
+   "zona": [
+    15.379,
+    15.406
+   ],
+   "id": "SNXX-1797276214",
+   "nome_livello": "massimo di ieri",
+   "conferme": [
+    "6 tocchi 4H, fintato 2x 15,38"
+   ],
+   "pulizia": 6.8,
+   "stile": 71,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 15,38 e ha richiuso a 15,49. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 15,38 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 8.85,
+   "uscita": 15.506037900000003,
+   "t_uscita": 1797277200,
+   "motivo": "pareggio",
+   "pnl": 0.0,
+   "pnl_usdt": 0.0
   }
  ],
  "visti": {

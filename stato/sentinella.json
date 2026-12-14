@@ -13,13 +13,16 @@
  ],
  "BARD|sotto|0.06753": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta",
+  "rottura"
  ],
  "ZHONGJI|sotto|63.38": [
   "alert"
  ],
  "SNDK|sotto|88.05": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "WLFI|sopra|0.006697": [
   "alert",
@@ -34,6 +37,7 @@
  ],
  "SNXX|sotto|15.406": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ]
 }
