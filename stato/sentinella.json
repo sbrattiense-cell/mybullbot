@@ -3,7 +3,8 @@
   "alert"
  ],
  "ENA|sopra|0.10394": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "SKHYNIX|sopra|908.9": [
   "alert",
@@ -14,7 +15,9 @@
   "rottura"
  ],
  "ALLO|sopra|0.14516": [
-  "alert"
+  "alert",
+  "finta",
+  "rottura"
  ],
  "UB|sopra|0.07247#p": {
   "confermato": true,
@@ -56,7 +59,8 @@
   "stile": 74
  },
  "UB|sopra|0.07247": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "SPCX|sotto|139.85616337#p": {
   "confermato": true,
@@ -97,5 +101,56 @@
   "pulizia": 0.0,
   "pulizia_txt": "0/10 \u00b7 livello attraversato 12 volte in chiusura in 60 giorni \u00b7 6 incroci EMA10 daily in 30 giorni",
   "stile": 65
- }
+ },
+ "DATA|sotto|0.05896055#p": {
+  "confermato": true,
+  "tf": "D",
+  "v": -1,
+  "zona": [
+   0.058960550277315886,
+   0.05909
+  ],
+  "bordo_vicino": 0.05909,
+  "bordo_lontano": 0.058960550277315886,
+  "alert": 0.05920818,
+  "livello": 0.058960550277315886,
+  "nome": "EMA10 daily",
+  "conferme": [
+   "4 tocchi 30M, fintato 1x 0,05909"
+  ],
+  "target_finta": 0.06678,
+  "nome_target_finta": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
+  "target_rottura": 0.0575,
+  "nome_target_rottura": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
+  "stop_rottura": 0.05920818,
+  "stop_finta": 0.05893107000217723,
+  "mezza_rottura": true,
+  "mezza_finta": false,
+  "setup": {
+   "nome": "T1 speculare - EMA10 daily come supporto",
+   "fav": "finta",
+   "pro": [
+    "EMA10 daily sotto come supporto (T1 al contrario: non ancora provato)"
+   ],
+   "rischi": [],
+   "validita": "BASSA",
+   "punti": 1.5
+  },
+  "pulizia": 7.5,
+  "pulizia_txt": "8/10 \u00b7 livello attraversato 2 volte in chiusura in 60 giorni \u00b7 1 incroci EMA10 daily in 30 giorni",
+  "stile": 82
+ },
+ "DATA|sotto|0.05896055": [
+  "alert",
+  "rottura"
+ ],
+ "SKHY|sopra|127.64": [
+  "alert",
+  "rottura"
+ ],
+ "MU|sopra|765.29": [
+  "alert",
+  "finta",
+  "rottura"
+ ]
 }
