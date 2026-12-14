@@ -1,56 +1,59 @@
 {
- "SKHYNIX|sopra|923.66673616": [
-  "alert",
-  "finta"
- ],
- "SKHYNIX|sotto|908.9": [
-  "alert"
- ],
- "SNDK|sotto|86.18": [
-  "alert",
-  "finta"
- ],
- "TAO|sopra|149.21": [
-  "alert",
-  "anticipo"
- ],
- "TAO|sotto|147.19": [
-  "alert"
- ],
- "SNXX|sotto|14.77": [
-  "alert",
-  "finta"
- ],
- "EWY|sotto|142.005": [
-  "alert",
-  "finta"
- ],
- "QUANT|sotto|118.2": [
-  "alert",
-  "finta"
- ],
- "PIEVERSE|sopra|4.92135": [
-  "alert",
-  "rottura"
- ],
- "KORU|sotto|6.65": [
-  "alert",
-  "finta"
- ],
- "PONS|sotto|0.14231": [
-  "alert",
-  "rottura"
- ],
- "ENA|sopra|0.10238": [
-  "alert",
-  "finta",
-  "rottura"
- ],
- "VVV|sotto|23.12021779": [
-  "alert",
-  "finta"
- ],
  "SNXX|sopra|15.22": [
+  "alert"
+ ],
+ "XPL|sopra|0.02726": [
+  "alert"
+ ],
+ "MON|sopra|0.007421": [
+  "alert",
+  "rottura"
+ ],
+ "ENA|sopra|0.10394": [
+  "alert"
+ ],
+ "PIEVERSE|sotto|4.8832#p": {
+  "confermato": true,
+  "tf": "W",
+  "v": -1,
+  "zona": [
+   4.8755,
+   4.8832
+  ],
+  "bordo_vicino": 4.8832,
+  "bordo_lontano": 4.8755,
+  "alert": 4.892966400000001,
+  "livello": 4.8832,
+  "nome": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), ravvicinati",
+  "conferme": [
+   "9 tocchi 30M, fintato 2x 4,875"
+  ],
+  "target_finta": 5.1912,
+  "nome_target_finta": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+  "target_rottura": 4.620507164913828,
+  "nome_target_rottura": "EMA5 daily",
+  "stop_rottura": 4.892966400000001,
+  "stop_finta": 4.87306225,
+  "mezza_rottura": true,
+  "mezza_finta": false,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "viagra W e D contro il verso favorito: mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.5
+  },
+  "pulizia": 10.0,
+  "pulizia_txt": "10/10 \u00b7 livello mai attraversato in chiusura in 60 giorni \u00b7 2 incroci EMA10 daily in 30 giorni",
+  "stile": 71
+ },
+ "KORU|sopra|6.628": [
+  "alert"
+ ],
+ "SKHYNIX|sopra|908.9": [
   "alert"
  ]
 }

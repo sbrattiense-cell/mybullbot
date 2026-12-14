@@ -2,6 +2,41 @@
  "attesa": [],
  "aperti": [
   {
+   "sym": "MON",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.0075,
+   "stop": 0.007382206,
+   "stop_iniziale": 0.007382206,
+   "t_entrata": 1797229388,
+   "t_ultimo": 1797229388,
+   "pareggio": false,
+   "size": 629.0,
+   "rischio_usdt": 9.88,
+   "tf": "30m",
+   "target": 0.007963,
+   "nome_target": "3 tocchi daily, ravvicinati",
+   "livello": 0.007421,
+   "zona": [
+    0.007397,
+    0.007422
+   ],
+   "id": "MON-1797229388",
+   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "conferme": [
+    "5 tocchi 4H, fintato 2x 0,007422",
+    "3 tocchi 30M, fintato 1x, ravvicinati 0,007397"
+   ],
+   "pulizia": 4.8,
+   "stile": 76,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,007434 oltre 0,007422 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 3.93
+  }
+ ],
+ "chiusi": [
+  {
    "sym": "PIEVERSE",
    "tec": "ZONA",
    "v": 1,
@@ -9,7 +44,7 @@
    "stop": 4.8949904,
    "stop_iniziale": 4.8949904,
    "t_entrata": 1797221972,
-   "t_ultimo": 1797221972,
+   "t_ultimo": 1797222300,
    "pareggio": false,
    "size": 1951.72,
    "rischio_usdt": 10.0,
@@ -32,10 +67,14 @@
    "titolo": "ROTTURA confermata",
    "motivo_5m": "5M chiusa a 4,946 oltre 4,942 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 10.75
+   "rr": 10.75,
+   "uscita": 4.8949904,
+   "t_uscita": 1797222600,
+   "motivo": "stop",
+   "pnl": -0.62,
+   "pnl_usdt": -12.1
   }
  ],
- "chiusi": [],
  "visti": {
   "BTC|5m": 1796906100,
   "BTC|4h": 1797076800,
@@ -2146,7 +2185,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1000.0,
+ "saldo": 987.9,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {
