@@ -1,40 +1,6 @@
 {
  "attesa": [],
- "aperti": [
-  {
-   "sym": "BARD",
-   "tec": "ZONA",
-   "v": -1,
-   "entrata": 0.0674,
-   "stop": 0.06794562,
-   "stop_iniziale": 0.06794562,
-   "t_entrata": 1797281234,
-   "t_ultimo": 1797281234,
-   "pareggio": false,
-   "size": 1352.53,
-   "rischio_usdt": 10.95,
-   "tf": "30m",
-   "target": 0.05513,
-   "nome_target": "3 tocchi daily, ravvicinati",
-   "livello": 0.06753,
-   "zona": [
-    0.06753,
-    0.06781
-   ],
-   "id": "BARD-1797281234",
-   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
-   "conferme": [
-    "3 tocchi 1H, fintato 1x 0,06781",
-    "3 tocchi 30M, fintato 1x 0,06767"
-   ],
-   "pulizia": 7.5,
-   "stile": 74,
-   "titolo": "INVERSIONE",
-   "motivo_5m": "La finta e' saltata: 5M chiusa a 0,06748 oltre 0,06753 con candela di forza 1M. Chiudi il trade della finta e inverti.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 22.49
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "sym": "PIEVERSE",
@@ -261,6 +227,44 @@
    "motivo": "pareggio",
    "pnl": 0.0,
    "pnl_usdt": 0.0
+  },
+  {
+   "sym": "BARD",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.0674,
+   "stop": 0.06732586,
+   "stop_iniziale": 0.06794562,
+   "t_entrata": 1797281234,
+   "t_ultimo": 1797282900,
+   "pareggio": true,
+   "size": 1352.53,
+   "rischio_usdt": 10.95,
+   "tf": "30m",
+   "target": 0.05513,
+   "nome_target": "3 tocchi daily, ravvicinati",
+   "livello": 0.06753,
+   "zona": [
+    0.06753,
+    0.06781
+   ],
+   "id": "BARD-1797281234",
+   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
+   "conferme": [
+    "3 tocchi 1H, fintato 1x 0,06781",
+    "3 tocchi 30M, fintato 1x 0,06767"
+   ],
+   "pulizia": 7.5,
+   "stile": 74,
+   "titolo": "INVERSIONE",
+   "motivo_5m": "La finta e' saltata: 5M chiusa a 0,06748 oltre 0,06753 con candela di forza 1M. Chiudi il trade della finta e inverti.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 22.49,
+   "uscita": 0.06732586,
+   "t_uscita": 1797283200,
+   "motivo": "pareggio",
+   "pnl": -0.0,
+   "pnl_usdt": -0.0
   }
  ],
  "visti": {
