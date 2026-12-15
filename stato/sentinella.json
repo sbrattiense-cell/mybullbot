@@ -2,8 +2,15 @@
  "UNITREE|sotto|109.26": [
   "alert"
  ],
- "MON|sopra|0.007963": [
+ "WLFI|sotto|0.00624": [
+  "alert",
+  "rottura"
+ ],
+ "SNDK|sopra|88.065": [
   "alert",
   "finta"
+ ],
+ "SPCX|sopra|147.52": [
+  "alert"
  ]
 }
