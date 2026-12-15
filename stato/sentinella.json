@@ -52,18 +52,22 @@
  ],
  "NES|sotto|0.093": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "SNDK|sopra|88.065": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "PONS|sotto|0.13039": [
   "alert",
+  "finta",
   "rottura"
  ],
  "LIT|sotto|1.9507": [
   "alert",
+  "anticipo",
   "rottura"
  ],
  "UNITREE|sotto|109.26": [
@@ -109,6 +113,19 @@
   "stile": 69
  },
  "OKB|sotto|79.395": [
-  "alert"
+  "alert",
+  "finta"
+ ],
+ "ENA|sopra|0.10165": [
+  "alert",
+  "rottura"
+ ],
+ "MINIMAX|sotto|25.62": [
+  "non_conf"
+ ],
+ "SHELL|sotto|0.03614": [
+  "alert",
+  "finta",
+  "rottura"
  ]
 }
