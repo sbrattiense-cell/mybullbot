@@ -2,70 +2,37 @@
  "attesa": [],
  "aperti": [
   {
-   "sym": "PIEVERSE",
+   "sym": "WLFI",
    "tec": "ZONA",
-   "v": 1,
-   "entrata": 4.9266,
-   "stop": 4.8807584,
-   "stop_iniziale": 4.8807584,
-   "t_entrata": 1797289173,
-   "t_ultimo": 1797293400,
+   "v": -1,
+   "entrata": 0.00623,
+   "stop": 0.006261498,
+   "stop_iniziale": 0.006261498,
+   "t_entrata": 1797299713,
+   "t_ultimo": 1797299713,
    "pareggio": false,
-   "size": 1176.7,
-   "rischio_usdt": 10.95,
+   "size": 2302.79,
+   "rischio_usdt": 11.64,
    "tf": "30m",
-   "target": 5.1912,
-   "nome_target": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
-   "livello": 4.8832,
+   "target": null,
+   "nome_target": "prezzo vergine",
+   "livello": 0.00624,
    "zona": [
-    4.8832,
-    4.8888
+    0.00624,
+    0.006249
    ],
-   "id": "PIEVERSE-1797289173",
-   "nome_livello": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), ravvicinati",
+   "id": "WLFI-1797299713",
+   "nome_livello": "minimo di ieri",
    "conferme": [
-    "6 tocchi 1H, fintato 5x 4,889",
-    "9 tocchi 30M, fintato 4x 4,883"
+    "doppio minimo 4H 0,006247",
+    "7 tocchi 1H, fintato 1x 0,006249"
    ],
    "pulizia": 10.0,
-   "stile": 71,
-   "titolo": "FINTA confermata (30M chiusa)",
-   "motivo_5m": "La 30M ha bucato 4,883 e ha richiuso a 4,927. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 4,883 non era finta: si pensa alla rottura.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 5.77
-  },
-  {
-   "sym": "DATA",
-   "tec": "ZONA",
-   "v": 1,
-   "entrata": 0.05977,
-   "stop": 0.058843840911268146,
-   "stop_iniziale": 0.058843840911268146,
-   "t_entrata": 1797293438,
-   "t_ultimo": 1797293438,
-   "pareggio": false,
-   "size": 698.94,
-   "rischio_usdt": 10.83,
-   "tf": "30m",
-   "target": 0.06678,
-   "nome_target": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
-   "livello": 0.058873277550043165,
-   "zona": [
-    0.058873277550043165,
-    0.05916
-   ],
-   "id": "DATA-1797293438",
-   "nome_livello": "EMA10 daily",
-   "conferme": [
-    "3 tocchi 4H, ravvicinati 0,05916",
-    "6 tocchi 1H 0,05916"
-   ],
-   "pulizia": 7.5,
-   "stile": 82,
-   "titolo": "FINTA confermata (30M chiusa)",
-   "motivo_5m": "La 30M ha bucato 0,05887 e ha richiuso a 0,05977. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,05887 non era finta: si pensa alla rottura.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 7.57
+   "stile": 85,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,006227 oltre 0,00624 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa",
+   "rr": 9.9
   }
  ],
  "chiusi": [
@@ -370,6 +337,83 @@
    "motivo": "stop",
    "pnl": -1.38,
    "pnl_usdt": -11.87
+  },
+  {
+   "sym": "PIEVERSE",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 4.9266,
+   "stop": 4.932019260000001,
+   "stop_iniziale": 4.8807584,
+   "t_entrata": 1797289173,
+   "t_ultimo": 1797296400,
+   "pareggio": true,
+   "size": 1176.7,
+   "rischio_usdt": 10.95,
+   "tf": "30m",
+   "target": 5.1912,
+   "nome_target": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "livello": 4.8832,
+   "zona": [
+    4.8832,
+    4.8888
+   ],
+   "id": "PIEVERSE-1797289173",
+   "nome_livello": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), ravvicinati",
+   "conferme": [
+    "6 tocchi 1H, fintato 5x 4,889",
+    "9 tocchi 30M, fintato 4x 4,883"
+   ],
+   "pulizia": 10.0,
+   "stile": 71,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 4,883 e ha richiuso a 4,927. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 4,883 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 5.77,
+   "uscita": 4.932019260000001,
+   "t_uscita": 1797296700,
+   "motivo": "pareggio",
+   "pnl": 0.0,
+   "pnl_usdt": 0.0
+  },
+  {
+   "sym": "DATA",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.05977,
+   "stop": 0.059835747,
+   "stop_iniziale": 0.058843840911268146,
+   "t_entrata": 1797293438,
+   "t_ultimo": 1797296700,
+   "pareggio": true,
+   "size": 698.94,
+   "rischio_usdt": 10.83,
+   "tf": "30m",
+   "target": 0.06678,
+   "nome_target": "2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati",
+   "livello": 0.058873277550043165,
+   "zona": [
+    0.058873277550043165,
+    0.05916
+   ],
+   "id": "DATA-1797293438",
+   "nome_livello": "EMA10 daily",
+   "conferme": [
+    "3 tocchi 4H, ravvicinati 0,05916",
+    "6 tocchi 1H 0,05916"
+   ],
+   "pulizia": 7.5,
+   "stile": 82,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,05887 e ha richiuso a 0,05977. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,05887 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 7.57,
+   "armato": true,
+   "uscita": 0.06678,
+   "t_uscita": 1797297000,
+   "motivo": "\ud83c\udfaf target preso (2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati)",
+   "pnl": 11.62,
+   "pnl_usdt": 81.22
   }
  ],
  "visti": {
@@ -2482,7 +2526,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1083.04,
+ "saldo": 1164.26,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {
