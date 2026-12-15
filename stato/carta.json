@@ -1,40 +1,6 @@
 {
  "attesa": [],
- "aperti": [
-  {
-   "sym": "SAPIEN",
-   "tec": "ZONA",
-   "v": 1,
-   "entrata": 0.03868,
-   "stop": 0.0379959925,
-   "stop_iniziale": 0.0379959925,
-   "t_entrata": 1797305626,
-   "t_ultimo": 1797305626,
-   "pareggio": false,
-   "size": 650.3,
-   "rischio_usdt": 11.5,
-   "tf": "30m",
-   "target": 0.04083,
-   "nome_target": "5 tocchi daily, fintato 3x",
-   "livello": 0.03815,
-   "zona": [
-    0.038015,
-    0.038331970818126185
-   ],
-   "id": "SAPIEN-1797305626",
-   "nome_livello": "6 tocchi daily, fintato 1x",
-   "conferme": [
-    "EMA223 4H 0,03833",
-    "doppio minimo 30M (fintato) 0,03802"
-   ],
-   "pulizia": 0.0,
-   "stile": 73,
-   "titolo": "FINTA confermata (30M chiusa)",
-   "motivo_5m": "La 30M ha bucato 0,03802 e ha richiuso a 0,03868. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,03802 non era finta: si pensa alla rottura.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 3.14
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "sym": "PIEVERSE",
@@ -452,6 +418,45 @@
    "motivo": "stop",
    "pnl": -0.62,
    "pnl_usdt": -14.28
+  },
+  {
+   "sym": "SAPIEN",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.03868,
+   "stop": 0.038722548,
+   "stop_iniziale": 0.0379959925,
+   "t_entrata": 1797305626,
+   "t_ultimo": 1797308400,
+   "pareggio": true,
+   "size": 650.3,
+   "rischio_usdt": 11.5,
+   "tf": "30m",
+   "target": 0.04083,
+   "nome_target": "5 tocchi daily, fintato 3x",
+   "livello": 0.03815,
+   "zona": [
+    0.038015,
+    0.038331970818126185
+   ],
+   "id": "SAPIEN-1797305626",
+   "nome_livello": "6 tocchi daily, fintato 1x",
+   "conferme": [
+    "EMA223 4H 0,03833",
+    "doppio minimo 30M (fintato) 0,03802"
+   ],
+   "pulizia": 0.0,
+   "stile": 73,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,03802 e ha richiuso a 0,03868. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,03802 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 3.14,
+   "armato": true,
+   "uscita": 0.04083,
+   "t_uscita": 1797308700,
+   "motivo": "\ud83c\udfaf target preso (5 tocchi daily, fintato 3x)",
+   "pnl": 5.45,
+   "pnl_usdt": 35.44
   }
  ],
  "visti": {
@@ -2564,7 +2569,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1149.98,
+ "saldo": 1185.42,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {

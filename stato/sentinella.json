@@ -18,6 +18,7 @@
  ],
  "MINIMAX|sopra|27.73": [
   "alert",
+  "finta",
   "rottura"
  ],
  "SAPIEN|sotto|0.03815": [
@@ -63,5 +64,57 @@
   "pulizia": 2.6,
   "pulizia_txt": "3/10 \u00b7 livello attraversato 3 volte in chiusura in 60 giorni \u00b7 7 incroci EMA10 daily in 30 giorni",
   "stile": 58
- }
+ },
+ "ENA|sopra|0.10094": [
+  "alert"
+ ],
+ "SKHYNIX|sotto|847.2#p": {
+  "confermato": true,
+  "tf": "D",
+  "v": -1,
+  "zona": [
+   847.2,
+   849.4
+  ],
+  "bordo_vicino": 849.4,
+  "bordo_lontano": 847.2,
+  "alert": 851.0988,
+  "livello": 847.2,
+  "nome": "5 tocchi daily, fintato 1x",
+  "conferme": [
+   "3 tocchi 4H, fintato 1x 847,80",
+   "2 tocchi 1H (prossimo = 3\u00b0 tocco), ravvicinati 849,40"
+  ],
+  "target_finta": 885.29,
+  "nome_target_finta": "2 tocchi mensile (prossimo = 3\u00b0 tocco), ravvicinati",
+  "target_rottura": 839.5,
+  "nome_target_rottura": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), ravvicinati",
+  "stop_rottura": 851.0988,
+  "stop_finta": 846.7764000000001,
+  "mezza_rottura": false,
+  "mezza_finta": true,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "short in rottura: daily gia' in viagra da 6 candele, entra a mezza size",
+    "short in rottura: target gia' preso (EMA5), entra a mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.0
+  },
+  "pulizia": 0.0,
+  "pulizia_txt": "0/10 \u00b7 livello attraversato 10 volte in chiusura in 60 giorni \u00b7 6 incroci EMA10 daily in 30 giorni",
+  "stile": 87
+ },
+ "SKHYNIX|sotto|847.2": [
+  "alert"
+ ],
+ "EWY|sotto|138.18": [
+  "alert"
+ ],
+ "SAPIEN|sopra|0.04083": [
+  "alert"
+ ]
 }
