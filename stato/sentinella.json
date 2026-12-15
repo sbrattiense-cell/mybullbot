@@ -1,6 +1,7 @@
 {
  "WLFI|sotto|0.00624": [
   "alert",
+  "finta",
   "rottura"
  ],
  "ANTHROPIC|sopra|125.28": [
@@ -11,13 +12,56 @@
  ],
  "UNITREE|sopra|109.26": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "finta",
+  "rottura"
  ],
  "MINIMAX|sopra|27.73": [
   "alert",
   "rottura"
  ],
  "SAPIEN|sotto|0.03815": [
-  "alert"
- ]
+  "alert",
+  "finta"
+ ],
+ "SAPIEN|sopra|0.04083#p": {
+  "confermato": true,
+  "tf": "D",
+  "v": 1,
+  "zona": [
+   0.04065,
+   0.04106
+  ],
+  "bordo_vicino": 0.04065,
+  "bordo_lontano": 0.04106,
+  "alert": 0.0405687,
+  "livello": 0.04083,
+  "nome": "5 tocchi daily, fintato 3x",
+  "conferme": [
+   "4 tocchi 1H, fintato 1x, ravvicinati 0,04106",
+   "4 tocchi 30M, fintato 3x 0,04065"
+  ],
+  "target_finta": 0.03815,
+  "nome_target_finta": "6 tocchi daily, fintato 1x",
+  "target_rottura": 0.043462418051803786,
+  "nome_target_rottura": "EMA60 daily",
+  "stop_rottura": 0.0405687,
+  "stop_finta": 0.04108053,
+  "mezza_rottura": false,
+  "mezza_finta": true,
+  "setup": {
+   "nome": "nessun setup codificato (T1/T2)",
+   "fav": "rottura",
+   "pro": [],
+   "rischi": [
+    "long in rottura: daily gia' in viagra da 9 candele, entra a mezza size",
+    "long in rottura: target gia' preso (EMA60), entra a mezza size"
+   ],
+   "validita": "BASSA",
+   "punti": 0.0
+  },
+  "pulizia": 2.6,
+  "pulizia_txt": "3/10 \u00b7 livello attraversato 3 volte in chiusura in 60 giorni \u00b7 7 incroci EMA10 daily in 30 giorni",
+  "stile": 58
+ }
 }

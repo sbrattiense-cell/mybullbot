@@ -2,37 +2,37 @@
  "attesa": [],
  "aperti": [
   {
-   "sym": "WLFI",
+   "sym": "SAPIEN",
    "tec": "ZONA",
-   "v": -1,
-   "entrata": 0.00623,
-   "stop": 0.006261498,
-   "stop_iniziale": 0.006261498,
-   "t_entrata": 1797299713,
-   "t_ultimo": 1797299713,
+   "v": 1,
+   "entrata": 0.03868,
+   "stop": 0.0379959925,
+   "stop_iniziale": 0.0379959925,
+   "t_entrata": 1797305626,
+   "t_ultimo": 1797305626,
    "pareggio": false,
-   "size": 2302.79,
-   "rischio_usdt": 11.64,
+   "size": 650.3,
+   "rischio_usdt": 11.5,
    "tf": "30m",
-   "target": null,
-   "nome_target": "prezzo vergine",
-   "livello": 0.00624,
+   "target": 0.04083,
+   "nome_target": "5 tocchi daily, fintato 3x",
+   "livello": 0.03815,
    "zona": [
-    0.00624,
-    0.006249
+    0.038015,
+    0.038331970818126185
    ],
-   "id": "WLFI-1797299713",
-   "nome_livello": "minimo di ieri",
+   "id": "SAPIEN-1797305626",
+   "nome_livello": "6 tocchi daily, fintato 1x",
    "conferme": [
-    "doppio minimo 4H 0,006247",
-    "7 tocchi 1H, fintato 1x 0,006249"
+    "EMA223 4H 0,03833",
+    "doppio minimo 30M (fintato) 0,03802"
    ],
-   "pulizia": 10.0,
-   "stile": 85,
-   "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 0,006227 oltre 0,00624 con candela di forza 1M.",
-   "spazio": "nessuna EMA daily in testa",
-   "rr": 9.9
+   "pulizia": 0.0,
+   "stile": 73,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,03802 e ha richiuso a 0,03868. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,03802 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 3.14
   }
  ],
  "chiusi": [
@@ -414,6 +414,44 @@
    "motivo": "\ud83c\udfaf target preso (2 tocchi daily (prossimo = 3\u00b0 tocco), ravvicinati)",
    "pnl": 11.62,
    "pnl_usdt": 81.22
+  },
+  {
+   "sym": "WLFI",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.00623,
+   "stop": 0.006261498,
+   "stop_iniziale": 0.006261498,
+   "t_entrata": 1797299713,
+   "t_ultimo": 1797300300,
+   "pareggio": false,
+   "size": 2302.79,
+   "rischio_usdt": 11.64,
+   "tf": "30m",
+   "target": null,
+   "nome_target": "prezzo vergine",
+   "livello": 0.00624,
+   "zona": [
+    0.00624,
+    0.006249
+   ],
+   "id": "WLFI-1797299713",
+   "nome_livello": "minimo di ieri",
+   "conferme": [
+    "doppio minimo 4H 0,006247",
+    "7 tocchi 1H, fintato 1x 0,006249"
+   ],
+   "pulizia": 10.0,
+   "stile": 85,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,006227 oltre 0,00624 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa",
+   "rr": 9.9,
+   "uscita": 0.006261498,
+   "t_uscita": 1797300600,
+   "motivo": "stop",
+   "pnl": -0.62,
+   "pnl_usdt": -14.28
   }
  ],
  "visti": {
@@ -2526,7 +2564,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1164.26,
+ "saldo": 1149.98,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {
