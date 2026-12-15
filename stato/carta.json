@@ -2,37 +2,36 @@
  "attesa": [],
  "aperti": [
   {
-   "sym": "LIT",
+   "sym": "ENA",
    "tec": "ZONA",
    "v": 1,
-   "entrata": 2.1605,
-   "stop": 2.148195,
-   "stop_iniziale": 2.148195,
-   "t_entrata": 1797359490,
-   "t_ultimo": 1797359490,
+   "entrata": 0.10158,
+   "stop": 0.10040909819934518,
+   "stop_iniziale": 0.10040909819934518,
+   "t_entrata": 1797364712,
+   "t_ultimo": 1797364712,
    "pareggio": false,
-   "size": 2011.78,
-   "rischio_usdt": 11.46,
+   "size": 982.16,
+   "rischio_usdt": 11.32,
    "tf": "30m",
-   "target": 2.4198,
-   "nome_target": "4 tocchi daily",
-   "livello": 2.1542,
+   "target": 0.10394,
+   "nome_target": "2 tocchi mensile (prossimo = 3\u00b0 tocco), fintato 3x, ravvicinati",
+   "livello": 0.10094,
    "zona": [
-    2.1525,
-    2.1542
+    0.10061031883701922,
+    0.10094
    ],
-   "id": "LIT-1797359490",
-   "nome_livello": "4 tocchi daily, fintato 2x",
+   "id": "ENA-1797364712",
+   "nome_livello": "3 tocchi daily, fintato 2x",
    "conferme": [
-    "doppio massimo 4H (fintato) 2,152",
-    "4 tocchi 30M 2,154"
+    "EMA60 1H 0,1006"
    ],
-   "pulizia": 8.2,
-   "stile": 45,
+   "pulizia": 0.0,
+   "stile": 76,
    "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 2,164 oltre 2,154 con candela di forza 1M.",
+   "motivo_5m": "5M chiusa a 0,1011 oltre 0,1009 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 21.07
+   "rr": 2.02
   }
  ],
  "chiusi": [
@@ -682,6 +681,44 @@
    "motivo": "pareggio",
    "pnl": -0.0,
    "pnl_usdt": -0.0
+  },
+  {
+   "sym": "LIT",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 2.1605,
+   "stop": 2.148195,
+   "stop_iniziale": 2.148195,
+   "t_entrata": 1797359490,
+   "t_ultimo": 1797359490,
+   "pareggio": false,
+   "size": 2011.78,
+   "rischio_usdt": 11.46,
+   "tf": "30m",
+   "target": 2.4198,
+   "nome_target": "4 tocchi daily",
+   "livello": 2.1542,
+   "zona": [
+    2.1525,
+    2.1542
+   ],
+   "id": "LIT-1797359490",
+   "nome_livello": "4 tocchi daily, fintato 2x",
+   "conferme": [
+    "doppio massimo 4H (fintato) 2,152",
+    "4 tocchi 30M 2,154"
+   ],
+   "pulizia": 8.2,
+   "stile": 45,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 2,164 oltre 2,154 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 21.07,
+   "uscita": 2.148195,
+   "t_uscita": 1797360000,
+   "motivo": "stop",
+   "pnl": -0.68,
+   "pnl_usdt": -13.68
   }
  ],
  "visti": {
@@ -2794,7 +2831,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1145.8,
+ "saldo": 1132.12,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {

@@ -17,7 +17,8 @@
   "rottura"
  ],
  "ENA|sopra|0.10094": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ZEC|sopra|615.55": [
   "alert"
@@ -67,6 +68,7 @@
  },
  "LIT|sopra|2.1542": [
   "alert",
+  "finta",
   "rottura"
  ]
 }
