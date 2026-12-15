@@ -11,6 +11,34 @@
   "finta"
  ],
  "SPCX|sopra|147.52": [
+  "alert",
+  "rottura"
+ ],
+ "DATA|sotto|0.05940756": [
   "alert"
+ ],
+ "NBIS|sopra|89.55": [
+  "alert",
+  "finta"
+ ],
+ "NBIS|sotto|84.67": [
+  "alert",
+  "finta"
+ ],
+ "SNXX|sotto|14.199": [
+  "alert",
+  "finta"
+ ],
+ "ENA|sotto|0.0987": [
+  "alert"
+ ],
+ "SNDK|sotto|83.99": [
+  "alert",
+  "finta"
+ ],
+ "MU|sopra|765.525": [
+  "alert",
+  "finta",
+  "rottura"
  ]
 }

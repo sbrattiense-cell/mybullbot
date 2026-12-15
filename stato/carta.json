@@ -6,11 +6,11 @@
    "tec": "ZONA",
    "v": -1,
    "entrata": 0.006223,
-   "stop": 0.0062524799999999995,
+   "stop": 0.0062161547000000004,
    "stop_iniziale": 0.0062524799999999995,
    "t_entrata": 1797343678,
-   "t_ultimo": 1797343678,
-   "pareggio": false,
+   "t_ultimo": 1797349500,
+   "pareggio": true,
    "size": 2418.7,
    "rischio_usdt": 11.46,
    "tf": "30m",
@@ -32,7 +32,8 @@
    "titolo": "ROTTURA confermata",
    "motivo_5m": "5M chiusa a 0,006234 oltre 0,006236 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa",
-   "rr": 9.9
+   "rr": 9.9,
+   "armato": true
   }
  ],
  "chiusi": [
