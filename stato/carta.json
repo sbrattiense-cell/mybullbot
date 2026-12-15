@@ -1,6 +1,72 @@
 {
  "attesa": [],
- "aperti": [],
+ "aperti": [
+  {
+   "sym": "PONS",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.12987,
+   "stop": 0.13065078,
+   "stop_iniziale": 0.13065078,
+   "t_entrata": 1797318307,
+   "t_ultimo": 1797318307,
+   "pareggio": false,
+   "size": 1971.75,
+   "rischio_usdt": 11.85,
+   "tf": "30m",
+   "target": 0.1261364478796118,
+   "nome_target": "EMA10 daily",
+   "livello": 0.13039,
+   "zona": [
+    0.13036,
+    0.13039
+   ],
+   "id": "PONS-1797318307",
+   "nome_livello": "minimo di ieri",
+   "conferme": [
+    "6 tocchi 1H, fintato 1x 0,1304",
+    "doppio minimo 30M (fintato) 0,1304"
+   ],
+   "pulizia": 1.9,
+   "stile": 86,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,1301 oltre 0,1304 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 4.78
+  },
+  {
+   "sym": "LIT",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 1.9274,
+   "stop": 1.9546014,
+   "stop_iniziale": 1.9546014,
+   "t_entrata": 1797318331,
+   "t_ultimo": 1797318331,
+   "pareggio": false,
+   "size": 839.95,
+   "rischio_usdt": 11.85,
+   "tf": "30m",
+   "target": 1.7895,
+   "nome_target": "3 tocchi daily, ravvicinati",
+   "livello": 1.9507,
+   "zona": [
+    1.9441,
+    1.9507
+   ],
+   "id": "LIT-1797318331",
+   "nome_livello": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "conferme": [
+    "6 tocchi 1H 1,944"
+   ],
+   "pulizia": 1.3,
+   "stile": 73,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 1,936 oltre 1,944 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 5.07
+  }
+ ],
  "chiusi": [
   {
    "sym": "PIEVERSE",
@@ -2584,8 +2650,8 @@
    101825820.5387
   ]
  },
- "saltati": 1,
- "riepilogo": 20800,
+ "saltati": 0,
+ "riepilogo": 20802,
  "ab": {
   "BTC": {
    "liv": [
