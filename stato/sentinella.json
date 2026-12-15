@@ -18,10 +18,12 @@
  ],
  "ENA|sopra|0.10094": [
   "alert",
+  "finta",
   "rottura"
  ],
  "ZEC|sopra|615.55": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "CFX|sopra|0.02951": [
   "alert",
@@ -69,6 +71,10 @@
  "LIT|sopra|2.1542": [
   "alert",
   "finta",
+  "rottura"
+ ],
+ "SKHYNIX|sotto|847.2": [
+  "alert",
   "rottura"
  ]
 }

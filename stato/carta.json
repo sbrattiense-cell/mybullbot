@@ -2,36 +2,37 @@
  "attesa": [],
  "aperti": [
   {
-   "sym": "ENA",
+   "sym": "SKHYNIX",
    "tec": "ZONA",
-   "v": 1,
-   "entrata": 0.10158,
-   "stop": 0.10040909819934518,
-   "stop_iniziale": 0.10040909819934518,
-   "t_entrata": 1797364712,
-   "t_ultimo": 1797364712,
+   "v": -1,
+   "entrata": 846.3,
+   "stop": 852.702,
+   "stop_iniziale": 852.702,
+   "t_entrata": 1797368965,
+   "t_ultimo": 1797368965,
    "pareggio": false,
-   "size": 982.16,
-   "rischio_usdt": 11.32,
+   "size": 1480.22,
+   "rischio_usdt": 11.2,
    "tf": "30m",
-   "target": 0.10394,
-   "nome_target": "2 tocchi mensile (prossimo = 3\u00b0 tocco), fintato 3x, ravvicinati",
-   "livello": 0.10094,
+   "target": 815.5,
+   "nome_target": "5 tocchi daily, fintato 1x",
+   "livello": 847.2,
    "zona": [
-    0.10061031883701922,
-    0.10094
+    847.2,
+    851.0
    ],
-   "id": "ENA-1797364712",
-   "nome_livello": "3 tocchi daily, fintato 2x",
+   "id": "SKHYNIX-1797368965",
+   "nome_livello": "5 tocchi daily, fintato 1x",
    "conferme": [
-    "EMA60 1H 0,1006"
+    "3 tocchi 4H, fintato 1x 851,00",
+    "2 tocchi 30M (prossimo = 3\u00b0 tocco), ravvicinati 849,40"
    ],
    "pulizia": 0.0,
-   "stile": 76,
+   "stile": 87,
    "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 0,1011 oltre 0,1009 con candela di forza 1M.",
+   "motivo_5m": "5M chiusa a 845,60 oltre 847,20 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 2.02
+   "rr": 4.81
   }
  ],
  "chiusi": [
@@ -719,6 +720,43 @@
    "motivo": "stop",
    "pnl": -0.68,
    "pnl_usdt": -13.68
+  },
+  {
+   "sym": "ENA",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.10158,
+   "stop": 0.10040909819934518,
+   "stop_iniziale": 0.10040909819934518,
+   "t_entrata": 1797364712,
+   "t_ultimo": 1797367200,
+   "pareggio": false,
+   "size": 982.16,
+   "rischio_usdt": 11.32,
+   "tf": "30m",
+   "target": 0.10394,
+   "nome_target": "2 tocchi mensile (prossimo = 3\u00b0 tocco), fintato 3x, ravvicinati",
+   "livello": 0.10094,
+   "zona": [
+    0.10061031883701922,
+    0.10094
+   ],
+   "id": "ENA-1797364712",
+   "nome_livello": "3 tocchi daily, fintato 2x",
+   "conferme": [
+    "EMA60 1H 0,1006"
+   ],
+   "pulizia": 0.0,
+   "stile": 76,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,1011 oltre 0,1009 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 2.02,
+   "uscita": 0.10040909819934518,
+   "t_uscita": 1797367500,
+   "motivo": "stop",
+   "pnl": -1.26,
+   "pnl_usdt": -12.38
   }
  ],
  "visti": {
@@ -2831,7 +2869,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1132.12,
+ "saldo": 1119.74,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {
