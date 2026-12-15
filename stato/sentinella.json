@@ -21,16 +21,20 @@
  ],
  "XPL|sotto|0.02454": [
   "alert",
+  "finta",
   "rottura"
  ],
  "DATA|sotto|0.05887328": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "TAO|sotto|145.3": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "ENA|sotto|0.0987": [
   "alert",
+  "anticipo",
   "rottura"
  ],
  "ZEC|sotto|644.79": [
