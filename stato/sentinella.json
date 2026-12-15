@@ -1,80 +1,34 @@
 {
- "SNDK|sopra|88.065": [
-  "alert",
-  "finta"
- ],
- "NBIS|sopra|89.55": [
-  "alert",
-  "finta"
- ],
- "ENA|sotto|0.0987": [
-  "alert",
-  "anticipo"
- ],
- "SNDK|sotto|83.99": [
-  "alert",
-  "finta",
-  "rottura"
- ],
  "ENA|sopra|0.10094": [
   "alert",
   "finta",
   "rottura"
  ],
- "ZEC|sopra|615.55": [
-  "alert",
-  "rottura"
+ "BTC|sopra|45617.4": [
+  "alert"
  ],
- "CFX|sopra|0.02951": [
-  "alert",
-  "finta"
+ "BTC|sotto|44822.5": [
+  "alert"
  ],
- "LIT|sopra|2.1542#p": {
-  "confermato": true,
-  "tf": "D",
-  "v": 1,
-  "zona": [
-   2.1525,
-   2.1542
-  ],
-  "bordo_vicino": 2.1525,
-  "bordo_lontano": 2.1542,
-  "alert": 2.148195,
-  "livello": 2.1542,
-  "nome": "4 tocchi daily, fintato 2x",
-  "conferme": [
-   "doppio massimo 4H (fintato) 2,152",
-   "4 tocchi 30M 2,154"
-  ],
-  "target_finta": 1.9507,
-  "nome_target_finta": "2 tocchi daily (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
-  "target_rottura": 2.4198,
-  "nome_target_rottura": "4 tocchi daily",
-  "stop_rottura": 2.148195,
-  "stop_finta": 2.1552770999999997,
-  "mezza_rottura": false,
-  "mezza_finta": false,
-  "setup": {
-   "nome": "nessun setup codificato (T1/T2)",
-   "fav": "rottura",
-   "pro": [],
-   "rischi": [
-    "long in rottura: target gia' preso (EMA10, EMA5), entra a mezza size"
-   ],
-   "validita": "BASSA",
-   "punti": 0.5
-  },
-  "pulizia": 8.2,
-  "pulizia_txt": "8/10 \u00b7 livello attraversato 1 volta in chiusura in 60 giorni \u00b7 7 incroci EMA10 daily in 30 giorni",
-  "stile": 45
- },
- "LIT|sopra|2.1542": [
-  "alert",
-  "finta",
-  "rottura"
+ "WLFI|sopra|0.00623": [
+  "alert"
  ],
- "SKHYNIX|sotto|847.2": [
-  "alert",
-  "rottura"
+ "WLFI|sotto|0.00618": [
+  "alert"
+ ],
+ "SNXX|sotto|13.472": [
+  "alert"
+ ],
+ "ORCL|sopra|108.98": [
+  "alert"
+ ],
+ "TAO|sopra|146.23": [
+  "alert"
+ ],
+ "SKHYNIX|sopra|847.62": [
+  "alert"
+ ],
+ "MU|sopra|754.31": [
+  "alert"
  ]
 }
