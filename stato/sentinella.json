@@ -14,7 +14,8 @@
   "alert"
  ],
  "WLFI|sotto|0.00618": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "SNXX|sotto|13.472": [
   "alert"
@@ -30,5 +31,12 @@
  ],
  "MU|sopra|754.31": [
   "alert"
+ ],
+ "ADA|sopra|0.1221": [
+  "alert"
+ ],
+ "SKHYNIX|sotto|838.87": [
+  "alert",
+  "rottura"
  ]
 }
