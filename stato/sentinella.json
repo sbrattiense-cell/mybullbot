@@ -15,7 +15,8 @@
   "rottura"
  ],
  "DATA|sotto|0.05940756": [
-  "alert"
+  "alert",
+  "anticipo"
  ],
  "NBIS|sopra|89.55": [
   "alert",
@@ -27,7 +28,8 @@
  ],
  "SNXX|sotto|14.199": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "ENA|sotto|0.0987": [
   "alert"

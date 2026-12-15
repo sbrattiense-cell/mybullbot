@@ -1,41 +1,6 @@
 {
  "attesa": [],
- "aperti": [
-  {
-   "sym": "WLFI",
-   "tec": "ZONA",
-   "v": -1,
-   "entrata": 0.006223,
-   "stop": 0.0062161547000000004,
-   "stop_iniziale": 0.0062524799999999995,
-   "t_entrata": 1797343678,
-   "t_ultimo": 1797349500,
-   "pareggio": true,
-   "size": 2418.7,
-   "rischio_usdt": 11.46,
-   "tf": "30m",
-   "target": null,
-   "nome_target": "prezzo vergine",
-   "livello": 0.00624,
-   "zona": [
-    0.006236,
-    0.00624
-   ],
-   "id": "WLFI-1797343678",
-   "nome_livello": "minimo di ieri",
-   "conferme": [
-    "7 tocchi 1H, fintato 1x 0,006236",
-    "7 tocchi 30M 0,00624"
-   ],
-   "pulizia": 10.0,
-   "stile": 85,
-   "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 0,006234 oltre 0,006236 con candela di forza 1M.",
-   "spazio": "nessuna EMA daily in testa",
-   "rr": 9.9,
-   "armato": true
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "sym": "PIEVERSE",
@@ -644,6 +609,45 @@
    "motivo": "stop",
    "pnl": -1.11,
    "pnl_usdt": -12.85
+  },
+  {
+   "sym": "WLFI",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.006223,
+   "stop": 0.0062161547000000004,
+   "stop_iniziale": 0.0062524799999999995,
+   "t_entrata": 1797343678,
+   "t_ultimo": 1797353700,
+   "pareggio": true,
+   "size": 2418.7,
+   "rischio_usdt": 11.46,
+   "tf": "30m",
+   "target": null,
+   "nome_target": "prezzo vergine",
+   "livello": 0.00624,
+   "zona": [
+    0.006236,
+    0.00624
+   ],
+   "id": "WLFI-1797343678",
+   "nome_livello": "minimo di ieri",
+   "conferme": [
+    "7 tocchi 1H, fintato 1x 0,006236",
+    "7 tocchi 30M 0,00624"
+   ],
+   "pulizia": 10.0,
+   "stile": 85,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,006234 oltre 0,006236 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa",
+   "rr": 9.9,
+   "armato": true,
+   "uscita": 0.0062161547000000004,
+   "t_uscita": 1797354000,
+   "motivo": "pareggio",
+   "pnl": -0.0,
+   "pnl_usdt": -0.0
   }
  ],
  "visti": {
