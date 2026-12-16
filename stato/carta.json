@@ -9,7 +9,7 @@
    "stop": 0.09849568054771951,
    "stop_iniziale": 0.09849568054771951,
    "t_entrata": 1797419000,
-   "t_ultimo": 1797419000,
+   "t_ultimo": 1797421500,
    "pareggio": false,
    "size": 2262.3,
    "rischio_usdt": 11.75,
@@ -34,6 +34,40 @@
    "motivo_5m": "5M chiusa a 0,09901 oltre 0,09877 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa prima del target",
    "rr": 3.75
+  },
+  {
+   "sym": "RIVER",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.8009,
+   "stop": 0.8066031,
+   "stop_iniziale": 0.8066031,
+   "t_entrata": 1797421748,
+   "t_ultimo": 1797421748,
+   "pareggio": false,
+   "size": 1650.33,
+   "rischio_usdt": 11.75,
+   "tf": "30m",
+   "target": 0.763,
+   "nome_target": "5 tocchi daily, fintato 3x",
+   "livello": 0.8062,
+   "zona": [
+    0.802,
+    0.8062
+   ],
+   "id": "RIVER-1797421748",
+   "nome_livello": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "conferme": [
+    "8 tocchi 4H 0,8036",
+    "4 tocchi 1H 0,802",
+    "6 tocchi 30M 0,8057"
+   ],
+   "pulizia": 0.0,
+   "stile": 78,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,8062 e ha richiuso a 0,8009. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,8062 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 6.65
   }
  ],
  "chiusi": [
