@@ -5,13 +5,15 @@
  ],
  "MU|sopra|770.195": [
   "alert",
+  "finta",
   "rottura"
  ],
  "BTW|sopra|3.2059": [
   "non_conf"
  ],
  "PONS|sopra|0.1502": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "MON|sopra|0.007254": [
   "alert",
