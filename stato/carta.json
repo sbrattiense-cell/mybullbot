@@ -1,40 +1,6 @@
 {
  "attesa": [],
- "aperti": [
-  {
-   "sym": "HYPE",
-   "tec": "ZONA",
-   "v": 1,
-   "entrata": 62.819,
-   "stop": 62.88810090000001,
-   "stop_iniziale": 62.098054999999995,
-   "t_entrata": 1797391005,
-   "t_ultimo": 1797401400,
-   "pareggio": true,
-   "size": 959.86,
-   "rischio_usdt": 11.02,
-   "tf": "30m",
-   "target": 64.364,
-   "nome_target": "9 tocchi daily, fintato 2x",
-   "livello": 62.2225,
-   "zona": [
-    62.2225,
-    62.255
-   ],
-   "id": "HYPE-1797391005",
-   "nome_livello": "doppio massimo daily (fintato)",
-   "conferme": [
-    "14 tocchi 4H, fintato 7x 62,26",
-    "7 tocchi 1H, fintato 1x 62,23"
-   ],
-   "pulizia": 0.0,
-   "stile": 57,
-   "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 62,32 oltre 62,26 con candela di forza 1M.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 2.14
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "sym": "PIEVERSE",
@@ -872,6 +838,44 @@
    "motivo": "\ud83c\udfaf target preso (massimo di ieri)",
    "pnl": 5.63,
    "pnl_usdt": 38.43
+  },
+  {
+   "sym": "HYPE",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 62.819,
+   "stop": 62.88810090000001,
+   "stop_iniziale": 62.098054999999995,
+   "t_entrata": 1797391005,
+   "t_ultimo": 1797403800,
+   "pareggio": true,
+   "size": 959.86,
+   "rischio_usdt": 11.02,
+   "tf": "30m",
+   "target": 64.364,
+   "nome_target": "9 tocchi daily, fintato 2x",
+   "livello": 62.2225,
+   "zona": [
+    62.2225,
+    62.255
+   ],
+   "id": "HYPE-1797391005",
+   "nome_livello": "doppio massimo daily (fintato)",
+   "conferme": [
+    "14 tocchi 4H, fintato 7x 62,26",
+    "7 tocchi 1H, fintato 1x 62,23"
+   ],
+   "pulizia": 0.0,
+   "stile": 57,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 62,32 oltre 62,26 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 2.14,
+   "uscita": 62.88810090000001,
+   "t_uscita": 1797404100,
+   "motivo": "pareggio",
+   "pnl": 0.0,
+   "pnl_usdt": 0.0
   }
  ],
  "visti": {
@@ -3000,7 +3004,7 @@
   ]
  },
  "saltati": 0,
- "riepilogo": 20802,
+ "riepilogo": 20803,
  "ab": {
   "BTC": {
    "liv": [
