@@ -74,5 +74,8 @@
  "SKHYNIX|sopra|839.5": [
   "alert",
   "rottura"
+ ],
+ "ORCL|sopra|109.95": [
+  "alert"
  ]
 }
