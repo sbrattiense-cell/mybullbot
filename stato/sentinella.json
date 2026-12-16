@@ -8,7 +8,8 @@
   "alert"
  ],
  "ZEC|sopra|615.55": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "OKB|sotto|78.975": [
   "alert",
@@ -36,5 +37,11 @@
   "alert",
   "finta",
   "rottura"
+ ],
+ "ETC|sotto|4.473": [
+  "alert"
+ ],
+ "UNITREE|sopra|116.46": [
+  "alert"
  ]
 }
