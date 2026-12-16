@@ -9,7 +9,7 @@
    "stop": 845.36907,
    "stop_iniziale": 852.702,
    "t_entrata": 1797368965,
-   "t_ultimo": 1797378300,
+   "t_ultimo": 1797381900,
    "pareggio": true,
    "size": 1480.22,
    "rischio_usdt": 11.2,
@@ -32,7 +32,8 @@
    "titolo": "ROTTURA confermata",
    "motivo_5m": "5M chiusa a 845,60 oltre 847,20 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 4.81
+   "rr": 4.81,
+   "armato": true
   }
  ],
  "chiusi": [

@@ -38,5 +38,12 @@
  "SKHYNIX|sotto|838.87": [
   "alert",
   "rottura"
+ ],
+ "ZHONGJI|sotto|61.955": [
+  "alert",
+  "finta"
+ ],
+ "TAO|sotto|143.56": [
+  "alert"
  ]
 }
