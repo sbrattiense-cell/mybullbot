@@ -89,7 +89,8 @@
   "stile": 72
  },
  "LIT|sopra|2.1508": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "UNITREE|sopra|116.46": [
   "alert"
@@ -155,6 +156,24 @@
   "finta"
  ],
  "SNDK|sotto|88.065": [
+  "alert"
+ ],
+ "ZEC|sopra|615.55": [
+  "alert",
+  "rottura"
+ ],
+ "SNXX|sopra|16.16": [
+  "alert",
+  "rottura"
+ ],
+ "SKHY|sopra|126.16": [
+  "alert",
+  "rottura"
+ ],
+ "PONS|sopra|0.1396": [
+  "alert"
+ ],
+ "SKHYNIX|sopra|908.9": [
   "alert"
  ]
 }
