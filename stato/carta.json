@@ -1,6 +1,72 @@
 {
  "attesa": [],
- "aperti": [],
+ "aperti": [
+  {
+   "sym": "RIVER",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.804,
+   "stop": 0.8180088,
+   "stop_iniziale": 0.8180088,
+   "t_entrata": 1797439254,
+   "t_ultimo": 1797439254,
+   "pareggio": false,
+   "size": 666.29,
+   "rischio_usdt": 11.61,
+   "tf": "30m",
+   "target": 0.763,
+   "nome_target": "5 tocchi daily, fintato 3x",
+   "livello": 0.8176,
+   "zona": [
+    0.8138,
+    0.8176
+   ],
+   "id": "RIVER-1797439254",
+   "nome_livello": "6 tocchi daily",
+   "conferme": [
+    "5 tocchi 1H, fintato 1x 0,8138",
+    "7 tocchi 30M, fintato 2x 0,8138"
+   ],
+   "pulizia": 0.0,
+   "stile": 77,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,8176 e ha richiuso a 0,804. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,8176 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 2.93
+  },
+  {
+   "sym": "XPL",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.0228,
+   "stop": 0.023046,
+   "stop_iniziale": 0.023046,
+   "t_entrata": 1797439288,
+   "t_ultimo": 1797439288,
+   "pareggio": false,
+   "size": 1075.98,
+   "rischio_usdt": 11.61,
+   "tf": "30m",
+   "target": 0.02182,
+   "nome_target": "minimo storico (ATL)",
+   "livello": 0.02295,
+   "zona": [
+    0.02295,
+    0.023
+   ],
+   "id": "XPL-1797439288",
+   "nome_livello": "4 tocchi daily, fintato 1x, ravvicinati",
+   "conferme": [
+    "2 tocchi 1H (prossimo = 3\u00b0 tocco) 0,023"
+   ],
+   "pulizia": 9.8,
+   "stile": 81,
+   "titolo": "INVERSIONE",
+   "motivo_5m": "La finta e' saltata: 5M chiusa a 0,02286 oltre 0,02295 con candela di forza 1M. Chiudi il trade della finta e inverti.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 3.98
+  }
+ ],
  "chiusi": [
   {
    "sym": "PIEVERSE",

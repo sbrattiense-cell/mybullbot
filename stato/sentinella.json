@@ -103,7 +103,8 @@
  },
  "INIT|sotto|0.16768": [
   "alert",
-  "anticipo"
+  "anticipo",
+  "rottura"
  ],
  "SNDK|sopra|87.93#p": {
   "confermato": true,
@@ -148,6 +149,7 @@
  "RIVER|sopra|0.8176": [
   "alert",
   "anticipo",
+  "finta",
   "rottura"
  ],
  "SKHYNIX|sopra|908.9#p": {
@@ -192,7 +194,8 @@
  },
  "XPL|sotto|0.02295": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "SNDK|sopra|87.93": [
   "alert",
