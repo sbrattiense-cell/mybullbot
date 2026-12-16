@@ -145,5 +145,15 @@
  ],
  "SPCX|sopra|147.52": [
   "alert"
+ ],
+ "BTW|sotto|3.3283": [
+  "alert"
+ ],
+ "XPL|sotto|0.022565": [
+  "alert",
+  "anticipo"
+ ],
+ "SNDK|sotto|88.065": [
+  "alert"
  ]
 }

@@ -1,39 +1,6 @@
 {
  "attesa": [],
- "aperti": [
-  {
-   "sym": "RIVER",
-   "tec": "ZONA",
-   "v": -1,
-   "entrata": 0.7957,
-   "stop": 0.8066031,
-   "stop_iniziale": 0.8066031,
-   "t_entrata": 1797441552,
-   "t_ultimo": 1797441552,
-   "pareggio": false,
-   "size": 837.9,
-   "rischio_usdt": 11.48,
-   "tf": "30m",
-   "target": 0.763,
-   "nome_target": "5 tocchi daily, fintato 3x",
-   "livello": 0.8062,
-   "zona": [
-    0.802,
-    0.8062
-   ],
-   "id": "RIVER-1797441552",
-   "nome_livello": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
-   "conferme": [
-    "6 tocchi 1H 0,802"
-   ],
-   "pulizia": 0.0,
-   "stile": 78,
-   "titolo": "FINTA confermata (30M chiusa)",
-   "motivo_5m": "La 30M ha bucato 0,8062 e ha richiuso a 0,7957. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,8062 non era finta: si pensa alla rottura.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 3.0
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "sym": "PIEVERSE",
@@ -1180,6 +1147,43 @@
    "motivo": "stop",
    "pnl": -1.19,
    "pnl_usdt": -12.8
+  },
+  {
+   "sym": "RIVER",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.7957,
+   "stop": 0.8066031,
+   "stop_iniziale": 0.8066031,
+   "t_entrata": 1797441552,
+   "t_ultimo": 1797441900,
+   "pareggio": false,
+   "size": 837.9,
+   "rischio_usdt": 11.48,
+   "tf": "30m",
+   "target": 0.763,
+   "nome_target": "5 tocchi daily, fintato 3x",
+   "livello": 0.8062,
+   "zona": [
+    0.802,
+    0.8062
+   ],
+   "id": "RIVER-1797441552",
+   "nome_livello": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
+   "conferme": [
+    "6 tocchi 1H 0,802"
+   ],
+   "pulizia": 0.0,
+   "stile": 78,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,8062 e ha richiuso a 0,7957. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,8062 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 3.0,
+   "uscita": 0.8066031,
+   "t_uscita": 1797442200,
+   "motivo": "stop",
+   "pnl": -1.48,
+   "pnl_usdt": -12.4
   }
  ],
  "visti": {
@@ -3292,7 +3296,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1148.13,
+ "saldo": 1135.73,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {
