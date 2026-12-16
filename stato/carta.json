@@ -5,66 +5,33 @@
    "sym": "RIVER",
    "tec": "ZONA",
    "v": -1,
-   "entrata": 0.804,
-   "stop": 0.8180088,
-   "stop_iniziale": 0.8180088,
-   "t_entrata": 1797439254,
-   "t_ultimo": 1797439254,
+   "entrata": 0.7957,
+   "stop": 0.8066031,
+   "stop_iniziale": 0.8066031,
+   "t_entrata": 1797441552,
+   "t_ultimo": 1797441552,
    "pareggio": false,
-   "size": 666.29,
-   "rischio_usdt": 11.61,
+   "size": 837.9,
+   "rischio_usdt": 11.48,
    "tf": "30m",
    "target": 0.763,
    "nome_target": "5 tocchi daily, fintato 3x",
-   "livello": 0.8176,
+   "livello": 0.8062,
    "zona": [
-    0.8138,
-    0.8176
+    0.802,
+    0.8062
    ],
-   "id": "RIVER-1797439254",
-   "nome_livello": "6 tocchi daily",
+   "id": "RIVER-1797441552",
+   "nome_livello": "2 tocchi settimanale (prossimo = 3\u00b0 tocco), fintato 1x, ravvicinati",
    "conferme": [
-    "5 tocchi 1H, fintato 1x 0,8138",
-    "7 tocchi 30M, fintato 2x 0,8138"
+    "6 tocchi 1H 0,802"
    ],
    "pulizia": 0.0,
-   "stile": 77,
+   "stile": 78,
    "titolo": "FINTA confermata (30M chiusa)",
-   "motivo_5m": "La 30M ha bucato 0,8176 e ha richiuso a 0,804. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,8176 non era finta: si pensa alla rottura.",
+   "motivo_5m": "La 30M ha bucato 0,8062 e ha richiuso a 0,7957. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,8062 non era finta: si pensa alla rottura.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 2.93
-  },
-  {
-   "sym": "XPL",
-   "tec": "ZONA",
-   "v": -1,
-   "entrata": 0.0228,
-   "stop": 0.023046,
-   "stop_iniziale": 0.023046,
-   "t_entrata": 1797439288,
-   "t_ultimo": 1797439288,
-   "pareggio": false,
-   "size": 1075.98,
-   "rischio_usdt": 11.61,
-   "tf": "30m",
-   "target": 0.02182,
-   "nome_target": "minimo storico (ATL)",
-   "livello": 0.02295,
-   "zona": [
-    0.02295,
-    0.023
-   ],
-   "id": "XPL-1797439288",
-   "nome_livello": "4 tocchi daily, fintato 1x, ravvicinati",
-   "conferme": [
-    "2 tocchi 1H (prossimo = 3\u00b0 tocco) 0,023"
-   ],
-   "pulizia": 9.8,
-   "stile": 81,
-   "titolo": "INVERSIONE",
-   "motivo_5m": "La finta e' saltata: 5M chiusa a 0,02286 oltre 0,02295 con candela di forza 1M. Chiudi il trade della finta e inverti.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 3.98
+   "rr": 3.0
   }
  ],
  "chiusi": [
@@ -1138,6 +1105,81 @@
    "motivo": "pareggio",
    "pnl": 0.0,
    "pnl_usdt": 0.0
+  },
+  {
+   "sym": "RIVER",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.804,
+   "stop": 0.8031156,
+   "stop_iniziale": 0.8180088,
+   "t_entrata": 1797439254,
+   "t_ultimo": 1797440700,
+   "pareggio": true,
+   "size": 666.29,
+   "rischio_usdt": 11.61,
+   "tf": "30m",
+   "target": 0.763,
+   "nome_target": "5 tocchi daily, fintato 3x",
+   "livello": 0.8176,
+   "zona": [
+    0.8138,
+    0.8176
+   ],
+   "id": "RIVER-1797439254",
+   "nome_livello": "6 tocchi daily",
+   "conferme": [
+    "5 tocchi 1H, fintato 1x 0,8138",
+    "7 tocchi 30M, fintato 2x 0,8138"
+   ],
+   "pulizia": 0.0,
+   "stile": 77,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,8176 e ha richiuso a 0,804. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,8176 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 2.93,
+   "uscita": 0.8031156,
+   "t_uscita": 1797441000,
+   "motivo": "pareggio",
+   "pnl": -0.0,
+   "pnl_usdt": -0.0
+  },
+  {
+   "sym": "XPL",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.0228,
+   "stop": 0.023046,
+   "stop_iniziale": 0.023046,
+   "t_entrata": 1797439288,
+   "t_ultimo": 1797440100,
+   "pareggio": false,
+   "size": 1075.98,
+   "rischio_usdt": 11.61,
+   "tf": "30m",
+   "target": 0.02182,
+   "nome_target": "minimo storico (ATL)",
+   "livello": 0.02295,
+   "zona": [
+    0.02295,
+    0.023
+   ],
+   "id": "XPL-1797439288",
+   "nome_livello": "4 tocchi daily, fintato 1x, ravvicinati",
+   "conferme": [
+    "2 tocchi 1H (prossimo = 3\u00b0 tocco) 0,023"
+   ],
+   "pulizia": 9.8,
+   "stile": 81,
+   "titolo": "INVERSIONE",
+   "motivo_5m": "La finta e' saltata: 5M chiusa a 0,02286 oltre 0,02295 con candela di forza 1M. Chiudi il trade della finta e inverti.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 3.98,
+   "uscita": 0.023046,
+   "t_uscita": 1797440400,
+   "motivo": "stop",
+   "pnl": -1.19,
+   "pnl_usdt": -12.8
   }
  ],
  "visti": {
@@ -3250,7 +3292,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1160.93,
+ "saldo": 1148.13,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {
