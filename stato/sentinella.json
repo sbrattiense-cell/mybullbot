@@ -93,10 +93,12 @@
   "rottura"
  ],
  "UNITREE|sopra|116.46": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "PUMP|sopra|0.002283": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "BTW|sotto|3.3283#p": {
   "confermato": true,
@@ -145,7 +147,8 @@
   "rottura"
  ],
  "SPCX|sopra|147.52": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "BTW|sotto|3.3283": [
   "alert"
@@ -174,6 +177,9 @@
   "alert"
  ],
  "SKHYNIX|sopra|908.9": [
+  "alert"
+ ],
+ "VVV|sopra|25.183": [
   "alert"
  ]
 }

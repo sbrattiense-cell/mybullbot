@@ -1,6 +1,40 @@
 {
  "attesa": [],
- "aperti": [],
+ "aperti": [
+  {
+   "sym": "UNITREE",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 116.82,
+   "stop": 115.76301000000001,
+   "stop_iniziale": 115.76301000000001,
+   "t_entrata": 1797450926,
+   "t_ultimo": 1797450926,
+   "pareggio": false,
+   "size": 1255.22,
+   "rischio_usdt": 11.36,
+   "tf": "30m",
+   "target": 125.95,
+   "nome_target": "2 tocchi mensile (prossimo = 3\u00b0 tocco), ravvicinati",
+   "livello": 116.46,
+   "zona": [
+    115.995,
+    116.46
+   ],
+   "id": "UNITREE-1797450926",
+   "nome_livello": "3 tocchi daily, fintato 1x",
+   "conferme": [
+    "doppio massimo 4H (fintato) 116,00",
+    "3 tocchi 30M, fintato 1x 116,23"
+   ],
+   "pulizia": 5.7,
+   "stile": 70,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 116,69 oltre 116,46 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 8.64
+  }
+ ],
  "chiusi": [
   {
    "sym": "PIEVERSE",
