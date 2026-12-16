@@ -147,6 +147,7 @@
  },
  "RIVER|sopra|0.8176": [
   "alert",
+  "anticipo",
   "rottura"
  ],
  "SKHYNIX|sopra|908.9#p": {
@@ -190,7 +191,8 @@
   "stile": 72
  },
  "XPL|sotto|0.02295": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "SNDK|sopra|87.93": [
   "alert",
