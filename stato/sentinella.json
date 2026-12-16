@@ -146,7 +146,8 @@
   "stile": 87
  },
  "RIVER|sopra|0.8176": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "SKHYNIX|sopra|908.9#p": {
   "confermato": true,
@@ -187,5 +188,12 @@
   "pulizia": 0.0,
   "pulizia_txt": "0/10 \u00b7 livello attraversato 14 volte in chiusura in 60 giorni \u00b7 6 incroci EMA10 daily in 30 giorni",
   "stile": 72
- }
+ },
+ "XPL|sotto|0.02295": [
+  "alert"
+ ],
+ "SNDK|sopra|87.93": [
+  "alert",
+  "rottura"
+ ]
 }
