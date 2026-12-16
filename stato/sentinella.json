@@ -22,5 +22,12 @@
  ],
  "SKHY|sopra|123.43": [
   "alert"
+ ],
+ "DOT|sopra|0.55455": [
+  "alert"
+ ],
+ "RIVER|sotto|0.8062": [
+  "alert",
+  "rottura"
  ]
 }
