@@ -11,6 +11,15 @@
   "alert"
  ],
  "OKB|sotto|78.975": [
-  "alert"
+  "alert",
+  "rottura"
+ ],
+ "PI|sotto|0.052085": [
+  "alert",
+  "finta"
+ ],
+ "PONS|sotto|0.1396": [
+  "alert",
+  "finta"
  ]
 }

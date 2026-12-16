@@ -9,7 +9,7 @@
    "stop": 0.79931978,
    "stop_iniziale": 0.8090148,
    "t_entrata": 1797409029,
-   "t_ultimo": 1797412500,
+   "t_ultimo": 1797415800,
    "pareggio": true,
    "size": 1034.9,
    "rischio_usdt": 11.4,
@@ -33,7 +33,41 @@
    "titolo": "ROTTURA confermata",
    "motivo_5m": "5M chiusa a 0,7996 oltre 0,8028 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 3.62
+   "rr": 3.62,
+   "armato": true
+  },
+  {
+   "sym": "PONS",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.13994,
+   "stop": 0.13925034,
+   "stop_iniziale": 0.13925034,
+   "t_entrata": 1797416018,
+   "t_ultimo": 1797416018,
+   "pareggio": false,
+   "size": 2313.23,
+   "rischio_usdt": 11.4,
+   "tf": "30m",
+   "target": 0.1502,
+   "nome_target": "3 tocchi daily, fintato 2x",
+   "livello": 0.1396,
+   "zona": [
+    0.13932,
+    0.13962
+   ],
+   "id": "PONS-1797416018",
+   "nome_livello": "4 tocchi daily",
+   "conferme": [
+    "9 tocchi 1H, fintato 2x 0,1393",
+    "10 tocchi 30M, fintato 1x 0,1396"
+   ],
+   "pulizia": 0.0,
+   "stile": 79,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,1393 e ha richiuso a 0,1399. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,1393 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 14.88
   }
  ],
  "chiusi": [
