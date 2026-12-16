@@ -238,6 +238,10 @@ def ricorda_messaggio(r, tid):
 
 def main():
     if not B.IMP['sentinella_attiva']: print('sentinella spenta da impostazioni'); return
+    try:
+        if time.time() - int((ST / 'motore_vivo.txt').read_text().strip()) < 20 * 60:
+            print('il motore a 1 minuto e\' acceso: la sentinella non apre trade'); return
+    except Exception: pass
     catalogo('--no-send' not in sys.argv and bool(os.environ.get('TELEGRAM_TOKEN', '').strip()))
     st = carica('trigger.json', None)
     if not st: print('nessun trigger ancora: aspetto il primo giro del bot'); return

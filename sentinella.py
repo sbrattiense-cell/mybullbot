@@ -236,7 +236,12 @@ def ricorda_messaggio(r, tid):
     except Exception as e: print('messaggio non ricordato', e)
 
 
+SOLO_TECNICHE_BULL = True     # i trade li apre solo motore.py con le tecniche ricostruite dai trade di Bull
+
+
 def main():
+    if SOLO_TECNICHE_BULL:
+        print('sentinella: niente avvisi di zone ne\' catalogo vecchio; operano solo le tecniche di Bull (motore.py)'); return
     if not B.IMP['sentinella_attiva']: print('sentinella spenta da impostazioni'); return
     try:
         if time.time() - int((ST / 'motore_vivo.txt').read_text().strip()) < 20 * 60:
