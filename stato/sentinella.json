@@ -1,6 +1,7 @@
 {
  "BTW|sotto|3.2059": [
-  "alert"
+  "alert",
+  "finta"
  ],
  "HYPE|sotto|61.33965475": [
   "alert",
@@ -11,7 +12,8 @@
   "rottura"
  ],
  "SPCX|sopra|148.9": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "PONS|sopra|0.1396": [
   "alert",
@@ -66,7 +68,8 @@
   "rottura"
  ],
  "HYPE|sopra|62.2225": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "SKHYNIX|sopra|839.5": [
   "alert",

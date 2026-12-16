@@ -6,11 +6,11 @@
    "tec": "ZONA",
    "v": 1,
    "entrata": 0.14119,
-   "stop": 0.13891162,
+   "stop": 0.14134530900000003,
    "stop_iniziale": 0.13891162,
    "t_entrata": 1797388279,
-   "t_ultimo": 1797388279,
-   "pareggio": false,
+   "t_ultimo": 1797390900,
+   "pareggio": true,
    "size": 682.65,
    "rischio_usdt": 11.02,
    "tf": "30m",
@@ -32,7 +32,41 @@
    "titolo": "ROTTURA confermata",
    "motivo_5m": "5M chiusa a 0,1403 oltre 0,1401 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 3.56
+   "rr": 3.56,
+   "armato": true
+  },
+  {
+   "sym": "HYPE",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 62.819,
+   "stop": 62.098054999999995,
+   "stop_iniziale": 62.098054999999995,
+   "t_entrata": 1797391005,
+   "t_ultimo": 1797391005,
+   "pareggio": false,
+   "size": 959.86,
+   "rischio_usdt": 11.02,
+   "tf": "30m",
+   "target": 64.364,
+   "nome_target": "9 tocchi daily, fintato 2x",
+   "livello": 62.2225,
+   "zona": [
+    62.2225,
+    62.255
+   ],
+   "id": "HYPE-1797391005",
+   "nome_livello": "doppio massimo daily (fintato)",
+   "conferme": [
+    "14 tocchi 4H, fintato 7x 62,26",
+    "7 tocchi 1H, fintato 1x 62,23"
+   ],
+   "pulizia": 0.0,
+   "stile": 57,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 62,32 oltre 62,26 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 2.14
   }
  ],
  "chiusi": [
