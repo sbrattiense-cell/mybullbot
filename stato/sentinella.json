@@ -16,10 +16,24 @@
  ],
  "PI|sotto|0.052085": [
   "alert",
-  "finta"
+  "finta",
+  "rottura"
  ],
  "PONS|sotto|0.1396": [
   "alert",
   "finta"
+ ],
+ "RIVER|sopra|0.8062": [
+  "alert",
+  "rottura"
+ ],
+ "ENA|sopra|0.0987": [
+  "alert",
+  "rottura"
+ ],
+ "MINIMAX|sotto|25.62": [
+  "alert",
+  "finta",
+  "rottura"
  ]
 }
