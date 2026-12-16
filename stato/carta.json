@@ -9,7 +9,7 @@
    "stop": 115.76301000000001,
    "stop_iniziale": 115.76301000000001,
    "t_entrata": 1797450926,
-   "t_ultimo": 1797450926,
+   "t_ultimo": 1797453000,
    "pareggio": false,
    "size": 1255.22,
    "rischio_usdt": 11.36,
@@ -33,6 +33,39 @@
    "motivo_5m": "5M chiusa a 116,69 oltre 116,46 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa prima del target",
    "rr": 8.64
+  },
+  {
+   "sym": "SKHYNIX",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 913.4,
+   "stop": 906.1356770627228,
+   "stop_iniziale": 906.1356770627228,
+   "t_entrata": 1797453271,
+   "t_ultimo": 1797453271,
+   "pareggio": false,
+   "size": 1428.04,
+   "rischio_usdt": 11.36,
+   "tf": "30m",
+   "target": 928.3,
+   "nome_target": "10 tocchi daily",
+   "livello": 908.9,
+   "zona": [
+    907.9515802231692,
+    908.9
+   ],
+   "id": "SKHYNIX-1797453271",
+   "nome_livello": "4 tocchi settimanale, fintato 1x",
+   "conferme": [
+    "EMA60 4H 907,95",
+    "6 tocchi 1H, fintato 1x 908,10"
+   ],
+   "pulizia": 0.0,
+   "stile": 72,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 909,10 oltre 908,90 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 2.05
   }
  ],
  "chiusi": [

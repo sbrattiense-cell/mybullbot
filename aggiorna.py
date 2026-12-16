@@ -21,7 +21,7 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 ST = QUI / 'stato'; BK = QUI / 'backup'
-FILE_OK = {'bullbot.py', 'sentinella.py', 'analisi_bull.py', 'aggiorna.py', 'tecniche_live.py', 'grafico_live.py', 'avvia.py', 'alto_basso.py', 'zone_carta.py', 'bull_stile.py', 'modello_stile.json', 'impostazioni.json'}
+FILE_OK = {'bullbot.py', 'sentinella.py', 'analisi_bull.py', 'aggiorna.py', 'tecniche_live.py', 'grafico_live.py', 'avvia.py', 'alto_basso.py', 'zone_carta.py', 'bull_stile.py', 'modello_stile.json', 'impostazioni.json', 'motore.py', 'conformazioni.py', 'tecniche_bull.py'}
 TOK = os.environ.get('TELEGRAM_TOKEN', '').strip()
 
 # copia dei valori di partenza: aggiorna.py non importa il bot, cosi' /ripristina funziona anche se un file nuovo e' rotto
@@ -203,7 +203,25 @@ def manda_file(cid, nome, dati, cap):
                                                   headers={'Content-Type': f'multipart/form-data; boundary={b}'}), timeout=60).read()
 
 
+def conto_motore():
+    try: s = json.loads((ST / 'motore.json').read_text())
+    except Exception: return None
+    p = s.get('partenza', 1000.0); ch = s.get('chiusi', []); vinti = sum(1 for t in ch if t['pnl'] > 0)
+    r = [f"💰 <b>Conto simulato – Motore Bull</b>: {s['saldo']:.2f} USDT ({(s['saldo'] / p - 1) * 100:+.2f}% da {p:.0f})",
+         f"Trade chiusi: {len(ch)} · vinti {vinti} · totale {sum(t['pnl_usdt'] for t in ch):+.2f} USDT"]
+    ap = s.get('aperti', [])
+    r.append(f"\n<b>Aperti ({len(ap)})</b>" if ap else '\nNessun trade aperto')
+    for t in ap: r.append(f"• {t['conf']} {'LONG' if t['lato'] == 'long' else 'SHORT'} {t['sym']} entrata {t['entrata']:.6g} stop {t['stop']:.6g}")
+    if ch:
+        r.append('\n<b>Ultimi chiusi</b>')
+        for t in ch[-10:]: r.append(f"• {t['sym']} {t['conf']} {t['pnl']:+.2f}% = {t['pnl_usdt']:+.2f} USDT ({t['motivo_uscita']})")
+    return '\n'.join(r)
+
+
 def conto():
+    if (ST / 'motore.json').exists():
+        x = conto_motore()
+        if x: return x
     try: st = json.loads((ST / 'carta.json').read_text())
     except Exception: return 'Il conto simulato parte al primo giro della sentinella.'
     if 'saldo' not in st: return 'Il conto simulato parte al primo giro della sentinella.'
@@ -239,6 +257,12 @@ def bottoni_tf(sym, tf=None):
 
 
 def aperti():
+    if (ST / 'motore.json').exists():
+        try: am = json.loads((ST / 'motore.json').read_text()).get('aperti', [])
+        except Exception: am = []
+        if not am: return ['Nessun trade aperto in questo momento.']
+        return [dict(text=f"{'🟢 LONG' if t['lato'] == 'long' else '🔴 SHORT'} <b>{t['sym']}</b> · {t['conf']}\nEntrata {t['entrata']:.6g} · stop {t['stop']:.6g}"
+                          + (f" · target {t['target']:.6g}" if t.get('target') else '') + f" · size {t.get('size', 0):.0f} USDT", kb=bottoni_tf(t['sym'])) for t in am]
     try: ap = json.loads((ST / 'carta.json').read_text()).get('aperti', [])
     except Exception: ap = []
     if not ap: return ['Nessun trade aperto in questo momento.']
@@ -270,8 +294,15 @@ AIUTO = ('<b>Comandi MyBullBot</b>\n'
          '<i>Usa i tasti qui sotto. Per un grafico scrivi solo il nome della moneta (es. ADA, oppure ADA 4h).</i>')
 
 
+def motore_vivo():
+    try: return time.time() - int((ST / 'motore_vivo.txt').read_text().strip()) < 20 * 60
+    except Exception: return False
+
+
 def main():
     if not TOK: print('niente TELEGRAM_TOKEN: salto gli aggiornamenti'); return
+    if os.environ.get('MOTORE') != '1' and motore_vivo():
+        print('il motore a 1 minuto e\' acceso e legge lui i comandi'); return
     cid = mia_chat()
     if not cid: print('chat non ancora nota: la impara il primo giro del bot'); return
     ST.mkdir(exist_ok=True); fo = ST / 'aggiorna.json'

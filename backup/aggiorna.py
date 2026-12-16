@@ -48,8 +48,13 @@ def tg(metodo, campi=None):
 
 def scarica(file_id):
     p = tg('getFile', {'file_id': file_id})['result']['file_path']
-    with urllib.request.urlopen(f'https://api.telegram.org/file/bot{TOK}/{p}', timeout=60) as r:
-        return r.read()
+    for prova in range(3):                                 # a volte il download da Telegram si interrompe: riprovo
+        try:
+            with urllib.request.urlopen(f'https://api.telegram.org/file/bot{TOK}/{p}', timeout=90) as r:
+                return r.read()
+        except Exception:
+            if prova == 2: raise
+            time.sleep(3)
 
 
 def mia_chat():
@@ -363,7 +368,10 @@ def main():
                     risposte.append(f'↩️ {nome} riportato alla versione precedente')
                 else: risposte.append(f'⚠️ nessun backup di {nome}')
         except Exception as e:
-            risposte.append(f'❌ non fatto: {str(e)[:200]}')
+            import html, traceback
+            try: ST.mkdir(exist_ok=True); (ST / 'ultimo_errore.txt').write_text(time.strftime('%d/%m %H:%M ') + traceback.format_exc())
+            except Exception: pass
+            risposte.append(f'❌ non fatto: {html.escape(str(e)[:200])}')
     fo.write_text(json.dumps({'offset': off}))
     for r in risposte:
         if isinstance(r, tuple):
@@ -371,7 +379,11 @@ def main():
             except Exception as e: r = f'❌ grafico non mandato: {str(e)[:150]}'
         if isinstance(r, dict):
             tg('sendMessage', {'chat_id': cid, 'text': r['text'], 'parse_mode': 'HTML', 'reply_markup': r['kb']}); time.sleep(0.3); continue
-        tg('sendMessage', {'chat_id': cid, 'text': r, 'parse_mode': 'HTML'}); time.sleep(0.3)
+        try: tg('sendMessage', {'chat_id': cid, 'text': r, 'parse_mode': 'HTML'})
+        except Exception:                                  # se l'HTML non piace a Telegram, lo mando come testo semplice
+            try: tg('sendMessage', {'chat_id': cid, 'text': r})
+            except Exception as e: print('risposta non mandata', e)
+        time.sleep(0.3)
 
 
 if __name__ == '__main__':

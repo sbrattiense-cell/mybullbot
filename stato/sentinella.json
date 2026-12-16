@@ -151,7 +151,8 @@
   "rottura"
  ],
  "BTW|sotto|3.3283": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "XPL|sotto|0.022565": [
   "alert",
@@ -177,9 +178,11 @@
   "alert"
  ],
  "SKHYNIX|sopra|908.9": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "VVV|sopra|25.183": [
-  "alert"
+  "alert",
+  "finta"
  ]
 }
