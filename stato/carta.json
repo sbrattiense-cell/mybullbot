@@ -9,7 +9,7 @@
    "stop": 0.80001901,
    "stop_iniziale": 0.8066031,
    "t_entrata": 1797421748,
-   "t_ultimo": 1797424200,
+   "t_ultimo": 1797427800,
    "pareggio": true,
    "size": 1650.33,
    "rischio_usdt": 11.75,
@@ -35,6 +35,38 @@
    "spazio": "nessuna EMA daily in testa prima del target",
    "rr": 6.65,
    "armato": true
+  },
+  {
+   "sym": "INIT",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.16925,
+   "stop": 0.16667662,
+   "stop_iniziale": 0.16667662,
+   "t_entrata": 1797428127,
+   "t_ultimo": 1797428127,
+   "pareggio": false,
+   "size": 763.54,
+   "rischio_usdt": 11.61,
+   "tf": "30m",
+   "target": 0.18659,
+   "nome_target": "4 tocchi daily, fintato 3x",
+   "livello": 0.16768,
+   "zona": [
+    0.16676,
+    0.16768
+   ],
+   "id": "INIT-1797428127",
+   "nome_livello": "6 tocchi daily, fintato 1x",
+   "conferme": [
+    "16 tocchi 30M, fintato 2x 0,1668"
+   ],
+   "pulizia": 1.9,
+   "stile": 80,
+   "titolo": "ANTICIPO 1M (finta in formazione)",
+   "motivo_5m": "Ha bucato 0,1668 e le ultime 3 candele 1M hanno richiuso dentro. La 30M non e' ancora chiusa: entrata anticipata, mezza size.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 6.74
   }
  ],
  "chiusi": [
