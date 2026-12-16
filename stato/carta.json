@@ -2,40 +2,6 @@
  "attesa": [],
  "aperti": [
   {
-   "sym": "PONS",
-   "tec": "ZONA",
-   "v": 1,
-   "entrata": 0.14119,
-   "stop": 0.14134530900000003,
-   "stop_iniziale": 0.13891162,
-   "t_entrata": 1797388279,
-   "t_ultimo": 1797396300,
-   "pareggio": true,
-   "size": 682.65,
-   "rischio_usdt": 11.02,
-   "tf": "30m",
-   "target": 0.14929,
-   "nome_target": "massimo di ieri",
-   "livello": 0.1396,
-   "zona": [
-    0.13919,
-    0.14015
-   ],
-   "id": "PONS-1797388279",
-   "nome_livello": "4 tocchi daily, fintato 1x",
-   "conferme": [
-    "6 tocchi 4H, fintato 3x 0,1392",
-    "15 tocchi 30M, fintato 8x 0,1401"
-   ],
-   "pulizia": 0.0,
-   "stile": 79,
-   "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 0,1403 oltre 0,1401 con candela di forza 1M.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 3.56,
-   "armato": true
-  },
-  {
    "sym": "HYPE",
    "tec": "ZONA",
    "v": 1,
@@ -43,7 +9,7 @@
    "stop": 62.88810090000001,
    "stop_iniziale": 62.098054999999995,
    "t_entrata": 1797391005,
-   "t_ultimo": 1797396300,
+   "t_ultimo": 1797398700,
    "pareggio": true,
    "size": 959.86,
    "rischio_usdt": 11.02,
@@ -867,6 +833,45 @@
    "motivo": "stop",
    "pnl": -1.26,
    "pnl_usdt": -18.15
+  },
+  {
+   "sym": "PONS",
+   "tec": "ZONA",
+   "v": 1,
+   "entrata": 0.14119,
+   "stop": 0.14134530900000003,
+   "stop_iniziale": 0.13891162,
+   "t_entrata": 1797388279,
+   "t_ultimo": 1797398400,
+   "pareggio": true,
+   "size": 682.65,
+   "rischio_usdt": 11.02,
+   "tf": "30m",
+   "target": 0.14929,
+   "nome_target": "massimo di ieri",
+   "livello": 0.1396,
+   "zona": [
+    0.13919,
+    0.14015
+   ],
+   "id": "PONS-1797388279",
+   "nome_livello": "4 tocchi daily, fintato 1x",
+   "conferme": [
+    "6 tocchi 4H, fintato 3x 0,1392",
+    "15 tocchi 30M, fintato 8x 0,1401"
+   ],
+   "pulizia": 0.0,
+   "stile": 79,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,1403 oltre 0,1401 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 3.56,
+   "armato": true,
+   "uscita": 0.14929,
+   "t_uscita": 1797398700,
+   "motivo": "\ud83c\udfaf target preso (massimo di ieri)",
+   "pnl": 5.63,
+   "pnl_usdt": 38.43
   }
  ],
  "visti": {
@@ -2979,7 +2984,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1101.59,
+ "saldo": 1140.02,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {
