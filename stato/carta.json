@@ -2,70 +2,37 @@
  "attesa": [],
  "aperti": [
   {
-   "sym": "SKHYNIX",
+   "sym": "PONS",
    "tec": "ZONA",
-   "v": -1,
-   "entrata": 846.3,
-   "stop": 845.36907,
-   "stop_iniziale": 852.702,
-   "t_entrata": 1797368965,
-   "t_ultimo": 1797385800,
-   "pareggio": true,
-   "size": 1480.22,
-   "rischio_usdt": 11.2,
-   "tf": "30m",
-   "target": 815.5,
-   "nome_target": "5 tocchi daily, fintato 1x",
-   "livello": 847.2,
-   "zona": [
-    847.2,
-    851.0
-   ],
-   "id": "SKHYNIX-1797368965",
-   "nome_livello": "5 tocchi daily, fintato 1x",
-   "conferme": [
-    "3 tocchi 4H, fintato 1x 851,00",
-    "2 tocchi 30M (prossimo = 3\u00b0 tocco), ravvicinati 849,40"
-   ],
-   "pulizia": 0.0,
-   "stile": 87,
-   "titolo": "ROTTURA confermata",
-   "motivo_5m": "5M chiusa a 845,60 oltre 847,20 con candela di forza 1M.",
-   "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 4.81,
-   "armato": true
-  },
-  {
-   "sym": "RIVER",
-   "tec": "ZONA",
-   "v": -1,
-   "entrata": 0.8117,
-   "stop": 0.8180088,
-   "stop_iniziale": 0.8180088,
-   "t_entrata": 1797385887,
-   "t_ultimo": 1797385887,
+   "v": 1,
+   "entrata": 0.14119,
+   "stop": 0.13891162,
+   "stop_iniziale": 0.13891162,
+   "t_entrata": 1797388279,
+   "t_ultimo": 1797388279,
    "pareggio": false,
-   "size": 1440.67,
-   "rischio_usdt": 11.2,
+   "size": 682.65,
+   "rischio_usdt": 11.02,
    "tf": "30m",
-   "target": 0.763,
-   "nome_target": "5 tocchi daily, fintato 3x",
-   "livello": 0.8176,
+   "target": 0.14929,
+   "nome_target": "massimo di ieri",
+   "livello": 0.1396,
    "zona": [
-    0.8161,
-    0.8176
+    0.13919,
+    0.14015
    ],
-   "id": "RIVER-1797385887",
-   "nome_livello": "6 tocchi daily",
+   "id": "PONS-1797388279",
+   "nome_livello": "4 tocchi daily, fintato 1x",
    "conferme": [
-    "4 tocchi 30M 0,8161"
+    "6 tocchi 4H, fintato 3x 0,1392",
+    "15 tocchi 30M, fintato 8x 0,1401"
    ],
    "pulizia": 0.0,
-   "stile": 77,
-   "titolo": "FINTA confermata (30M chiusa)",
-   "motivo_5m": "La 30M ha bucato 0,8176 e ha richiuso a 0,8117. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,8176 non era finta: si pensa alla rottura.",
+   "stile": 79,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 0,1403 oltre 0,1401 con candela di forza 1M.",
    "spazio": "nessuna EMA daily in testa prima del target",
-   "rr": 7.72
+   "rr": 3.56
   }
  ],
  "chiusi": [
@@ -790,6 +757,82 @@
    "motivo": "stop",
    "pnl": -1.26,
    "pnl_usdt": -12.38
+  },
+  {
+   "sym": "SKHYNIX",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 846.3,
+   "stop": 845.36907,
+   "stop_iniziale": 852.702,
+   "t_entrata": 1797368965,
+   "t_ultimo": 1797386100,
+   "pareggio": true,
+   "size": 1480.22,
+   "rischio_usdt": 11.2,
+   "tf": "30m",
+   "target": 815.5,
+   "nome_target": "5 tocchi daily, fintato 1x",
+   "livello": 847.2,
+   "zona": [
+    847.2,
+    851.0
+   ],
+   "id": "SKHYNIX-1797368965",
+   "nome_livello": "5 tocchi daily, fintato 1x",
+   "conferme": [
+    "3 tocchi 4H, fintato 1x 851,00",
+    "2 tocchi 30M (prossimo = 3\u00b0 tocco), ravvicinati 849,40"
+   ],
+   "pulizia": 0.0,
+   "stile": 87,
+   "titolo": "ROTTURA confermata",
+   "motivo_5m": "5M chiusa a 845,60 oltre 847,20 con candela di forza 1M.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 4.81,
+   "armato": true,
+   "uscita": 845.36907,
+   "t_uscita": 1797386400,
+   "motivo": "pareggio",
+   "pnl": -0.0,
+   "pnl_usdt": -0.0
+  },
+  {
+   "sym": "RIVER",
+   "tec": "ZONA",
+   "v": -1,
+   "entrata": 0.8117,
+   "stop": 0.8180088,
+   "stop_iniziale": 0.8180088,
+   "t_entrata": 1797385887,
+   "t_ultimo": 1797385887,
+   "pareggio": false,
+   "size": 1440.67,
+   "rischio_usdt": 11.2,
+   "tf": "30m",
+   "target": 0.763,
+   "nome_target": "5 tocchi daily, fintato 3x",
+   "livello": 0.8176,
+   "zona": [
+    0.8161,
+    0.8176
+   ],
+   "id": "RIVER-1797385887",
+   "nome_livello": "6 tocchi daily",
+   "conferme": [
+    "4 tocchi 30M 0,8161"
+   ],
+   "pulizia": 0.0,
+   "stile": 77,
+   "titolo": "FINTA confermata (30M chiusa)",
+   "motivo_5m": "La 30M ha bucato 0,8176 e ha richiuso a 0,8117. Entra sul 3\u00b0 tocco 1M o sulla chiusura 5M che rientra. Se torna oltre 0,8176 non era finta: si pensa alla rottura.",
+   "spazio": "nessuna EMA daily in testa prima del target",
+   "rr": 7.72,
+   "uscita": 0.821,
+   "t_uscita": 1797386400,
+   "motivo": "stop",
+   "pnl": -1.26,
+   "pnl_usdt": -18.15
   }
  ],
  "visti": {
@@ -2902,7 +2945,7 @@
    "giorno": 1796947200
   }
  },
- "saldo": 1119.74,
+ "saldo": 1101.59,
  "partenza": 1000.0,
  "dal": 1797197809,
  "vol": {

@@ -7,13 +7,15 @@
   "finta"
  ],
  "UNITREE|sopra|109.26": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "SPCX|sopra|148.9": [
   "alert"
  ],
  "PONS|sopra|0.1396": [
-  "alert"
+  "alert",
+  "rottura"
  ],
  "RIVER|sopra|0.8176": [
   "alert",
@@ -60,6 +62,13 @@
   "stile": 68
  },
  "ZHIPU|sopra|55.36": [
+  "alert",
+  "rottura"
+ ],
+ "HYPE|sopra|62.2225": [
+  "alert"
+ ],
+ "SKHYNIX|sopra|839.5": [
   "alert",
   "rottura"
  ]
