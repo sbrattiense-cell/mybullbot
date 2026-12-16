@@ -1,33 +1,16 @@
 {
- "ORCL|sopra|109.95": [
-  "alert",
-  "rottura"
- ],
- "MU|sopra|770.195": [
-  "alert",
-  "finta",
-  "rottura"
- ],
- "BTW|sopra|3.2059": [
-  "non_conf"
- ],
  "PONS|sopra|0.1502": [
   "alert",
   "finta",
   "rottura"
  ],
- "MON|sopra|0.007254": [
-  "alert",
-  "rottura"
- ],
  "SKHY|sopra|123.43": [
   "alert"
  ],
- "DOT|sopra|0.55455": [
+ "ZEC|sopra|615.55": [
   "alert"
  ],
- "RIVER|sotto|0.8062": [
-  "alert",
-  "rottura"
+ "OKB|sotto|78.975": [
+  "alert"
  ]
 }
