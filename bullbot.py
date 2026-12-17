@@ -849,4 +849,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if os.environ.get('GITHUB_ACTIONS') and not os.environ.get('BULLBOT_FORZA'):
+        print('analisi zone spenta: operano solo le tecniche di Bull (motore.py)')
+    else:
+        main()
