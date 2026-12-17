@@ -1,7 +1,29 @@
 {
  "saldo": 871.2632854400066,
  "partenza": 1000.0,
- "aperti": [],
+ "aperti": [
+  {
+   "conf": "MU_3ROSSE_5M_TEST_EMA10",
+   "lato": "long",
+   "trigger": 2.3265815,
+   "stop": 2.3196017555,
+   "gestione": "tp_fisso",
+   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
+   "livello": "EMA10 5M 2.32357 testata",
+   "target": 2.4238326067,
+   "scade": 900000,
+   "livello_p": 2.3235714150686113,
+   "rischio": 0.30090270812437314,
+   "t_arm": 1797545640000,
+   "sym": "EGLD",
+   "id": "EGLD-1797545943",
+   "entrata": 2.3265815,
+   "t_entrata": 1797545943939,
+   "size": 2895.5,
+   "mfe": 0.146932312493675,
+   "mae": 0.2828828476457934
+  }
+ ],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
