@@ -1,29 +1,7 @@
 {
- "saldo": 894.1567366299342,
+ "saldo": 890.2130719520098,
  "partenza": 1000.0,
  "aperti": [
-  {
-   "conf": "BEAT_BAD_DAILY_RITEST_RIMANGIATO",
-   "lato": "long",
-   "trigger": 0.0003257,
-   "stop": 0.00032016309999999997,
-   "gestione": "tp_fisso",
-   "motivo": "Come BEAT: BAD daily 0.0003248 fintato, la 30M ricostruisce sopra la 10 e si forma un terzo tocco long (pavimento a 1M): entro in anticipo, verso 0.0003412",
-   "livello": "BAD daily 0.0003248 (3 tocchi) + finta 30M",
-   "target": 0.00033965,
-   "scade": 120000,
-   "limite": true,
-   "livello_p": 0.0003248,
-   "rischio": 1.729399796541209,
-   "t_arm": 1797535800000,
-   "sym": "NOT",
-   "id": "NOT-1797535818",
-   "entrata": 0.0003257,
-   "t_entrata": 1797535818709,
-   "size": 528.52,
-   "mfe": 1.5351550506601308,
-   "mae": 1.4737488486337158
-  },
   {
    "conf": "SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO",
    "lato": "short",
@@ -41,7 +19,9 @@
    "id": "AKE-1797543018",
    "entrata": 0.00059904009,
    "t_entrata": 1797543018607,
-   "size": 1060.89
+   "size": 1060.89,
+   "mfe": 2.0933640685049992,
+   "mae": 0.3438684713071627
   }
  ],
  "chiusi": [
@@ -405,6 +385,33 @@
    "motivo_uscita": "stop",
    "pnl": -0.34,
    "pnl_usdt": -10.22
+  },
+  {
+   "conf": "BEAT_BAD_DAILY_RITEST_RIMANGIATO",
+   "lato": "long",
+   "trigger": 0.0003257,
+   "stop": 0.00032016309999999997,
+   "gestione": "tp_fisso",
+   "motivo": "Come BEAT: BAD daily 0.0003248 fintato, la 30M ricostruisce sopra la 10 e si forma un terzo tocco long (pavimento a 1M): entro in anticipo, verso 0.0003412",
+   "livello": "BAD daily 0.0003248 (3 tocchi) + finta 30M",
+   "target": 0.00033965,
+   "scade": 120000,
+   "limite": true,
+   "livello_p": 0.0003248,
+   "rischio": 1.729399796541209,
+   "t_arm": 1797535800000,
+   "sym": "NOT",
+   "id": "NOT-1797535818",
+   "entrata": 0.0003257,
+   "t_entrata": 1797535818709,
+   "size": 528.52,
+   "mfe": 1.5351550506601308,
+   "mae": 1.4737488486337158,
+   "uscita": 0.0003234,
+   "t_uscita": 1797543060000,
+   "motivo_uscita": "tempo massimo",
+   "pnl": -0.746,
+   "pnl_usdt": -3.94
   }
  ],
  "pausa": {
@@ -429,6 +436,8 @@
   "ENAMU_3ROSSE_5M_TEST_EMA10": 1797542121581.6226,
   "ENAlong": 1797543921581.6226,
   "SKHYMU_3ROSSE_5M_TEST_EMA10": 1797535228555.0825,
-  "SKHYlong": 1797537028555.0825
+  "SKHYlong": 1797537028555.0825,
+  "NOTBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797546660000,
+  "NOTlong": 1797548460000
  }
 }
