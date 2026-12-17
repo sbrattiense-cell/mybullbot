@@ -1,29 +1,7 @@
 {
- "saldo": 880.7711509520099,
+ "saldo": 871.2632854400066,
  "partenza": 1000.0,
- "aperti": [
-  {
-   "conf": "SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO",
-   "lato": "short",
-   "trigger": 0.18378162,
-   "stop": 0.18498479999999998,
-   "gestione": "tp_fisso",
-   "motivo": "Come SKHYNIX: mega Viagra a 30M, massimo 0.1848 non rifatto, inversione: short, target prima della EMA10 30M",
-   "livello": "massimo 30M 0.1848 non rifatto",
-   "target": 0.1806110756110718,
-   "scade": 180000,
-   "livello_p": 0.1848,
-   "rischio": 0.6504210075638506,
-   "t_arm": 1797543840000,
-   "sym": "ARX",
-   "id": "ARX-1797543984",
-   "entrata": 0.18378162,
-   "t_entrata": 1797543984564,
-   "size": 1368.67,
-   "mfe": 1.5679587545261553,
-   "mae": 0.39088783742355915
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
@@ -438,6 +416,32 @@
    "motivo_uscita": "stop",
    "pnl": -0.89,
    "pnl_usdt": -9.44
+  },
+  {
+   "conf": "SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO",
+   "lato": "short",
+   "trigger": 0.18378162,
+   "stop": 0.18498479999999998,
+   "gestione": "tp_fisso",
+   "motivo": "Come SKHYNIX: mega Viagra a 30M, massimo 0.1848 non rifatto, inversione: short, target prima della EMA10 30M",
+   "livello": "massimo 30M 0.1848 non rifatto",
+   "target": 0.1806110756110718,
+   "scade": 180000,
+   "livello_p": 0.1848,
+   "rischio": 0.6504210075638506,
+   "t_arm": 1797543840000,
+   "sym": "ARX",
+   "id": "ARX-1797543984",
+   "entrata": 0.18378162,
+   "t_entrata": 1797543984564,
+   "size": 1368.67,
+   "mfe": 1.5679587545261553,
+   "mae": 0.39088783742355915,
+   "uscita": 0.18498479999999998,
+   "t_uscita": 1797544860464,
+   "motivo_uscita": "stop",
+   "pnl": -0.695,
+   "pnl_usdt": -9.51
   }
  ],
  "pausa": {
@@ -466,6 +470,8 @@
   "NOTBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797546660000,
   "NOTlong": 1797548460000,
   "AKESKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797548160000,
-  "AKEshort": 1797549960000
+  "AKEshort": 1797549960000,
+  "ARXSKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797548460464.6064,
+  "ARXshort": 1797550260464.6064
  }
 }
