@@ -1,5 +1,5 @@
 {
- "saldo": 967.2393020000001,
+ "saldo": 946.59239,
  "partenza": 1000.0,
  "aperti": [
   {
@@ -23,6 +23,26 @@
    "size": 578.24,
    "mfe": 0.12526264748666804,
    "mae": 1.3172781638920328
+  },
+  {
+   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
+   "lato": "short",
+   "trigger": 133.27519999999998,
+   "stop": 134.07485119999998,
+   "gestione": "minimi_crescenti_1m",
+   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+   "livello": "minimo del range 134.35",
+   "target": 123.94593599999999,
+   "scade": 300000,
+   "rischio": 0.5964214711729587,
+   "t_arm": 1797518220000,
+   "sym": "ANTHROPIC",
+   "id": "ANTHROPIC-1797518278",
+   "entrata": 133.27519999999998,
+   "t_entrata": 1797518278597,
+   "size": 1587.12,
+   "mfe": 0.326542372474381,
+   "mae": 0.393771684454447
   }
  ],
  "chiusi": [
@@ -101,6 +121,56 @@
    "motivo_uscita": "stop",
    "pnl": -0.64,
    "pnl_usdt": -10.73
+  },
+  {
+   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
+   "lato": "short",
+   "trigger": 148.25439999999998,
+   "stop": 149.14392639999997,
+   "gestione": "minimi_crescenti_1m",
+   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+   "livello": "minimo del range 149.45",
+   "target": 137.876592,
+   "scade": 300000,
+   "rischio": 0.5964214711729587,
+   "t_arm": 1797517800000,
+   "sym": "SPCX",
+   "id": "SPCX-1797517828",
+   "entrata": 148.25439999999998,
+   "t_entrata": 1797517828714,
+   "size": 1621.74,
+   "mfe": 1.5138842422214638,
+   "mae": 0.4894289815344566,
+   "uscita": 149.14392639999997,
+   "t_uscita": 1797518065226,
+   "motivo_uscita": "stop",
+   "pnl": -0.64,
+   "pnl_usdt": -10.38
+  },
+  {
+   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
+   "lato": "short",
+   "trigger": 27.33952,
+   "stop": 27.50355712,
+   "gestione": "minimi_crescenti_1m",
+   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+   "livello": "minimo del range 27.56",
+   "target": 25.4257536,
+   "scade": 300000,
+   "rischio": 0.5964214711729587,
+   "t_arm": 1797518040000,
+   "sym": "MINIMAX",
+   "id": "MINIMAX-1797518096",
+   "entrata": 27.33952,
+   "t_entrata": 1797518096910,
+   "size": 1604.34,
+   "mfe": 0.4005922561917674,
+   "mae": 0.6235661781918589,
+   "uscita": 27.50355712,
+   "t_uscita": 1797518100000,
+   "motivo_uscita": "stop",
+   "pnl": -0.64,
+   "pnl_usdt": -10.27
   }
  ],
  "pausa": {
@@ -109,6 +179,10 @@
   "MUSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797520078814.9075,
   "MUshort": 1797521878814.9075,
   "SKHYNIXSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797520080000,
-  "SKHYNIXshort": 1797521880000
+  "SKHYNIXshort": 1797521880000,
+  "SPCXSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797521665226.375,
+  "SPCXshort": 1797523465226.375,
+  "MINIMAXSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797521700000,
+  "MINIMAXshort": 1797523500000
  }
 }
