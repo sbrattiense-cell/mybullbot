@@ -1,0 +1,41 @@
+name: Motore Bull 1 minuto
+
+on:
+  schedule:
+    - cron: '0 * * * *'        # ogni ora prova a partire: se il motore sta gia' girando aspetta in coda e riparte appena finisce
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: motore
+  cancel-in-progress: false
+
+jobs:
+  motore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install matplotlib==3.9.2 numpy
+      - name: Motore Bull (conformazioni a 1 minuto + comandi Telegram)
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name bullbot; git config user.email bullbot@users.noreply.github.com
+          python motore.py
+      - name: Salva lo stato
+        if: always()
+        run: |
+          git add -A stato *.py *.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "motore: fine giro"
+            git pull --rebase -X theirs && git push
+          fi
