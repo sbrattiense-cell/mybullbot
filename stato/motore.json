@@ -1,5 +1,5 @@
 {
- "saldo": 904.3755726299343,
+ "saldo": 894.1567366299342,
  "partenza": 1000.0,
  "aperti": [
   {
@@ -21,7 +21,7 @@
    "entrata": 0.0003257,
    "t_entrata": 1797535818709,
    "size": 528.52,
-   "mfe": 0.7675775253300543,
+   "mfe": 1.01320233343567,
    "mae": 1.4737488486337158
   }
  ],
@@ -360,6 +360,32 @@
    "motivo_uscita": "stop",
    "pnl": -0.89,
    "pnl_usdt": -9.65
+  },
+  {
+   "conf": "MU_3ROSSE_5M_TEST_EMA10",
+   "lato": "long",
+   "trigger": 0.11839959250000001,
+   "stop": 0.11804439372250002,
+   "gestione": "tp_fisso",
+   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
+   "livello": "EMA10 5M 0.118166 testata",
+   "target": 0.12334869546650001,
+   "scade": 900000,
+   "livello_p": 0.11816648799465128,
+   "rischio": 0.30090270812437314,
+   "t_arm": 1797538380000,
+   "sym": "ENA",
+   "id": "ENA-1797538440",
+   "entrata": 0.11839959250000001,
+   "t_entrata": 1797538440000,
+   "size": 3005.54,
+   "mfe": 0.0,
+   "mae": 0.25303507695773053,
+   "uscita": 0.11804439372250002,
+   "t_uscita": 1797538521581,
+   "motivo_uscita": "stop",
+   "pnl": -0.34,
+   "pnl_usdt": -10.22
   }
  ],
  "pausa": {
@@ -381,8 +407,8 @@
   "WLDMU_3ROSSE_5M_TEST_EMA10": 1797528946218.56,
   "WLDlong": 1797530746218.56,
   "SNXXBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797528636239.7192,
-  "ENAMU_3ROSSE_5M_TEST_EMA10": 1797534697689.3613,
-  "ENAlong": 1797536497689.3613,
+  "ENAMU_3ROSSE_5M_TEST_EMA10": 1797542121581.6226,
+  "ENAlong": 1797543921581.6226,
   "SKHYMU_3ROSSE_5M_TEST_EMA10": 1797535228555.0825,
   "SKHYlong": 1797537028555.0825
  }
