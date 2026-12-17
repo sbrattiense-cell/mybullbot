@@ -1,5 +1,5 @@
 {
- "saldo": 935.3719819631978,
+ "saldo": 914.0273556299342,
  "partenza": 1000.0,
  "aperti": [],
  "chiusi": [
@@ -259,6 +259,58 @@
    "motivo_uscita": "target",
    "pnl": 2.716,
    "pnl_usdt": 14.63
+  },
+  {
+   "conf": "MU_3ROSSE_5M_TEST_EMA10",
+   "lato": "long",
+   "trigger": 0.11844960500000001,
+   "stop": 0.11809425618500001,
+   "gestione": "tp_fisso",
+   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
+   "livello": "EMA10 5M 0.118273 testata",
+   "target": 0.12340079848900003,
+   "scade": 900000,
+   "livello_p": 0.11827263582726455,
+   "rischio": 0.30090270812437314,
+   "t_arm": 1797531000000,
+   "sym": "ENA",
+   "id": "ENA-1797531037",
+   "entrata": 0.11844960500000001,
+   "t_entrata": 1797531037751,
+   "size": 3108.55,
+   "mfe": 0.050987928579404596,
+   "mae": 0.2276115652728561,
+   "uscita": 0.11809425618500001,
+   "t_uscita": 1797531097689,
+   "motivo_uscita": "stop",
+   "pnl": -0.34,
+   "pnl_usdt": -10.57
+  },
+  {
+   "conf": "MU_3ROSSE_5M_TEST_EMA10",
+   "lato": "long",
+   "trigger": 135.46385750000002,
+   "stop": 135.20236500000001,
+   "gestione": "tp_fisso",
+   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
+   "livello": "EMA10 5M 135.198 testata",
+   "target": 141.12624674350002,
+   "scade": 900000,
+   "livello_p": 135.1978492725421,
+   "rischio": 0.19340822921256606,
+   "t_arm": 1797531240000,
+   "sym": "SKHY",
+   "id": "SKHY-1797531359",
+   "entrata": 135.46385750000002,
+   "t_entrata": 1797531359946,
+   "size": 4624.01,
+   "mfe": 0.01191646266236468,
+   "mae": 0.1504884799253703,
+   "uscita": 135.20236500000001,
+   "t_uscita": 1797531628555,
+   "motivo_uscita": "stop",
+   "pnl": -0.233,
+   "pnl_usdt": -10.78
   }
  ],
  "pausa": {
@@ -279,6 +331,10 @@
   "INITshort": 1797530160000,
   "WLDMU_3ROSSE_5M_TEST_EMA10": 1797528946218.56,
   "WLDlong": 1797530746218.56,
-  "SNXXBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797528636239.7192
+  "SNXXBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797528636239.7192,
+  "ENAMU_3ROSSE_5M_TEST_EMA10": 1797534697689.3613,
+  "ENAlong": 1797536497689.3613,
+  "SKHYMU_3ROSSE_5M_TEST_EMA10": 1797535228555.0825,
+  "SKHYlong": 1797537028555.0825
  }
 }
