@@ -1,5 +1,5 @@
 {
- "saldo": 1000.0,
+ "saldo": 988.700678,
  "partenza": 1000.0,
  "aperti": [
   {
@@ -42,7 +42,7 @@
    "t_entrata": 1797514465895,
    "size": 578.24,
    "mfe": 0.12526264748666804,
-   "mae": 0.15758849199936087
+   "mae": 0.6586390819460219
   },
   {
    "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
@@ -61,10 +61,40 @@
    "entrata": 913.3344000000001,
    "t_entrata": 1797514724416,
    "size": 1676.67,
-   "mfe": 0.025664203603859015,
-   "mae": 0.33564924303737254
+   "mfe": 0.2555909423755498,
+   "mae": 0.3684959200047633
   }
  ],
- "chiusi": [],
- "pausa": {}
+ "chiusi": [
+  {
+   "conf": "MU_3ROSSE_5M_TEST_EMA10",
+   "lato": "long",
+   "trigger": 0.963740875,
+   "stop": 0.9608496523750001,
+   "gestione": "tp_fisso",
+   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
+   "livello": "EMA10 5M 0.968008 testata",
+   "target": 1.0040252435750001,
+   "scade": 900000,
+   "livello_p": 0.9680076494656423,
+   "rischio": 0.30090270812437314,
+   "t_arm": 1797515160000,
+   "sym": "RIVER",
+   "id": "RIVER-1797515233",
+   "entrata": 0.963740875,
+   "t_entrata": 1797515233936,
+   "size": 3323.33,
+   "mfe": 0.8881147642513243,
+   "mae": 0.33628074558942345,
+   "uscita": 0.9608496523750001,
+   "t_uscita": 1797515280000,
+   "motivo_uscita": "stop",
+   "pnl": -0.34,
+   "pnl_usdt": -11.3
+  }
+ ],
+ "pausa": {
+  "RIVERMU_3ROSSE_5M_TEST_EMA10": 1797518880000,
+  "RIVERlong": 1797520680000
+ }
 }
