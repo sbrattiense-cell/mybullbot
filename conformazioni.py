@@ -461,6 +461,25 @@ def gestisci(tr, K):
             return True, k30[-1, 4], 'dopo lo strappo la 30M chiude oltre EMA10 (contro il trade)'
         if eta >= 8 * H1:
             return True, c[4], 'tempo massimo'
+    elif g == 'minimi_crescenti_1m':
+        # dopo una lunga serie di candele a favore (mfe >= 3%) chiude quando il 1M fa tre minimi crescenti che partono dal minimo degli ultimi 30 minuti
+        if tr['mfe'] >= 3.6 and len(k1) >= 30:
+            ext = k1[-30:, 3].min() if s > 0 else k1[-30:, 2].max()
+            if s < 0 and k1[-3, 3] < k1[-2, 3] < k1[-1, 3] and k1[-3, 3] <= ext * 1.0005:
+                return True, c[4], 'tre minimi crescenti dopo la lunga discesa'
+            if s > 0 and k1[-3, 2] > k1[-2, 2] > k1[-1, 2] and k1[-3, 2] >= ext * 0.9995:
+                return True, c[4], 'tre massimi decrescenti dopo la lunga salita'
+        if eta >= 6 * H1:
+            return True, c[4], 'tempo massimo'
+    elif g == 'tenuta_4h_ema5':
+        k4 = chiusa(K, '4h')
+        if len(k4) and k4[-1, 0] + H4 == t and eta >= M5 and (k4[-1, 4] - ema(k4[:, 4], 5)[-1]) * s < 0:
+            return True, k4[-1, 4], 'chiusura 4H oltre EMA5 (stop di Bull)'
+        if eta >= 36 * H1:
+            return True, c[4], 'tempo massimo'
+    elif g == 'tp_fisso_lungo':
+        if eta >= 8 * H1:
+            return True, c[4], 'tempo massimo'
     elif g == 'tp_fisso':
         if eta >= 2 * H1:
             return True, c[4], 'tempo massimo'
