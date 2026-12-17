@@ -1,29 +1,7 @@
 {
- "saldo": 871.2632854400066,
+ "saldo": 861.4185854400063,
  "partenza": 1000.0,
- "aperti": [
-  {
-   "conf": "MU_3ROSSE_5M_TEST_EMA10",
-   "lato": "long",
-   "trigger": 2.3265815,
-   "stop": 2.3196017555,
-   "gestione": "tp_fisso",
-   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
-   "livello": "EMA10 5M 2.32357 testata",
-   "target": 2.4238326067,
-   "scade": 900000,
-   "livello_p": 2.3235714150686113,
-   "rischio": 0.30090270812437314,
-   "t_arm": 1797545640000,
-   "sym": "EGLD",
-   "id": "EGLD-1797545943",
-   "entrata": 2.3265815,
-   "t_entrata": 1797545943939,
-   "size": 2895.5,
-   "mfe": 0.146932312493675,
-   "mae": 0.2828828476457934
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
@@ -464,6 +442,32 @@
    "motivo_uscita": "stop",
    "pnl": -0.695,
    "pnl_usdt": -9.51
+  },
+  {
+   "conf": "MU_3ROSSE_5M_TEST_EMA10",
+   "lato": "long",
+   "trigger": 2.3265815,
+   "stop": 2.3196017555,
+   "gestione": "tp_fisso",
+   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
+   "livello": "EMA10 5M 2.32357 testata",
+   "target": 2.4238326067,
+   "scade": 900000,
+   "livello_p": 2.3235714150686113,
+   "rischio": 0.30090270812437314,
+   "t_arm": 1797545640000,
+   "sym": "EGLD",
+   "id": "EGLD-1797545943",
+   "entrata": 2.3265815,
+   "t_entrata": 1797545943939,
+   "size": 2895.5,
+   "mfe": 0.146932312493675,
+   "mae": 0.2828828476457934,
+   "uscita": 2.3196017555,
+   "t_uscita": 1797546119167,
+   "motivo_uscita": "stop",
+   "pnl": -0.34,
+   "pnl_usdt": -9.84
   }
  ],
  "pausa": {
@@ -494,6 +498,8 @@
   "AKESKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797548160000,
   "AKEshort": 1797549960000,
   "ARXSKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797548460464.6064,
-  "ARXshort": 1797550260464.6064
+  "ARXshort": 1797550260464.6064,
+  "EGLDMU_3ROSSE_5M_TEST_EMA10": 1797549719167.5005,
+  "EGLDlong": 1797551519167.5005
  }
 }
