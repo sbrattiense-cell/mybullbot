@@ -1,7 +1,29 @@
 {
  "saldo": 904.3755726299343,
  "partenza": 1000.0,
- "aperti": [],
+ "aperti": [
+  {
+   "conf": "SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO",
+   "lato": "short",
+   "trigger": 0.237456252,
+   "stop": 0.239474630142,
+   "gestione": "tp_fisso",
+   "motivo": "Come SKHYNIX: mega Viagra a 30M, massimo 0.23938 non rifatto, inversione: short, target prima della EMA10 30M",
+   "livello": "massimo 30M 0.23938 non rifatto",
+   "target": 0.2295199016690545,
+   "scade": 180000,
+   "livello_p": 0.23938,
+   "rischio": 0.8428358948934012,
+   "t_arm": 1797534780000,
+   "sym": "INIT",
+   "id": "INIT-1797534840",
+   "entrata": 0.237456252,
+   "t_entrata": 1797534840000,
+   "size": 1084.47,
+   "mfe": 0.36901618408430314,
+   "mae": 0.18266438400618146
+  }
+ ],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
