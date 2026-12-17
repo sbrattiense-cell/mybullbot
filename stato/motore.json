@@ -22,6 +22,27 @@
    "size": 1060.89,
    "mfe": 2.0933640685049992,
    "mae": 0.3438684713071627
+  },
+  {
+   "conf": "SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO",
+   "lato": "short",
+   "trigger": 0.18378162,
+   "stop": 0.18498479999999998,
+   "gestione": "tp_fisso",
+   "motivo": "Come SKHYNIX: mega Viagra a 30M, massimo 0.1848 non rifatto, inversione: short, target prima della EMA10 30M",
+   "livello": "massimo 30M 0.1848 non rifatto",
+   "target": 0.1806110756110718,
+   "scade": 180000,
+   "livello_p": 0.1848,
+   "rischio": 0.6504210075638506,
+   "t_arm": 1797543840000,
+   "sym": "ARX",
+   "id": "ARX-1797543984",
+   "entrata": 0.18378162,
+   "t_entrata": 1797543984564,
+   "size": 1368.67,
+   "mfe": 1.5679587545261553,
+   "mae": 0.39088783742355915
   }
  ],
  "chiusi": [
