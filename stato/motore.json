@@ -1,5 +1,5 @@
 {
- "saldo": 941.2083347926298,
+ "saldo": 931.2695267926298,
  "partenza": 1000.0,
  "aperti": [],
  "chiusi": [
@@ -180,6 +180,32 @@
    "motivo_uscita": "target",
    "pnl": 0.826,
    "pnl_usdt": 4.77
+  },
+  {
+   "conf": "SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO",
+   "lato": "short",
+   "trigger": 0.232816716,
+   "stop": 0.234795658086,
+   "gestione": "tp_fisso",
+   "motivo": "Come SKHYNIX: mega Viagra a 30M, massimo 0.23493 non rifatto, inversione: short, target prima della EMA10 30M",
+   "livello": "massimo 30M 0.23493 non rifatto",
+   "target": 0.21710657854470664,
+   "scade": 180000,
+   "livello_p": 0.23493,
+   "rischio": 0.8428358948934012,
+   "t_arm": 1797524400000,
+   "sym": "INIT",
+   "id": "INIT-1797524460",
+   "entrata": 0.232816716,
+   "t_entrata": 1797524460536,
+   "size": 1116.72,
+   "mfe": 0.9005865369220323,
+   "mae": 1.582053068732403,
+   "uscita": 0.234795658086,
+   "t_uscita": 1797524760000,
+   "motivo_uscita": "stop",
+   "pnl": -0.89,
+   "pnl_usdt": -9.94
   }
  ],
  "pausa": {
@@ -195,6 +221,8 @@
   "MINIMAXshort": 1797523500000,
   "ANTHROPICSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797522996967.3289,
   "ANTHROPICshort": 1797524796967.3289,
-  "LITBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797522348216.2239
+  "LITBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797522348216.2239,
+  "INITSKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797528360000,
+  "INITshort": 1797530160000
  }
 }
