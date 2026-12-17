@@ -1,30 +1,7 @@
 {
- "saldo": 920.7467987926298,
+ "saldo": 935.3719819631978,
  "partenza": 1000.0,
- "aperti": [
-  {
-   "conf": "BEAT_BAD_DAILY_RITEST_RIMANGIATO",
-   "lato": "long",
-   "trigger": 18.157,
-   "stop": 17.848330999999998,
-   "gestione": "tp_fisso",
-   "motivo": "Come BEAT: BAD daily 18.03 fintato, la 30M ricostruisce sopra la 10 e si forma un terzo tocco long (pavimento a 1M): entro in anticipo, verso 18.713",
-   "livello": "BAD daily 18.03 (4 tocchi) + finta 30M",
-   "target": 18.657400000000003,
-   "scade": 120000,
-   "limite": true,
-   "livello_p": 18.03,
-   "rischio": 1.729399796541209,
-   "t_arm": 1797525300000,
-   "sym": "SNXX",
-   "id": "SNXX-1797525315",
-   "entrata": 18.157,
-   "t_entrata": 1797525315122,
-   "size": 538.49,
-   "mfe": 2.7537588808723923,
-   "mae": 0.38001872556038263
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
@@ -255,6 +232,33 @@
    "motivo_uscita": "stop",
    "pnl": -0.34,
    "pnl_usdt": -10.52
+  },
+  {
+   "conf": "BEAT_BAD_DAILY_RITEST_RIMANGIATO",
+   "lato": "long",
+   "trigger": 18.157,
+   "stop": 17.848330999999998,
+   "gestione": "tp_fisso",
+   "motivo": "Come BEAT: BAD daily 18.03 fintato, la 30M ricostruisce sopra la 10 e si forma un terzo tocco long (pavimento a 1M): entro in anticipo, verso 18.713",
+   "livello": "BAD daily 18.03 (4 tocchi) + finta 30M",
+   "target": 18.657400000000003,
+   "scade": 120000,
+   "limite": true,
+   "livello_p": 18.03,
+   "rischio": 1.729399796541209,
+   "t_arm": 1797525300000,
+   "sym": "SNXX",
+   "id": "SNXX-1797525315",
+   "entrata": 18.157,
+   "t_entrata": 1797525315122,
+   "size": 538.49,
+   "mfe": 2.7537588808723923,
+   "mae": 0.38001872556038263,
+   "uscita": 18.657400000000003,
+   "t_uscita": 1797526836239,
+   "motivo_uscita": "target",
+   "pnl": 2.716,
+   "pnl_usdt": 14.63
   }
  ],
  "pausa": {
@@ -274,6 +278,7 @@
   "INITSKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797528360000,
   "INITshort": 1797530160000,
   "WLDMU_3ROSSE_5M_TEST_EMA10": 1797528946218.56,
-  "WLDlong": 1797530746218.56
+  "WLDlong": 1797530746218.56,
+  "SNXXBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797528636239.7192
  }
 }
