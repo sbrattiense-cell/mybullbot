@@ -1,5 +1,5 @@
 {
- "saldo": 946.59239,
+ "saldo": 936.434822,
  "partenza": 1000.0,
  "aperti": [
   {
@@ -21,28 +21,8 @@
    "entrata": 2.4748,
    "t_entrata": 1797514465895,
    "size": 578.24,
-   "mfe": 0.12526264748666804,
+   "mfe": 0.4121545175367558,
    "mae": 1.3172781638920328
-  },
-  {
-   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
-   "lato": "short",
-   "trigger": 133.27519999999998,
-   "stop": 134.07485119999998,
-   "gestione": "minimi_crescenti_1m",
-   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
-   "livello": "minimo del range 134.35",
-   "target": 123.94593599999999,
-   "scade": 300000,
-   "rischio": 0.5964214711729587,
-   "t_arm": 1797518220000,
-   "sym": "ANTHROPIC",
-   "id": "ANTHROPIC-1797518278",
-   "entrata": 133.27519999999998,
-   "t_entrata": 1797518278597,
-   "size": 1587.12,
-   "mfe": 0.8742811865973366,
-   "mae": 0.4838109415705283
   }
  ],
  "chiusi": [
@@ -171,6 +151,31 @@
    "motivo_uscita": "stop",
    "pnl": -0.64,
    "pnl_usdt": -10.27
+  },
+  {
+   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
+   "lato": "short",
+   "trigger": 133.27519999999998,
+   "stop": 134.07485119999998,
+   "gestione": "minimi_crescenti_1m",
+   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+   "livello": "minimo del range 134.35",
+   "target": 123.94593599999999,
+   "scade": 300000,
+   "rischio": 0.5964214711729587,
+   "t_arm": 1797518220000,
+   "sym": "ANTHROPIC",
+   "id": "ANTHROPIC-1797518278",
+   "entrata": 133.27519999999998,
+   "t_entrata": 1797518278597,
+   "size": 1587.12,
+   "mfe": 0.8742811865973366,
+   "mae": 0.49131421299688505,
+   "uscita": 134.07485119999998,
+   "t_uscita": 1797519396967,
+   "motivo_uscita": "stop",
+   "pnl": -0.64,
+   "pnl_usdt": -10.16
   }
  ],
  "pausa": {
@@ -183,6 +188,8 @@
   "SPCXSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797521665226.375,
   "SPCXshort": 1797523465226.375,
   "MINIMAXSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797521700000,
-  "MINIMAXshort": 1797523500000
+  "MINIMAXshort": 1797523500000,
+  "ANTHROPICSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797522996967.3289,
+  "ANTHROPICshort": 1797524796967.3289
  }
 }
