@@ -1,30 +1,7 @@
 {
- "saldo": 936.434822,
+ "saldo": 941.2083347926298,
  "partenza": 1000.0,
- "aperti": [
-  {
-   "conf": "BEAT_BAD_DAILY_RITEST_RIMANGIATO",
-   "lato": "long",
-   "trigger": 2.4748,
-   "stop": 2.4327284000000002,
-   "gestione": "tp_fisso",
-   "motivo": "Come BEAT: BAD daily 2.4187 fintato, la 30M ricostruisce sopra la 10 e si forma un terzo tocco long (pavimento a 1M): entro in anticipo, verso 2.4986",
-   "livello": "BAD daily 2.4187 (4 tocchi) + finta 30M",
-   "target": 2.49622,
-   "scade": 120000,
-   "limite": true,
-   "livello_p": 2.4187,
-   "rischio": 1.7293997965411867,
-   "t_arm": 1797514440000,
-   "sym": "LIT",
-   "id": "LIT-1797514465",
-   "entrata": 2.4748,
-   "t_entrata": 1797514465895,
-   "size": 578.24,
-   "mfe": 0.4121545175367558,
-   "mae": 1.3172781638920328
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
@@ -176,6 +153,33 @@
    "motivo_uscita": "stop",
    "pnl": -0.64,
    "pnl_usdt": -10.16
+  },
+  {
+   "conf": "BEAT_BAD_DAILY_RITEST_RIMANGIATO",
+   "lato": "long",
+   "trigger": 2.4748,
+   "stop": 2.4327284000000002,
+   "gestione": "tp_fisso",
+   "motivo": "Come BEAT: BAD daily 2.4187 fintato, la 30M ricostruisce sopra la 10 e si forma un terzo tocco long (pavimento a 1M): entro in anticipo, verso 2.4986",
+   "livello": "BAD daily 2.4187 (4 tocchi) + finta 30M",
+   "target": 2.49622,
+   "scade": 120000,
+   "limite": true,
+   "livello_p": 2.4187,
+   "rischio": 1.7293997965411867,
+   "t_arm": 1797514440000,
+   "sym": "LIT",
+   "id": "LIT-1797514465",
+   "entrata": 2.4748,
+   "t_entrata": 1797514465895,
+   "size": 578.24,
+   "mfe": 0.4121545175367558,
+   "mae": 1.3172781638920328,
+   "uscita": 2.49622,
+   "t_uscita": 1797520548216,
+   "motivo_uscita": "target",
+   "pnl": 0.826,
+   "pnl_usdt": 4.77
   }
  ],
  "pausa": {
@@ -190,6 +194,7 @@
   "MINIMAXSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797521700000,
   "MINIMAXshort": 1797523500000,
   "ANTHROPICSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797522996967.3289,
-  "ANTHROPICshort": 1797524796967.3289
+  "ANTHROPICshort": 1797524796967.3289,
+  "LITBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797522348216.2239
  }
 }
