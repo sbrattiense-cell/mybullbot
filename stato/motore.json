@@ -1,7 +1,30 @@
 {
- "saldo": 931.2695267926298,
+ "saldo": 920.7467987926298,
  "partenza": 1000.0,
- "aperti": [],
+ "aperti": [
+  {
+   "conf": "BEAT_BAD_DAILY_RITEST_RIMANGIATO",
+   "lato": "long",
+   "trigger": 18.157,
+   "stop": 17.848330999999998,
+   "gestione": "tp_fisso",
+   "motivo": "Come BEAT: BAD daily 18.03 fintato, la 30M ricostruisce sopra la 10 e si forma un terzo tocco long (pavimento a 1M): entro in anticipo, verso 18.713",
+   "livello": "BAD daily 18.03 (4 tocchi) + finta 30M",
+   "target": 18.657400000000003,
+   "scade": 120000,
+   "limite": true,
+   "livello_p": 18.03,
+   "rischio": 1.729399796541209,
+   "t_arm": 1797525300000,
+   "sym": "SNXX",
+   "id": "SNXX-1797525315",
+   "entrata": 18.157,
+   "t_entrata": 1797525315122,
+   "size": 538.49,
+   "mfe": 0.23682326375502605,
+   "mae": 0.38001872556038263
+  }
+ ],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
@@ -206,6 +229,32 @@
    "motivo_uscita": "stop",
    "pnl": -0.89,
    "pnl_usdt": -9.94
+  },
+  {
+   "conf": "MU_3ROSSE_5M_TEST_EMA10",
+   "lato": "long",
+   "trigger": 0.2372593,
+   "stop": 0.23654752210000002,
+   "gestione": "tp_fisso",
+   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
+   "livello": "EMA10 5M 0.232649 testata",
+   "target": 0.24717673874,
+   "scade": 900000,
+   "livello_p": 0.23264875302708207,
+   "rischio": 0.30090270812437314,
+   "t_arm": 1797525240000,
+   "sym": "WLD",
+   "id": "WLD-1797525256",
+   "entrata": 0.2372593,
+   "t_entrata": 1797525256018,
+   "size": 3094.92,
+   "mfe": 0.2700421016162524,
+   "mae": 0.1935856676640313,
+   "uscita": 0.23654752210000002,
+   "t_uscita": 1797525346218,
+   "motivo_uscita": "stop",
+   "pnl": -0.34,
+   "pnl_usdt": -10.52
   }
  ],
  "pausa": {
@@ -223,6 +272,8 @@
   "ANTHROPICshort": 1797524796967.3289,
   "LITBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797522348216.2239,
   "INITSKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797528360000,
-  "INITshort": 1797530160000
+  "INITshort": 1797530160000,
+  "WLDMU_3ROSSE_5M_TEST_EMA10": 1797528946218.56,
+  "WLDlong": 1797530746218.56
  }
 }
