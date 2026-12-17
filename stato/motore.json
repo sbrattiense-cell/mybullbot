@@ -1,27 +1,7 @@
 {
- "saldo": 988.700678,
+ "saldo": 967.2393020000001,
  "partenza": 1000.0,
  "aperti": [
-  {
-   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
-   "lato": "short",
-   "trigger": 812.2396799999999,
-   "stop": 817.1131180799999,
-   "gestione": "minimi_crescenti_1m",
-   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
-   "livello": "minimo del range 818.79",
-   "target": 755.3829023999999,
-   "scade": 300000,
-   "rischio": 0.5964214711729698,
-   "t_arm": 1797514200000,
-   "sym": "MU",
-   "id": "MU-1797514259",
-   "entrata": 812.2396799999999,
-   "t_entrata": 1797514259080,
-   "size": 1676.67,
-   "mfe": 0.9836603895047258,
-   "mae": 0.5023541819577426
-  },
   {
    "conf": "BEAT_BAD_DAILY_RITEST_RIMANGIATO",
    "lato": "long",
@@ -42,27 +22,7 @@
    "t_entrata": 1797514465895,
    "size": 578.24,
    "mfe": 0.12526264748666804,
-   "mae": 0.6586390819460219
-  },
-  {
-   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
-   "lato": "short",
-   "trigger": 913.3344000000001,
-   "stop": 918.8144064,
-   "gestione": "minimi_crescenti_1m",
-   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
-   "livello": "minimo del range 920.7",
-   "target": 849.4009920000001,
-   "scade": 300000,
-   "rischio": 0.5964214711729587,
-   "t_arm": 1797514440000,
-   "sym": "SKHYNIX",
-   "id": "SKHYNIX-1797514724",
-   "entrata": 913.3344000000001,
-   "t_entrata": 1797514724416,
-   "size": 1676.67,
-   "mfe": 0.2555909423755498,
-   "mae": 0.3684959200047633
+   "mae": 1.3172781638920328
   }
  ],
  "chiusi": [
@@ -91,10 +51,64 @@
    "motivo_uscita": "stop",
    "pnl": -0.34,
    "pnl_usdt": -11.3
+  },
+  {
+   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
+   "lato": "short",
+   "trigger": 812.2396799999999,
+   "stop": 817.1131180799999,
+   "gestione": "minimi_crescenti_1m",
+   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+   "livello": "minimo del range 818.79",
+   "target": 755.3829023999999,
+   "scade": 300000,
+   "rischio": 0.5964214711729698,
+   "t_arm": 1797514200000,
+   "sym": "MU",
+   "id": "MU-1797514259",
+   "entrata": 812.2396799999999,
+   "t_entrata": 1797514259080,
+   "size": 1676.67,
+   "mfe": 0.9836603895047258,
+   "mae": 0.5023541819577426,
+   "uscita": 817.1131180799999,
+   "t_uscita": 1797516478814,
+   "motivo_uscita": "stop",
+   "pnl": -0.64,
+   "pnl_usdt": -10.73
+  },
+  {
+   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
+   "lato": "short",
+   "trigger": 913.3344000000001,
+   "stop": 918.8144064,
+   "gestione": "minimi_crescenti_1m",
+   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+   "livello": "minimo del range 920.7",
+   "target": 849.4009920000001,
+   "scade": 300000,
+   "rischio": 0.5964214711729587,
+   "t_arm": 1797514440000,
+   "sym": "SKHYNIX",
+   "id": "SKHYNIX-1797514724",
+   "entrata": 913.3344000000001,
+   "t_entrata": 1797514724416,
+   "size": 1676.67,
+   "mfe": 0.2555909423755498,
+   "mae": 0.6093715510989028,
+   "uscita": 918.8144064,
+   "t_uscita": 1797516480000,
+   "motivo_uscita": "stop",
+   "pnl": -0.64,
+   "pnl_usdt": -10.73
   }
  ],
  "pausa": {
   "RIVERMU_3ROSSE_5M_TEST_EMA10": 1797518880000,
-  "RIVERlong": 1797520680000
+  "RIVERlong": 1797520680000,
+  "MUSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797520078814.9075,
+  "MUshort": 1797521878814.9075,
+  "SKHYNIXSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797520080000,
+  "SKHYNIXshort": 1797521880000
  }
 }
