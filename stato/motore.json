@@ -1,5 +1,5 @@
 {
- "saldo": 852.1750014400062,
+ "saldo": 866.7386704400062,
  "partenza": 1000.0,
  "aperti": [],
  "chiusi": [
@@ -493,6 +493,32 @@
    "motivo_uscita": "stop",
    "pnl": -0.64,
    "pnl_usdt": -9.24
+  },
+  {
+   "conf": "ALLO_VIAGRA_30M_SOTTO_MASSIMO_IERI",
+   "lato": "long",
+   "trigger": 0.24650384400000003,
+   "stop": 0.24182027096400002,
+   "gestione": "strappo_rapido",
+   "motivo": "Come ALLO: daily esteso, mega Viagra 30M che non cede, ingresso appena sotto il massimo di ieri 0.24732",
+   "livello": "massimo di ieri 0.24732",
+   "target": 0.25476172277400005,
+   "scade": 900000,
+   "livello_p": 0.24732,
+   "rischio": 1.9367991845055998,
+   "t_arm": 1797560760000,
+   "sym": "INIT",
+   "id": "INIT-1797560775",
+   "entrata": 0.24650384400000003,
+   "t_entrata": 1797560775043,
+   "size": 439.99,
+   "mfe": 4.071399389617625,
+   "mae": 0.3747787397587299,
+   "uscita": 0.25476172277400005,
+   "t_uscita": 1797560820000,
+   "motivo_uscita": "target",
+   "pnl": 3.31,
+   "pnl_usdt": 14.56
   }
  ],
  "pausa": {
@@ -527,6 +553,7 @@
   "EGLDMU_3ROSSE_5M_TEST_EMA10": 1797549719167.5005,
   "EGLDlong": 1797551519167.5005,
   "UNITREESPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797561060000,
-  "UNITREEshort": 1797562860000
+  "UNITREEshort": 1797562860000,
+  "INITALLO_VIAGRA_30M_SOTTO_MASSIMO_IERI": 1797562620000
  }
 }
