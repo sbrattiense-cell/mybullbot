@@ -1,29 +1,7 @@
 {
- "saldo": 866.7386704400062,
+ "saldo": 857.4781114400063,
  "partenza": 1000.0,
- "aperti": [
-  {
-   "conf": "BTC_3TOCCO_1H_ROTTURA_MINIMO_IERI",
-   "lato": "short",
-   "trigger": 0.75856863,
-   "stop": 0.7634993260949999,
-   "gestione": "strappo_30m",
-   "motivo": "Come BTC 05/06: terzo tocco a 1H sul minimo di ieri 0.7591 (3 tocchi) rotto con volume",
-   "livello": "1H terzo tocco = minimo di ieri 0.7591",
-   "target": 0.7000000000000001,
-   "scade": 600000,
-   "livello_p": 0.7591,
-   "rischio": 0.6458022851465461,
-   "t_arm": 1797561120000,
-   "sym": "TRUMP",
-   "id": "TRUMP-1797561157",
-   "entrata": 0.75856863,
-   "t_entrata": 1797561157074,
-   "size": 1342.11,
-   "mfe": 0.4968080475460712,
-   "mae": 0.21505898550009395
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
@@ -541,6 +519,32 @@
    "motivo_uscita": "target",
    "pnl": 3.31,
    "pnl_usdt": 14.56
+  },
+  {
+   "conf": "BTC_3TOCCO_1H_ROTTURA_MINIMO_IERI",
+   "lato": "short",
+   "trigger": 0.75856863,
+   "stop": 0.7634993260949999,
+   "gestione": "strappo_30m",
+   "motivo": "Come BTC 05/06: terzo tocco a 1H sul minimo di ieri 0.7591 (3 tocchi) rotto con volume",
+   "livello": "1H terzo tocco = minimo di ieri 0.7591",
+   "target": 0.7000000000000001,
+   "scade": 600000,
+   "livello_p": 0.7591,
+   "rischio": 0.6458022851465461,
+   "t_arm": 1797561120000,
+   "sym": "TRUMP",
+   "id": "TRUMP-1797561157",
+   "entrata": 0.75856863,
+   "t_entrata": 1797561157074,
+   "size": 1342.11,
+   "mfe": 0.4968080475460712,
+   "mae": 0.5709925020231932,
+   "uscita": 0.7634993260949999,
+   "t_uscita": 1797562166132,
+   "motivo_uscita": "stop",
+   "pnl": -0.69,
+   "pnl_usdt": -9.26
   }
  ],
  "pausa": {
@@ -576,6 +580,8 @@
   "EGLDlong": 1797551519167.5005,
   "UNITREESPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797561060000,
   "UNITREEshort": 1797562860000,
-  "INITALLO_VIAGRA_30M_SOTTO_MASSIMO_IERI": 1797562620000
+  "INITALLO_VIAGRA_30M_SOTTO_MASSIMO_IERI": 1797562620000,
+  "TRUMPBTC_3TOCCO_1H_ROTTURA_MINIMO_IERI": 1797565766132.516,
+  "TRUMPshort": 1797567566132.516
  }
 }
