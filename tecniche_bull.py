@@ -56,6 +56,40 @@ def _ok(K, mov_min=None, mov_max=None, pd_min=None, vx_min=None, r8_min=None, r8
 
 
 # ---------------------------------------------------------------------------------------------------- SLX 03/06
+
+def _top(K, lato, d_ext=None, h4_opp=None, m30_opp=None, m30_opp_max=None, m30_ext=None, h1_opp=None):
+    """Scala top-down di Bull: prima i time frame grandi (daily, 4H, 1H), poi il segnale.
+    ext = distanza % dalla EMA10 (in valore assoluto); opp = quante delle ultime candele chiudono dal lato opposto alla EMA5 rispetto al trade."""
+    s = 1 if lato == 'long' else -1
+    def opp(tf, n):
+        x = chiusa(K, tf)
+        if len(x) < 12: return None
+        e = ema(x[:, 4], 5); return int((((x[-n:, 4] - e[-n:]) * s) < 0).sum())
+    def ext(tf):
+        x = chiusa(K, tf)
+        if len(x) < 12: return None
+        return abs(float(K['1m'][-1, 4]) / ema(x[:, 4], 10)[-1] - 1) * 100
+    if d_ext is not None:
+        v = ext('1d')
+        if v is None or v < d_ext: return False
+    if m30_ext is not None:
+        v = ext('30m')
+        if v is None or v < m30_ext: return False
+    if h4_opp is not None:
+        v = opp('4h', 6)
+        if v is None or v < h4_opp: return False
+    if h1_opp is not None:
+        v = opp('1h', 8)
+        if v is None or v < h1_opp: return False
+    if m30_opp is not None:
+        v = opp('30m', 12)
+        if v is None or v < m30_opp: return False
+    if m30_opp_max is not None:
+        v = opp('30m', 12)
+        if v is None or v > m30_opp_max: return False
+    return True
+
+
 @tecnica('SLX_ICO_3TOCCO_30M', 'Short su livello 30M a 3 tocchi verso il minimo della prima candela daily (ICO)',
          dict(trade='2026-06-03 SLX', lato='short', entrata=0.3309, uscita=0.2902))
 def t_slx(K, liv=None):
@@ -128,6 +162,8 @@ def apertura_nasdaq(t):
 @tecnica('NASDAQ_VIAGRA_SHORT_MINIMO_FINTATO', 'Long prima dell\'apertura Nasdaq: Viagra short 5M con secondo minimo fintato e rimangiato',
          dict(trade='2026-07-16 MU', lato='long', entrata=859, uscita=874))
 def t_mu_nasdaq(K, liv=None):
+    if not _top(K, 'long', m30_opp=9, h1_opp=6):
+        return None
     if not _ok(K, mov_max=-10):
         return None
     t = K['t']; ap = apertura_nasdaq(t)
@@ -233,6 +269,8 @@ def t_beat(K, liv=None):
 @tecnica('ALLO_VIAGRA_30M_SOTTO_MASSIMO_IERI', 'Long con mega Viagra 30M e daily esteso: entra appena sotto il massimo di ieri',
          dict(trade='2026-05-29 ALLO', lato='long', entrata=0.16704, uscita=0.17263))
 def t_allo(K, liv=None):
+    if not _top(K, 'long', d_ext=40, m30_opp_max=3):
+        return None
     if not _ok(K, mov_min=20, r8_min=4, o5=True):
         return None
     d, k30, k1 = chiusa(K, '1d'), chiusa(K, '30m'), K['1m']
@@ -254,6 +292,8 @@ def t_allo(K, liv=None):
 @tecnica('SNXX_STRAPPO_SOTTO_3TOCCO', 'Long: strappo dal range stretto a 5M sotto il livello daily di terzo tocco',
          dict(trade='2026-08-14 SNXX', lato='long', entrata=14.8, uscita=15.39))
 def t_snxx(K, liv=None):
+    if not _top(K, 'long', d_ext=20, h4_opp=0, m30_ext=0.5):
+        return None
     if not _ok(K, mov_min=20):
         return None
     d, k5, k1 = chiusa(K, '1d'), chiusa(K, '5m'), K['1m']
@@ -293,8 +333,13 @@ def t_mu26(K, liv=None):
         return None
     trig = float(u[-1, 2]) * 1.00025                                  # rottura del massimo dell'ultima rossa
     lv = liv if liv is not None else C.livelli(K)
-    if not any(x['tf'] in ('1d', '1w') and trig < x['p'] <= trig * 1.01 for x in lv):   # livello daily subito sopra (entro l'1%)
+    if not any(x['tf'] in ('1d', '1w') and x.get('tocchi', 0) >= 2 and trig < x['p'] <= trig * 1.01 for x in lv):   # livello daily di TERZO tocco (gia' toccato 2 volte) subito sopra (entro l'1%)
         return None
+    dd = chiusa(K, '1d')
+    if len(dd) >= 62:
+        e60d = float(ema(dd[:, 4], 60)[-1])
+        if trig < e60d <= trig * 1.0418:                                  # EMA60 daily in testa, sul percorso verso il target: Bull non entra
+            return None
     stop = float(u[:, 3].min()) * 0.9995
     ex = {}
     if K.get('sym') in TITOLI_NASDAQ:                                 # titolo: esce 10 minuti dopo l'apertura del Nasdaq
@@ -343,12 +388,16 @@ def t_esports2(K, liv=None):
 @tecnica('SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO', 'Short: mega Viagra a 30M dopo una salita enorme; la candela 30M non rifa il massimo e inverte; target prima della EMA10 30M',
          dict(trade='2026-07-31 SKHYNIX', lato='short', entrata=1203.02, uscita=1175))
 def t_skhynix(K, liv=None):
+    if not _top(K, 'short', m30_opp=9):
+        return None
     d, k30, k1 = chiusa(K, '1d'), chiusa(K, '30m'), K['1m']
     if len(d) < 3 or len(k30) < 70 or len(k1) < 40 or not C.viagra(k30, 'long', 6):
         return None
     t = K['t']; ini = (t // M30) * M30
     cur = k1[k1[:, 0] >= ini]
     if len(cur) < 6:
+        return None
+    if t - ini < 24 * M1:                                            # Bull ha comprato a 26 minuti su 30: aspetta che la candela 30M sia quasi chiusa
         return None
     H30 = float(cur[:, 2].max()); iH = int(np.argmax(cur[:, 2]))
     p = k1[-1, 4]; e10 = ema(np.append(k30[:, 4], p), 10)[-1]       # EMA10 30M con la candela in formazione, come sul grafico di Bull
@@ -372,6 +421,8 @@ def t_skhynix(K, liv=None):
 @tecnica('ICNT_VIAGRA_5M_HAMMER_FALLITO', 'Short: 30M estremamente esteso, Viagra a 5M, candela hammer che prova un nuovo massimo e non ce la fa, la candela dopo chiude sotto la EMA5; target sul livello sotto',
          dict(trade='2026-08-03 ICNT', lato='short', entrata=0.1849, uscita=0.1751))
 def t_icnt(K, liv=None):
+    if not _top(K, 'short', d_ext=20, m30_ext=10):
+        return None
     k5, k30, k1 = chiusa(K, '5m'), chiusa(K, '30m'), K['1m']
     if len(k5) < 70 or len(k30) < 70 or len(k1) < 30:
         return None
@@ -403,6 +454,8 @@ def t_icnt(K, liv=None):
 @tecnica('MU13_FINTA_LIVELLO_SHORT_30M', 'Long: livello a 2 tocchi a 30M (dove gli short entrano) bucato con una finta e ripreso; ingresso sul ritest, stop sotto il minimo della finta, target prima della EMA10 1H',
          dict(trade='2026-07-13 MU', lato='long', entrata=916.66, uscita=932.49))
 def t_mu13(K, liv=None):
+    if not _top(K, 'long', m30_opp=9, h1_opp=6):
+        return None
     k30, k1h, k1 = chiusa(K, '30m'), chiusa(K, '1h'), K['1m']
     if len(k30) < 70 or len(k1h) < 30 or len(k1) < 40:
         return None
@@ -439,6 +492,8 @@ def t_mu13(K, liv=None):
 @tecnica('H_CAPITOLAZIONE_5M_ROTTURA_MAX', 'Long dopo capitolazione: moneta -25% in 24h, 5M in Viagra short, minimo formato e rottura del massimo dell\'ultima 5M; target verso la EMA10 5M',
          dict(trade='2026-08-17 H', lato='long', entrata=0.110627, uscita=0.1149))
 def t_h(K, liv=None):
+    if not _top(K, 'long', h4_opp=3):
+        return None
     k5, k1 = chiusa(K, '5m'), K['1m']
     if len(k5) < 70 or len(k1) < 30 or C.mov24(K) > -25:
         return None
@@ -501,6 +556,9 @@ def t_spacex(K, liv=None):
     k5, k1 = chiusa(K, '5m'), K['1m']
     if len(k5) < 70 or len(k1) < 30:
         return None
+    k30 = chiusa(K, '30m')                                            # contesto 30M di Bull: dopo una spinta violenta nelle ultime 24 ore (qui 14,6%) il prezzo si e' compresso
+    if len(k30) < 48 or float(k30[-48:, 2].max()) / float(k30[-48:, 3].min()) - 1 < 0.10:
+        return None
     w = k5[-25:-1]                                                    # le 24 candele 5M prima dell'ultima chiusa
     rng_lo, rng_hi = float(w[:, 3].min()), float(w[:, 2].max())
     if rng_hi / rng_lo - 1 > 0.012:                                   # range di 2 ore compresso
@@ -558,10 +616,15 @@ def t_btc21(K, liv=None):
 # BTC 21/09: riproduce il trade ma scatta su quasi ogni moneta (145 volte nel replay): NON attiva finche' non si aggiunge la condizione del livello daily di Bull
 #TECNICHE.remove(t_btc21)
 
+# Spente il 18/12 su richiesta di Flavio: restano attive solo le tecniche con contesto sui time frame grandi verificato.
+# Da analizzare insieme: ESPORTS2, BTC_3TOCCO, SPACEX, SKHYNIX, ALLO, SNXX.
+_SPENTE = ('ESPORTS2', 'BTC_3TOCCO', 'SPACEX', 'SKHYNIX', 'ALLO', 'SNXX')
+TECNICHE[:] = [f for f in TECNICHE if not f.id.startswith(_SPENTE)]
+
 # Stop massimo (% dal trigger) per tecnica: massima escursione contraria del trade di Bull + margine (replay 1m).
 # Lo stop strutturale resta se e' piu' stretto. I target dei trade di Bull restano tutti raggiunti.
 STOP_MAX = {
-    'MU_3ROSSE_5M_TEST_EMA10': 0.30, 'ALLO_VIAGRA_30M_SOTTO_MASSIMO_IERI': 1.90,
+    'MU_3ROSSE_5M_TEST_EMA10': 0.90, 'ALLO_VIAGRA_30M_SOTTO_MASSIMO_IERI': 1.90,
     'BTC_3TOCCO_1H_ROTTURA_MINIMO_IERI': 0.65, 'BEAT_BAD_DAILY_RITEST_RIMANGIATO': 1.70,
     'VELVET_3TOCCO_30M_DAILY': 0.25, 'SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO': 0.85,
     'ICNT_VIAGRA_5M_HAMMER_FALLITO': 1.00, 'ESPORTS2_FINTA_NUOVA_4H': 3.10,

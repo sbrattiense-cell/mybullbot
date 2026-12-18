@@ -79,3 +79,19 @@ def disegna_doppio(cD, c5, titolo_D, titolo_5, livelli_D=(), livelli_5=(), entra
     _pannello(a2, c5, titolo_5, livelli_5, entrata, zone, mostra=96)
     fig.subplots_adjust(left=0.08, right=0.74, top=0.95, bottom=0.05, hspace=0.25)
     return _png(fig)
+
+
+def disegna_multi(pannelli, titolo, livelli=(), entrata=None):
+    """Un pannello per ogni time frame della tecnica, dall'alto (contesto) al basso (entrata).
+    pannelli = [(candele [t, o, h, l, c] con t in secondi, titolo del pannello, quante candele mostrare, formato date)]"""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    n = len(pannelli)
+    fig, axs = plt.subplots(n, 1, figsize=(10, 4.6 * n), dpi=100, facecolor=BG)
+    axs = [axs] if n == 1 else list(axs)
+    for ax, (c, tit, mostra, fmt) in zip(axs, pannelli):
+        _pannello(ax, c, tit, livelli, entrata, [], mostra=mostra, formato=fmt)
+    fig.suptitle(titolo, x=0.08, ha='left', fontsize=13, fontweight='bold')
+    fig.subplots_adjust(left=0.08, right=0.74, top=1 - 0.55 / (4.6 * n) - 0.02, bottom=0.04, hspace=0.32)
+    return _png(fig)
