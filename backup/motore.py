@@ -136,10 +136,10 @@ def universo():
 
 
 # ------------------------------------------------------------------ Telegram
-NOMI = {'MU13_FINTA_LIVELLO_SHORT_30M': 'Tecnica MU 13/07: finta sul livello a 2 tocchi 30M, ritest', 'ICNT_VIAGRA_5M_HAMMER_FALLITO': 'Tecnica ICNT 03/08: Viagra 5M, hammer fallito, short', 'SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO': 'Tecnica SKHYNIX 31/07: mega Viagra 30M, massimo non rifatto', 'MU_3ROSSE_5M_TEST_EMA10': 'Tecnica MU 26/05: 3 rosse a 5M che testano la EMA10', 'ESPORTS2_FINTA_NUOVA_4H': 'Tecnica ESPORTS 01/11: finta del massimo sulla nuova 4H', 'SLX_ICO_3TOCCO_30M': 'Tecnica SLX 03/06: pavimento 30M a 3 tocchi verso il minimo ICO', 'VELVET_3TOCCO_30M_DAILY': 'Tecnica VELVET 14/07: ritest del 30M a 3 tocchi sotto il daily fintato', 'NASDAQ_VIAGRA_SHORT_MINIMO_FINTATO': 'Tecnica MU 16/07: minimo fintato rimangiato prima dell\'apertura Nasdaq', 'VIAGRA_PULLBACK': 'Viagra che tiene + BAD (come ALLO)', 'SHORT_VIAGRA_ESTESO': 'Short su Viagra esteso (come SKHYNIX / ICNT)',
+NOMI = {'BTC21_HAMMER_30M_TIENE_EMA10': 'Tecnica BTC 21/09: hammer 30M che non rompe la EMA10, long limite sul massimo', 'H_CAPITOLAZIONE_5M_ROTTURA_MAX': 'Tecnica H 17/08: capitolazione -25%, rottura del massimo 5M, long', 'SOXL_BAD_SHORT_4H_RIMBALZO_SOTTO_EMA': 'Tecnica SOXL 01/09: bad short 4H, ritest EMA 5M, short', 'SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME': 'Tecnica SPACEX 05/08: compressione 5M, rottura con volume, short', 'MU13_FINTA_LIVELLO_SHORT_30M': 'Tecnica MU 13/07: finta sul livello a 2 tocchi 30M, ritest', 'ICNT_VIAGRA_5M_HAMMER_FALLITO': 'Tecnica ICNT 03/08: Viagra 5M, hammer fallito, short', 'SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO': 'Tecnica SKHYNIX 31/07: mega Viagra 30M, massimo non rifatto', 'MU_3ROSSE_5M_TEST_EMA10': 'Tecnica MU 26/05: 3 rosse a 5M che testano la EMA10', 'ESPORTS2_FINTA_NUOVA_4H': 'Tecnica ESPORTS 01/11: finta del massimo sulla nuova 4H', 'SLX_ICO_3TOCCO_30M': 'Tecnica SLX 03/06: pavimento 30M a 3 tocchi verso il minimo ICO', 'VELVET_3TOCCO_30M_DAILY': 'Tecnica VELVET 14/07: ritest del 30M a 3 tocchi sotto il daily fintato', 'NASDAQ_VIAGRA_SHORT_MINIMO_FINTATO': 'Tecnica MU 16/07: minimo fintato rimangiato prima dell\'apertura Nasdaq', 'VIAGRA_PULLBACK': 'Viagra che tiene + BAD (come ALLO)', 'SHORT_VIAGRA_ESTESO': 'Short su Viagra esteso (come SKHYNIX / ICNT)',
         'FINTA_NUOVI_MASSIMI': 'Finta sui nuovi massimi a 30M (come ESPORTS / MON)', 'ROTTURA_CON_STRAPPO': 'Rottura del livello con candela di strappo (come BTC 05/06, SNXX)',
         'FINTA_E_RICOSTRUZIONE': 'Finta del livello e ricostruzione sopra EMA10 30M (come BTC 21/09, BEAT)', 'TOCCO_EMA60_30M': 'Tocco EMA60 a 30M in trend (come FLOCK)'}
-GEST = {'strappo_rapido': 'strappo rapido: target vicino, esco se la 5M chiude sotto EMA10 dopo lo strappo',
+GEST = {'tp_fisso_lungo': 'tengo fino al target fisso (max 8 ore), stop sotto la EMA10 30M', 'tenuta_4h_ema5': 'tengo finche\' la 4H non chiude oltre la EMA5 (stop di Bull), target a misura dello spike', 'minimi_crescenti_1m': 'dopo una lunga serie a favore esco quando il 1M fa tre minimi crescenti', 'strappo_rapido': 'strappo rapido: target vicino, esco se la 5M chiude sotto EMA10 dopo lo strappo',
         'stop_ema5_5m_target_ema': 'stop se la 5M chiude oltre EMA5, target prima dell\'EMA a 30M',
         'finta_30m': 'esco se la candela 30M della finta chiude dalla parte sbagliata; target l\'EMA sotto',
         'strappo_30m': 'esco alla chiusura della candela di strappo 30M, o se la 5M rientra oltre il livello',
@@ -175,6 +175,21 @@ def bottoni(sym, tid=None):
     return json.dumps({'inline_keyboard': kb})
 
 
+# Time frame da mostrare per ogni tecnica: dall'alto (contesto) al basso (entrata). Ogni tecnica ha il suo contesto.
+TF_GRAFICI = {
+    'SLX_ICO_3TOCCO_30M': ['1d', '30m', '5m'], 'VELVET_3TOCCO_30M_DAILY': ['1d', '30m', '5m'],
+    'NASDAQ_VIAGRA_SHORT_MINIMO_FINTATO': ['1d', '1h', '30m', '5m'], 'BTC_3TOCCO_1H_ROTTURA_MINIMO_IERI': ['1d', '1h', '5m'],
+    'BEAT_BAD_DAILY_RITEST_RIMANGIATO': ['1w', '1d', '30m', '5m'], 'ALLO_VIAGRA_30M_SOTTO_MASSIMO_IERI': ['1d', '30m', '5m'],
+    'SNXX_STRAPPO_SOTTO_3TOCCO': ['1d', '30m', '5m'], 'MU_3ROSSE_5M_TEST_EMA10': ['1w', '1d', '30m', '5m'],
+    'ESPORTS2_FINTA_NUOVA_4H': ['1d', '4h', '5m'], 'SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO': ['1d', '4h', '30m'],
+    'ICNT_VIAGRA_5M_HAMMER_FALLITO': ['1d', '30m', '5m'], 'MU13_FINTA_LIVELLO_SHORT_30M': ['1d', '1h', '30m'],
+    'H_CAPITOLAZIONE_5M_ROTTURA_MAX': ['1d', '30m', '5m'], 'SOXL_BAD_SHORT_4H_RIMBALZO_SOTTO_EMA': ['1d', '4h', '30m', '5m'],
+    'SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME': ['1d', '30m', '5m'], 'BTC21_HAMMER_30M_TIENE_EMA10': ['1d', '30m', '5m']}
+NOME_TF = {'1w': 'SETTIMANALE', '1d': 'DAILY', '4h': '4 ORE', '1h': '1 ORA', '30m': '30 MINUTI', '5m': '5 MINUTI', '1m': '1 MINUTO'}
+QUANTE = {'1w': 40, '1d': 90, '4h': 90, '1h': 96, '30m': 96, '5m': 96, '1m': 120}
+FORMATO = {'1w': '%d/%m', '1d': '%d/%m', '4h': '%d/%m %H:%M', '1h': '%d/%m %H:%M', '30m': '%d/%m %H:%M', '5m': '%H:%M', '1m': '%H:%M'}
+
+
 def grafico(m, tr, t, uscita=None):
     try:
         import grafico_live as G
@@ -186,10 +201,19 @@ def grafico(m, tr, t, uscita=None):
         if tr.get('livello_p'): liv.append((tr['livello_p'], 'Livello', '#e08a00', False))
         if uscita: liv.append((uscita, 'Uscita', '#555555', False))
         titolo = f"{'LONG' if v > 0 else 'SHORT'} {m.sym} · {tr['conf']}"
-        return G.disegna_doppio(sec(K['30m'][-120:]), sec(K['1m'][-150:]), titolo + ' · 30M', '1 MINUTO', liv, liv,
-                                (tr['t_entrata'] / 1000, tr['entrata'], v), [])
+        tfs = TF_GRAFICI.get(tr['conf'], ['1d', '30m', '1m'])
+        pann = []
+        for tf in tfs:
+            c = K[tf]
+            if tf not in ('1m', '1d', '1w'): c = chiusa_o_formazione(c)
+            pann.append((sec(c[-(QUANTE[tf] + 230):]), f"{NOME_TF[tf]} · {tr['conf'].split('_')[0]}", QUANTE[tf], FORMATO[tf]))
+        return G.disegna_multi(pann, titolo, liv, (tr['t_entrata'] / 1000, tr['entrata'], v))
     except Exception as e:
         log('grafico', e); return None
+
+
+def chiusa_o_formazione(c):
+    return c
 
 
 # ------------------------------------------------------------------ esecuzione

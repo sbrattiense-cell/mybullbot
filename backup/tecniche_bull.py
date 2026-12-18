@@ -435,6 +435,129 @@ def t_mu13(K, liv=None):
                  f"livello 30M {cl:.6g} (2 tocchi) + finta", e10_1h * 0.9985, scade=6 * M1, extra=dict(limite=True, livello_p=cl))
 
 
+# ---------------------------------------------------------------------------------------------------- H 17/08
+@tecnica('H_CAPITOLAZIONE_5M_ROTTURA_MAX', 'Long dopo capitolazione: moneta -25% in 24h, 5M in Viagra short, minimo formato e rottura del massimo dell\'ultima 5M; target verso la EMA10 5M',
+         dict(trade='2026-08-17 H', lato='long', entrata=0.110627, uscita=0.1149))
+def t_h(K, liv=None):
+    k5, k1 = chiusa(K, '5m'), K['1m']
+    if len(k5) < 70 or len(k1) < 30 or C.mov24(K) > -25:
+        return None
+    c = k5[:, 4]; e5, e10, e60 = ema(c, 5), ema(c, 10), ema(c, 60)
+    if not (e5[-1] < e10[-1] < e60[-1]):                              # 5M in Viagra short (la discesa e' ancora tutta sotto le EMA)
+        return None
+    w = k5[-12:]
+    im = int(np.argmin(w[:, 3]))
+    if not (3 <= len(w) - 1 - im <= 9):                               # il minimo e' gia' alle spalle di 3-9 candele: i minimi dopo sono piu' alti
+        return None
+    p = k1[-1, 4]
+    if p / e10[-1] - 1 > -0.03:                                        # ancora ben sotto la EMA10 5M
+        return None
+    ult = k5[-1]
+    trig = float(ult[2]) * 0.9995
+    if not (p < trig and p > w[im, 3] * 1.01):
+        return None
+    stop = float(k5[-3:, 3].min()) * 0.9995
+    return setup('H_CAPITOLAZIONE_5M_ROTTURA_MAX', 'long', trig, stop, 'tp_fisso',
+                 "Come H 17/08: dopo la capitolazione il 5M ha fatto minimo e minimi piu' alti, long sulla rottura del massimo dell'ultima 5M",
+                 "massimo ultima 5M", trig + 0.78 * (e10[-1] - trig), scade=8 * M1)
+
+
+# ---------------------------------------------------------------------------------------------------- SOXL 01/09
+@tecnica('SOXL_BAD_SHORT_4H_RIMBALZO_SOTTO_EMA', 'Short: dopo il bad short daily, la 4H in formazione scende forte; il prezzo resta sotto EMA5/10 a 30M; stop = chiusura 4H sopra EMA5, target = misura dello spike',
+         dict(trade='2026-09-01 SOXL', lato='short', entrata=108.69, uscita=101.3))
+def t_soxl(K, liv=None):
+    k30, k4, d, k1 = chiusa(K, '30m'), K['4h'], chiusa(K, '1d'), K['1m']
+    if len(k30) < 70 or len(k4) < 12 or len(d) < 4 or len(k1) < 40:
+        return None
+    p = float(k1[-1, 4])
+    if not (p < k4[-1, 1] * 0.97):                                   # la 4H in formazione ha gia' perso almeno il 3%
+        return None
+    c4 = np.append(chiusa(K, '4h')[:, 4], p)
+    e5_4 = ema(c4, 5)[-1]
+    if not (0.01 <= e5_4 / p - 1 <= 0.04):                            # ancora sotto la EMA5 4H, con la EMA5 non lontana
+        return None
+    k5 = chiusa(K, '5m'); c5 = k5[:, 4]
+    f5, f10, f60 = ema(c5, 5), ema(c5, 10), ema(c5, 60)
+    # le EMA 5 e 10 a 5M si appiattiscono e la 5 scende sotto la 10 (appena incrociata): il prezzo e' sul loro ritest, con la 60 lontana sopra
+    if not (f5[-1] <= f10[-1] * 1.0001 and f5[-2] <= f10[-2] * 1.0001 and f5[-3] > f10[-3] and abs(p / f10[-1] - 1) <= 0.0025 and f60[-1] / p - 1 >= 0.015):
+        return None
+    mx = float(d[-3:, 2].max())
+    if not (0.04 <= mx / p - 1 <= 0.10):                              # reduce dal massimo (spike) degli ultimi 3 giorni
+        return None
+    dd = d[-1]
+    if not ((dd[2] - max(dd[1], dd[4])) / max(dd[2] - dd[3], 1e-9) >= 0.25):     # daily di ieri con coda sopra (bad short)
+        return None
+    trig = p * 0.9999
+    tgt = p - 1.1 * (mx - p)
+    return setup('SOXL_BAD_SHORT_4H_RIMBALZO_SOTTO_EMA', 'short', trig, e5_4 * 1.003, 'tenuta_4h_ema5',
+                 "Come SOXL 01/09: bad short daily, 4H in discesa, prezzo sotto EMA5/10 a 30M; stop con chiusura 4H oltre EMA5",
+                 f"massimo 3 giorni {mx:.6g}", tgt, scade=3 * M1)
+
+
+# ---------------------------------------------------------------------------------------------------- SPACEX 05/08
+@tecnica('SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME', 'Short: EMA 5/10/60 a 5M compresse in un range stretto, 5M di volume enorme che rompe il minimo: short sulla continuazione, uscita alla chiusura 5M sopra la EMA5',
+         dict(trade='2026-08-05 SPACEX', lato='short', entrata=114.54, uscita=110.56))
+def t_spacex(K, liv=None):
+    k5, k1 = chiusa(K, '5m'), K['1m']
+    if len(k5) < 70 or len(k1) < 30:
+        return None
+    w = k5[-25:-1]                                                    # le 24 candele 5M prima dell'ultima chiusa
+    rng_lo, rng_hi = float(w[:, 3].min()), float(w[:, 2].max())
+    if rng_hi / rng_lo - 1 > 0.012:                                   # range di 2 ore compresso
+        return None
+    c = k5[:, 4]; e5, e10, e60 = ema(c, 5)[-1], ema(c, 10)[-1], ema(c, 60)[-1]
+    if max(e5, e10, e60) / min(e5, e10, e60) - 1 > 0.008:             # EMA 5/10/60 a 5M tutte vicine
+        return None
+    med = float(np.median(w[:, 5]))
+    if not (k5[-1, 5] >= 8 * max(med, 1e-9) and k5[-1, 4] < k5[-1, 1]):   # ultima 5M chiusa: volume enorme e rossa
+        return None
+    p = float(k1[-1, 4])
+    trig = rng_lo * 0.992
+    if not (p > trig * 0.997 and p < rng_lo):                          # sta rompendo il range verso il basso ma non e' ancora scappato
+        return None
+    return setup('SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME', 'short', trig, rng_hi * 1.002, 'minimi_crescenti_1m',
+                 "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+                 f"minimo del range {rng_lo:.6g}", trig * 0.93, scade=5 * M1)
+
+
+# ---------------------------------------------------------------------------------------------------- BTC 21/09
+@tecnica('BTC21_HAMMER_30M_TIENE_EMA10', 'Long: a 30M una candela hammer buca la EMA10 ma chiude sopra (non la rompe); ordine limite sul suo massimo, stop = EMA10 30M, target +4%',
+         dict(trade='2026-09-21 BTC', lato='long', entrata=81611.3, uscita=84892.7))
+def t_btc21(K, liv=None):
+    k30, k5, d, k1 = chiusa(K, '30m'), chiusa(K, '5m'), chiusa(K, '1d'), K['1m']
+    if len(k30) < 70 or len(k5) < 70 or len(d) < 3 or len(k1) < 30:
+        return None
+    u, pv = k30[-1], k30[-2]                                   # u = candela rossa di conferma, pv = hammer precedente
+    e10 = ema(k30[:, 4], 10)[-1]; e10p = ema(k30[:-1, 4], 10)[-1]; e60 = ema(k30[:, 4], 60)[-1]
+    if not e10 > e60:
+        return None
+    rp = max(pv[2] - pv[3], 1e-9)
+    if not (pv[3] <= e10p * 1.0003 and pv[4] > e10p * 1.001 and pv[4] > pv[1]                 # hammer precedente: buca la EMA10 e chiude sopra
+            and (min(pv[1], pv[4]) - pv[3]) / rp >= 0.2 and (pv[4] - pv[3]) / rp >= 0.6):
+        return None
+    if not (u[4] < u[1] and u[3] > e10 and u[4] > e10):        # candela rossa che NON rompe la EMA10 al ribasso: segno di forza
+        return None
+    p = float(k1[-1, 4])
+    # contesto daily di Bull: sotto un massimo daily gia' respinto piu' volte (finte), mai chiuso sopra
+    dd = d[-30:]
+    L = float(dd[:, 2].max())
+    vicini = int(((dd[:, 2] >= L * 0.994) & (dd[:, 2] < L)).sum())
+    k30r = k30[-48:]
+    if L * 0.994 <= float(k30r[:, 2].max()) < L:
+        vicini += 1
+    if not (vicini >= 2 and L * 0.985 <= p <= L * 0.998 and float(k30r[:, 4].max()) < L):
+        return None
+    trig = float(pv[2])                                         # si entra quando supera il massimo dell'hammer precedente
+    if not (trig * 0.99 < p < trig):
+        return None
+    return setup('BTC21_HAMMER_30M_TIENE_EMA10', 'long', trig, e10 * 0.999, 'tp_fisso_lungo',
+                 "Come BTC 21/09: dopo un hammer 30M, candela rossa che non rompe la EMA10; long quando supera il massimo dell'hammer, stop sotto EMA10 30M",
+                 f"massimo hammer precedente {trig:.6g}", trig * 1.04, scade=15 * M1)
+
+
+# BTC 21/09: riproduce il trade ma scatta su quasi ogni moneta (145 volte nel replay): NON attiva finche' non si aggiunge la condizione del livello daily di Bull
+#TECNICHE.remove(t_btc21)
+
 # Stop massimo (% dal trigger) per tecnica: massima escursione contraria del trade di Bull + margine (replay 1m).
 # Lo stop strutturale resta se e' piu' stretto. I target dei trade di Bull restano tutti raggiunti.
 STOP_MAX = {
@@ -443,7 +566,8 @@ STOP_MAX = {
     'VELVET_3TOCCO_30M_DAILY': 0.25, 'SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO': 0.85,
     'ICNT_VIAGRA_5M_HAMMER_FALLITO': 1.00, 'ESPORTS2_FINTA_NUOVA_4H': 3.10,
     'MU13_FINTA_LIVELLO_SHORT_30M': 0.30, 'NASDAQ_VIAGRA_SHORT_MINIMO_FINTATO': 0.55,
-    'SLX_ICO_3TOCCO_30M': 0.95, 'SNXX_STRAPPO_SOTTO_3TOCCO': 1.20,
+    'SLX_ICO_3TOCCO_30M': 0.95, 'BTC21_HAMMER_30M_TIENE_EMA10': 0.45, 'H_CAPITOLAZIONE_5M_ROTTURA_MAX': 2.10,
+    'SOXL_BAD_SHORT_4H_RIMBALZO_SOTTO_EMA': 1.10, 'SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME': 0.60, 'SNXX_STRAPPO_SOTTO_3TOCCO': 1.20,
 }
 
 
