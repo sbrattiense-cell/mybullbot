@@ -1,7 +1,28 @@
 {
  "saldo": 861.4185854400063,
  "partenza": 1000.0,
- "aperti": [],
+ "aperti": [
+  {
+   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
+   "lato": "short",
+   "trigger": 112.55232,
+   "stop": 113.22763391999999,
+   "gestione": "minimi_crescenti_1m",
+   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+   "livello": "minimo del range 113.46",
+   "target": 104.6736576,
+   "scade": 300000,
+   "rischio": 0.5964214711729587,
+   "t_arm": 1797557040000,
+   "sym": "UNITREE",
+   "id": "UNITREE-1797557054",
+   "entrata": 112.55232,
+   "t_entrata": 1797557054602,
+   "size": 1444.31,
+   "mfe": 0.286373483905078,
+   "mae": 0.4066375530953126
+  }
+ ],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
