@@ -1,28 +1,7 @@
 {
- "saldo": 861.4185854400063,
+ "saldo": 852.1750014400062,
  "partenza": 1000.0,
- "aperti": [
-  {
-   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
-   "lato": "short",
-   "trigger": 112.55232,
-   "stop": 113.22763391999999,
-   "gestione": "minimi_crescenti_1m",
-   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
-   "livello": "minimo del range 113.46",
-   "target": 104.6736576,
-   "scade": 300000,
-   "rischio": 0.5964214711729587,
-   "t_arm": 1797557040000,
-   "sym": "UNITREE",
-   "id": "UNITREE-1797557054",
-   "entrata": 112.55232,
-   "t_entrata": 1797557054602,
-   "size": 1444.31,
-   "mfe": 0.286373483905078,
-   "mae": 0.4066375530953126
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
@@ -489,6 +468,31 @@
    "motivo_uscita": "stop",
    "pnl": -0.34,
    "pnl_usdt": -9.84
+  },
+  {
+   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
+   "lato": "short",
+   "trigger": 112.55232,
+   "stop": 113.22763391999999,
+   "gestione": "minimi_crescenti_1m",
+   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+   "livello": "minimo del range 113.46",
+   "target": 104.6736576,
+   "scade": 300000,
+   "rischio": 0.5964214711729587,
+   "t_arm": 1797557040000,
+   "sym": "UNITREE",
+   "id": "UNITREE-1797557054",
+   "entrata": 112.55232,
+   "t_entrata": 1797557054602,
+   "size": 1444.31,
+   "mfe": 0.4551838647128603,
+   "mae": 0.6198717183262037,
+   "uscita": 113.22763391999999,
+   "t_uscita": 1797557460000,
+   "motivo_uscita": "stop",
+   "pnl": -0.64,
+   "pnl_usdt": -9.24
   }
  ],
  "pausa": {
@@ -521,6 +525,8 @@
   "ARXSKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797548460464.6064,
   "ARXshort": 1797550260464.6064,
   "EGLDMU_3ROSSE_5M_TEST_EMA10": 1797549719167.5005,
-  "EGLDlong": 1797551519167.5005
+  "EGLDlong": 1797551519167.5005,
+  "UNITREESPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797561060000,
+  "UNITREEshort": 1797562860000
  }
 }
