@@ -1,29 +1,7 @@
 {
- "saldo": 857.4781114400063,
+ "saldo": 848.4235184400063,
  "partenza": 1000.0,
- "aperti": [
-  {
-   "conf": "SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO",
-   "lato": "short",
-   "trigger": 0.254464551,
-   "stop": 0.25662749968349996,
-   "gestione": "tp_fisso",
-   "motivo": "Come SKHYNIX: mega Viagra a 30M, massimo 0.25669 non rifatto, inversione: short, target prima della EMA10 30M",
-   "livello": "massimo 30M 0.25669 non rifatto",
-   "target": 0.24840355782964757,
-   "scade": 180000,
-   "livello_p": 0.25669,
-   "rischio": 0.8428358948934012,
-   "t_arm": 1797586140000,
-   "sym": "INIT",
-   "id": "INIT-1797586316",
-   "entrata": 0.254464551,
-   "t_entrata": 1797586316382,
-   "size": 1017.37,
-   "mfe": 0.375121405417278,
-   "mae": 0.7959650929924678
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
@@ -567,6 +545,32 @@
    "motivo_uscita": "stop",
    "pnl": -0.69,
    "pnl_usdt": -9.26
+  },
+  {
+   "conf": "SKHYNIX_VIAGRA_30M_MASSIMO_FALLITO",
+   "lato": "short",
+   "trigger": 0.254464551,
+   "stop": 0.25662749968349996,
+   "gestione": "tp_fisso",
+   "motivo": "Come SKHYNIX: mega Viagra a 30M, massimo 0.25669 non rifatto, inversione: short, target prima della EMA10 30M",
+   "livello": "massimo 30M 0.25669 non rifatto",
+   "target": 0.24840355782964757,
+   "scade": 180000,
+   "livello_p": 0.25669,
+   "rischio": 0.8428358948934012,
+   "t_arm": 1797586140000,
+   "sym": "INIT",
+   "id": "INIT-1797586316",
+   "entrata": 0.254464551,
+   "t_entrata": 1797586316382,
+   "size": 1017.37,
+   "mfe": 0.375121405417278,
+   "mae": 0.8313334771726133,
+   "uscita": 0.25662749968349996,
+   "t_uscita": 1797587074972,
+   "motivo_uscita": "stop",
+   "pnl": -0.89,
+   "pnl_usdt": -9.05
   }
  ],
  "pausa": {
@@ -583,8 +587,8 @@
   "ANTHROPICSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797522996967.3289,
   "ANTHROPICshort": 1797524796967.3289,
   "LITBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797522348216.2239,
-  "INITSKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797539661421.3652,
-  "INITshort": 1797541461421.3652,
+  "INITSKHYNIX_VIAGRA_30M_MASSIMO_FALLITO": 1797590674972.4077,
+  "INITshort": 1797592474972.4077,
   "WLDMU_3ROSSE_5M_TEST_EMA10": 1797528946218.56,
   "WLDlong": 1797530746218.56,
   "SNXXBEAT_BAD_DAILY_RITEST_RIMANGIATO": 1797528636239.7192,
