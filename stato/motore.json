@@ -1,7 +1,28 @@
 {
  "saldo": 848.4235184400063,
  "partenza": 1000.0,
- "aperti": [],
+ "aperti": [
+  {
+   "conf": "SPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME",
+   "lato": "short",
+   "trigger": 43881.12,
+   "stop": 44144.406720000006,
+   "gestione": "minimi_crescenti_1m",
+   "motivo": "Come SPACEX 05/08: EMA 5/10/60 a 5M compresse, 5M di volume enorme rompe il range: short sulla continuazione",
+   "livello": "minimo del range 44235",
+   "target": 40809.441600000006,
+   "scade": 300000,
+   "rischio": 0.5964214711729698,
+   "t_arm": 1797599820000,
+   "sym": "BTC",
+   "id": "BTC-1797599880",
+   "entrata": 43881.12,
+   "t_entrata": 1797599880000,
+   "size": 1422.52,
+   "mfe": 0.0,
+   "mae": 0.46598628293899047
+  }
+ ],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
