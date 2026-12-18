@@ -299,7 +299,22 @@ def motore_vivo():
     except Exception: return False
 
 
+def sincronizza_git():
+    """Su GitHub Actions: dopo un pacchetto installato la copia di lavoro risulta modificata (backup/ e file nuovi) e il salvataggio
+    del motore (git pull --rebase) si rifiuta di andare avanti. Qui salvo tutto e rimetto in pari il repository."""
+    if not os.environ.get('GITHUB_ACTIONS'): return
+    import subprocess
+    try:
+        sporco = subprocess.run('git status --porcelain -- backup "*.py" "*.json"', shell=True, cwd=QUI, capture_output=True, text=True, timeout=30).stdout.strip()
+        if not sporco: return
+        subprocess.run('git add -A backup 2>/dev/null; git add -A stato 2>/dev/null; git add -A -- "*.py" "*.json" 2>/dev/null; git diff --cached --quiet || git commit -q -m "pacchetto installato"; '
+                       'git pull -q --rebase --autostash -X theirs && git push -q', shell=True, cwd=QUI, timeout=90)
+    except Exception as e:
+        print('sincronizza_git', e)
+
+
 def main():
+    sincronizza_git()
     if not TOK: print('niente TELEGRAM_TOKEN: salto gli aggiornamenti'); return
     if os.environ.get('MOTORE') != '1' and motore_vivo():
         print('il motore a 1 minuto e\' acceso e legge lui i comandi'); return

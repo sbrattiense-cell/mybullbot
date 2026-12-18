@@ -331,8 +331,8 @@ def comandi():
 def salva_git(msg='motore: stato'):
     if not SU_GITHUB: return
     try:
-        subprocess.run('git add -A stato chat_id.txt *.py *.json 2>/dev/null; git diff --cached --quiet || '
-                       f'(git commit -q -m "{msg}" && git pull -q --rebase -X theirs && git push -q)', shell=True, cwd=QUI, timeout=60)
+        subprocess.run('git add -A stato backup chat_id.txt *.py *.json 2>/dev/null; git diff --cached --quiet || '
+                       f'(git commit -q -m "{msg}" && git pull -q --rebase --autostash -X theirs && git push -q)', shell=True, cwd=QUI, timeout=60)
     except Exception as e:
         log('git', e)
 
