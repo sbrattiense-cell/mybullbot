@@ -1,29 +1,7 @@
 {
- "saldo": 839.3193904400063,
+ "saldo": 880.3236064400063,
  "partenza": 1000.0,
- "aperti": [
-  {
-   "conf": "MU_3ROSSE_5M_TEST_EMA10",
-   "lato": "long",
-   "trigger": 0.28340083250000003,
-   "stop": 0.28101942,
-   "gestione": "tp_fisso",
-   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
-   "livello": "EMA10 5M 0.281274 testata",
-   "target": 0.2952469872985001,
-   "scade": 900000,
-   "livello_p": 0.28127354797001597,
-   "rischio": 0.8474191925953001,
-   "t_arm": 1797650340000,
-   "sym": "INIT",
-   "id": "INIT-1797650497",
-   "entrata": 0.28340083250000003,
-   "t_entrata": 1797650497071,
-   "size": 990.44,
-   "mfe": 3.443591683874092,
-   "mae": 0.7695222631359133
-  }
- ],
+ "aperti": [],
  "chiusi": [
   {
    "conf": "MU_3ROSSE_5M_TEST_EMA10",
@@ -618,6 +596,32 @@
    "motivo_uscita": "stop",
    "pnl": -0.64,
    "pnl_usdt": -9.1
+  },
+  {
+   "conf": "MU_3ROSSE_5M_TEST_EMA10",
+   "lato": "long",
+   "trigger": 0.28340083250000003,
+   "stop": 0.28101942,
+   "gestione": "tp_fisso",
+   "motivo": "Come MU 26/05: 30M dritto per dritto, 3 candele rosse a 5M che testano la EMA10: long sulla rottura dell'ultima rossa",
+   "livello": "EMA10 5M 0.281274 testata",
+   "target": 0.2952469872985001,
+   "scade": 900000,
+   "livello_p": 0.28127354797001597,
+   "rischio": 0.8474191925953001,
+   "t_arm": 1797650340000,
+   "sym": "INIT",
+   "id": "INIT-1797650497",
+   "entrata": 0.28340083250000003,
+   "t_entrata": 1797650497071,
+   "size": 990.44,
+   "mfe": 4.248105904911181,
+   "mae": 0.7695222631359133,
+   "uscita": 0.2952469872985001,
+   "t_uscita": 1797656340000,
+   "motivo_uscita": "target",
+   "pnl": 4.14,
+   "pnl_usdt": 41.0
   }
  ],
  "pausa": {
@@ -657,6 +661,7 @@
   "TRUMPBTC_3TOCCO_1H_ROTTURA_MINIMO_IERI": 1797565766132.516,
   "TRUMPshort": 1797567566132.516,
   "BTCSPACEX_COMPRESSIONE_5M_ROTTURA_VOLUME": 1797620820000,
-  "BTCshort": 1797622620000
+  "BTCshort": 1797622620000,
+  "INITMU_3ROSSE_5M_TEST_EMA10": 1797658140000
  }
 }
